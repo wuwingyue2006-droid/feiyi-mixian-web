@@ -102,4 +102,10 @@ n,aware,heard,unknown,short,wechat,lifestyle,offline
 - [中国非物质文化遗产网项目档案](https://www.ihchina.cn/project_details/14760.html)记载，蒙自过桥米线制作技艺于 2014 年列入第四批国家级名录，编号 Ⅷ-235。南湖送餐按清代传说处理，时间线首段只作历史背景。九品是展览的体验组合，各家配菜可不同。鸡片按熟配处理。
 - [文化和旅游部公告](https://mct.gov.cn/wlbphone/wlbydd/xxfb/jiaodianxinwen/202612/t20261201_967823.html)与 [UNESCO 第 02444 号项目](https://ich.unesco.org/en/RL/chinese-cuisine-knowledge-and-practices-of-the-chinese-people-regarding-the-preparation-and-enjoyment-of-food-02444)确认 2026 年列入人类非遗代表作名录的项目为“中餐——中国人关于食物烹饪及享用的知识和实践”。展览以蒙自技艺讲述中餐的地方实践，两项名录分别标注。
 - [蒙自市政府地方资料](https://www.hhmz.gov.cn/info/1071/267721.htm)提供商埠、碧色寨与南湖背景，[红河州政府地方资料](https://www.hh.gov.cn/info/9021/795922.htm)介绍草芽及多样配料。时令、具体配方和器具差异留待传承人访谈复核。
+- 历史长卷五幅展画均以压缩 Base64 内嵌于 `ERA_ARTS`（支持离线单文件演示），高清版同步留存于 `assets/` 供 PPT 与推文复用：
+  - `assets/nanhu-legend.jpg`：清代蒙自南湖石拱桥与瀛洲亭工笔水墨定制插画；
+  - `assets/bisezhai-station.jpg`：Wikimedia Commons `File:20251218 Bisezhai Zhan.jpg`，作者 Yumeto，CC BY-SA 4.0；
+  - `assets/craft-three-steps.jpg`：蒙自过桥米线榨粉、煨汤、配菜三道工序工笔水墨定制插画；
+  - `assets/mengzi-feast.jpg`：Wikimedia Commons `File:蒙自过桥米线 - 杨福友老饭庄 - 2023-07-01.jpg`，作者 瑞丽江的河水，CC BY-SA 4.0；
+  - `assets/seu-auditorium.jpg`：Wikimedia Commons `File:Auditorium of Southeast University in winter.jpg`，作者 本本一世，CC BY-SA 3.0。
 
