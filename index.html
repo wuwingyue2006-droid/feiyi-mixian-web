@@ -59,11 +59,10 @@ header .btn{min-height:39px;font-size:13px;padding:8px 16px;gap:9px}
 .vista canvas{position:absolute;max-width:none;right:0;top:50%;transform:translateY(-50%);height:100%;width:100%}
 .mist{position:absolute;inset:0;width:100%;height:100%;color:#b78b50;opacity:.58;z-index:-1;pointer-events:none}
 .steam{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-.steam path{stroke:#fff9e9;fill:none;stroke-linecap:round;animation:vapor 5.8s ease-in-out infinite;stroke-dasharray:130 380;filter:blur(4px);opacity:0}
-.steam path:nth-child(even){animation-delay:-2.5s}
-.steam path:nth-child(3n){animation-delay:-4s}
-@keyframes vapor{0%{stroke-dashoffset:135;opacity:0}
-38%{opacity:.8}
+.steam path{stroke:#fff9e9;fill:none;stroke-linecap:round;animation:vapor 6.6s ease-in-out infinite;stroke-dasharray:109 420;filter:blur(5px);opacity:0}
+.steam path:nth-child(even){animation-duration:5.4s}
+@keyframes vapor{0%{stroke-dashoffset:115;opacity:0}
+38%{opacity:.49}
 100%{opacity:0;stroke-dashoffset:-370}
 }
 
@@ -737,22 +736,29 @@ function shoots(x,y,s,a,type=0){
 function greens(x,y,s){
  for(let i=0;i<16;i++){let a=i*.8;leaf(x+cos(a)*i*1.3,y+sin(a)*i*.8,s*(.45+rng()*.52),a,i%2?'#254b31':'#51752e',i%2?'#84a041':'#bbbe47')}
 }
-function coil(x,y,s,thick=false){
+function coil(x,y,s,thick=false,inSoup=false){
  at(x,y,s,.06,()=>{
- // Soft translucent base nest so noodles look full and silky, never like sparse wires
- oval(0,2,66,28,radial(-8,-6,66,'#fff8e6','#f1dfb9','#d4b17866'));
- let sw=thick?7.2:5.1,cnt=thick?13:18;
- for(let i=0;i<cnt;i++){
- let f=i/(cnt-1),rx=58-f*36,ry=24-f*14,ox=sin(f*4.5)*7,oy=cos(f*3.2)*4;
- let p=new Path2D();p.ellipse(ox,oy,rx,ry,.14-f*.28,-.2,PI*1.65);
- path(p,null,'#c0935888',sw+1.8);
- path(p,null,grad(-rx,oy,rx,oy,'#f7e6c1','#fffaf0','#f4e0b5'),sw);
- path(p,null,'#ffffffd4',sw*.34)
+ let w=thick?8.8:6.4;
+ const base=inSoup?'#eaa33b':'#d5b783',cream=inSoup?'#fff5d7':'#fff8e9';
+ oval(0,1,64,27,radial(-4,0,66,cream,base+'b0',base+'00'));
+ // Interleave a few loose turns. The ends tuck under the next fold.
+ const body=grad(-61,0,61,0,inSoup?'#ffd379':'#e8ca95',cream,'#fffdf3',cream,inSoup?'#ecac45':'#e8ca95');
+ function loop(d){
+ let p=new Path2D(d);
+ path(p,null,inSoup?'#cb771fba':'#b189557a',w+1.4);
+ path(p,null,body,w);
+ g.save();g.translate(-.45,-w*.21);path(p,null,'#fffff7b8',w*.28);g.restore()
  }
- // Top graceful S-folded silky ribbons
- for(let j=-2;j<=2;j++){
- let p=new Path2D();p.moveTo(-42+j*4,j*5-8);p.bezierCurveTo(-14,j*5-20,16,j*5+12,44-j*3,j*4-2);
- path(p,null,'#ba8c5077',sw+1.6);path(p,null,'#fff8e7',sw);path(p,null,'#ffffffe0',sw*.34)
+ loop('M-22 15C-59 22-79-4-41-17S36-23 54-14C76-1 41 17 9 15');
+ loop('M-47-9C-23-34 17-7 38-12S65 2 54 14C39 28 3 23-15 14S-47 1-57 10');
+ loop('M36-3C19 11-17-15-48-7S-58 28-13 22C16 18 38-7 59 0');
+ loop('M-10-14C26-26 62-20 53-4S4 9-19 15C-43 23-63 5-43-2S-4 9 10 5');
+ loop('M-55 6C-37-12-12-4 6 7S39 29 55 12C63 2 41-6 29-4');
+ loop('M-33 10C-5 6 13-18 37-10S30 16 5 14C-18 12-30-12-48-7');
+ if(inSoup){
+ at(0,0,1,0,()=>oval(0,0,75,75,radial(0,0,75,'#ffedb511','#ffd36e24','#f6ac3d78','#ffbc4300')),.48);
+ arc(0,1,65,25,.32,1.28,'#fff7c6c9',1.4);
+ arc(-3,1,65,24,2.3,3.32,'#fff1b799',1.2)
  }
  })
 }
@@ -837,52 +843,192 @@ function bowl(){
  broth(rng)
 }
 function garnish(){
- slice(-123,-21,1.05,-.33);slice(-122,-4,1.1,-.35);slice(-126,14,1,-.34);
- shoots(80,-45,.8,.3);greens(139,-14,.96);shoots(143,6,.7,.15,1);
- coil(-7,18,1.12);
- egg(100,35,.99,.4);egg(154,26,.87,-.33);
- bloom(-186,0,.76);greens(-95,38,.59);bloom(-70,53,.57);
- for(let i=0;i<50;i++){let a=i*1.54,t=rng(),x=cos(a)*188*t,y=sin(a)*66*t;
- if(abs(x)<40)continue;at(x,y,.36+rng()*.65,a,()=>{oval(0,0,6,3.8,i%4?'#679648':'#bd3c1b','#424d21',1);oval(0,0,3,1.7,'#d8ce80')})}
+ g.save();
+ let rim=new Path2D();rim.ellipse(0,0,256,88,0,0,TAU);g.clip(rim);
+ // Diffuse light through the oil, then reuse the ritual's warm meniscus on each piece.
+ at(-36,-5,1,0,()=>oval(0,0,252,252,radial(0,0,252,'#fff8b443','#ffd97121','#ffd24b00')),.39);
+ function steep(x,y,s,a,rx,ry,depth,draw){
+ at(x,y,s,a,()=>immersed(rx,ry,depth,1,draw))
+ }
+ function piece(id,j,x,y,s,a){
+ let [rx,ry,depth]=id===8?[29,4.6,.62]:id===9?[19,9,.24]:id===11?[34,7,.52]:[10,4,.14];
+ steep(x,y,s,a,rx,ry,depth,()=>drawPiece(id,j,id===9 ? .82 : 1,1,0))
+ }
+ // Crisp cut ends of caoya peek out from behind the pea tendrils and folded bean curd.
+ for(let [x,y,s,a] of [[55,-52,1.16,.17],[89,-49,1.1,.29],[68,-38,1.25,-.06],[97,-31,1.07,.24],[61,-24,1.05,.12],[85,-16,1.13,-.14]])piece(8,0,x,y,s,a);
+ for(let [x,y,a] of [[154,-4,-.17],[162,5,-.16],[146,13,.06]])piece(11,0,x,y,1.09,a);
+ function pea(x,y,s,a){
+ at(x,y,s,a,()=>{
+ path('M-38 15Q-19 8-4 0T36-9C47-9 47-20 40-18Q35-17 39-14',null,'#427732',2.8);
+ path('M-34 14Q-20 8-7 2T33-9',null,'#d4e980',.95);
+ for(let [j,dx,dy,k,r] of [[2,-11,-6,1.07,1.12],[0,4,-13,.95,.67],[3,21,-12,1.1,2.22],[1,36,-3,.91,2.99],[4,14,4,1.12,.2],[5,-7,9,.98,2.81],[0,-23,3,.76,.76]])piece(9,j,dx,dy,k,r)
+ oval(9,1,49,27,radial(9,1,49,'#ffdd5645','#ffcc4312','#f3b92b00'))
+ })
+ }
+ pea(144,-28,1.11,-.06);pea(93,-4,.74,.56);
+ // Loose fan of ham and tenderloin, with curled edges and fine marbling.
+ for(let [i,x,y,s,a] of [[0,-127,-32,1.04,-.27],[1,-119,-15,1.12,-.36],[2,-134,5,1.16,-.32],[3,-126,21,1.04,-.13]]){
+ steep(x,y,s,a,49,18,.52,()=>{
+ let ham=i<2;
+ let d='M-47-5Q-40-18-23-16C-4-21 6-10 24-16Q48-22 48-6C54 3 42 14 31 13Q12 19-2 14T-29 14Q-50 15-47-5Z';
+ path(d,grad(0,-18,0,17,...(ham?['#ffbd87','#bf4331','#e0764e','#982f20']:['#ffe2bd','#eea07a','#c56342','#f6b783'])),'#b76030',1);
+ path('M-45-5Q-39-18-24-15C-7-21 9-9 26-15Q43-19 47-10Q37-13 26-10C6-2-8-14-22-10T-45-5','#ffedcb');
+ path('M-40 1Q-32-7-16-4T10-2Q29-2 39-8M-19 6Q-13 3 7 6T32 3',null,ham?'#ffd5a0':'#ffe1be',1.5);
+ path('M-38-11Q-30-15-19-14M18-12L30-15M-46 1Q-43 13-30 12',null,'#fffae8',1.6);
+ if(!ham)path('M-47 3Q-39 11-28 6Q-19 5-14 15Q-30 11-39 13Q-47 12-47 3',grad(0,4,0,16,'#fff9db','#f3b584'));
+ for(let j=0;j<7;j++)oval(-34+j*11,sin(j+i)*5+1,1.4+j%3,.88,'#fff6d994',null,0,-.28);
+ arc(-8,5,37,9,.29,1.53,'#ffecacbc',1.4);
+ for(let j of [-31,-25,19]){
+ let dy=sin(j+i)*5+4;
+ oval(j,dy,2.4,1.8,'#ffcf6f99','#ffd78c99',.5);
+ oval(j-.6,dy-.6,1.2,.7,'#fffae1')
+ }
+ })
+ }
+ coil(-6,20,1.32,false,true);
+ // Ruffled, translucent egg whites and a high, lacquer-bright yolk.
+ for(let [x,y,s,a] of [[162,23,.89,-.31],[107,35,1.06,.2]]){
+ steep(x,y,s,a,35,23,.53,()=>{
+ path('M-34-4Q-30-20-16-19Q-4-26 8-21C28-22 38-9 34 6Q35 16 18 18C5 26-15 24-26 15Q-37 12-34-4Z',radial(-6,-10,41,'#ffffff','#fffae7','#f7d99a','#dfa14dce'),'#ffdc8e',1.4);
+ path('M-30-5Q-28-15-16-16M11-19Q26-18 29-8',null,'#fffef7',2.4);
+ oval(1,0,19,16,radial(-5,-7,23,'#fff27c','#ffba16','#f28106','#c9500b'),'#ed9010',.85);
+ oval(-5,-7,5.8,2.5,'#fffde0',null,0,-.43);oval(3,-9,1.6,1.1,'#fff8bc');
+ arc(1,0,16,14,.49,1.37,'#ffd343ad',1.5)
+ })
+ }
+ pea(-111,40,.82,-.45);
+ for(let [x,y,s] of [[-187,-5,.74],[-65,52,.5],[199,-11,.42]]){
+ steep(x,y,s,0,33,27,.22,()=>{
+ at(0,0,1,0,()=>bloom(0,0,1),.8);
+ oval(0,-1,7,5.6,radial(-1,-3,8,'#fff488','#f5a519','#c75d06'))
+ })
+ }
+ for(let [x,y,a] of [[-210,13,.5],[-202,20,-.4],[-71,-49,.1],[73,53,-.44],[48,60,.6],[187,-33,.14]])piece(10,1,x,y,.85,a);
+ // Keep the yolks and the centre of the noodle nest clear of chopped aromatics.
+ let rand=seeded(158);
+ for(let [x,y] of [[-168,24],[-98,-36],[-86,6],[-114,50],[-43,61],[73,-38],[79,12],[131,9],[192,20],[65,43]]){
+ for(let i=0;i<3;i++)at(x+rand()*25-12,y+rand()*14-7,.55+rand()*.59,rand()*2-.8,()=>{
+ let chili=i===0;
+ oval(0,0,6.2,3.9,chili?'#c13812':'#3b822b',chili?'#e56821':'#346725',1.1);
+ oval(.3,.4,3.5,1.85,chili?'#ffb83e':'#ddeb86');
+ arc(-.4,0,5,3,3.42,5.19,'#fff9c4',1)
+ })
+ }
+ g.restore()
 }
 // Two lacquered chopsticks and individual ribbons of rice
-function chop(x,y,a){
- at(x,y,1,a,()=>{path('M0-4L537-9Q546 0 537 9L0 4Q-6 0 0-4',grad(0,-9,0,9,'#1f100a','#ad7143','#542314','#321810','#1b100d'),'#351b10',1.35);
+function chop(x,y,a,length=1){
+ at(x,y,length,a,()=>{path('M0-4L537-9Q546 0 537 9L0 4Q-6 0 0-4',grad(0,-9,0,9,'#1f100a','#ad7143','#542314','#321810','#1b100d'),'#351b10',1.35);
  for(let l of [15,21,375,381,404,519,525])box(l,-(4+l*.008),l===381?13:2,8+l*.016,grad(0,-9,0,9,'#90572c','#ffe7a4','#c78739','#7a4425'));
- line(32,-2,365,-4,'#db9b62',1.2)})
+ line(32,-2,365,-4,'#db9b62',1.2)},1)
 }
-function lift(thick=false){
- // Smooth, silky, parallel-draping Yunnan rice noodle curtain pinched neatly by chopsticks
- chop(-102,-242,-.355);
- let count=thick?11:15,sw=thick?7.8:5.7;
- for(let i=0;i<count;i++){
- let f=i/(count-1),x=-54+f*88,yTop=-254-f*31;
- let sway=sin((f-.5)*2.4)*9,fan=(f-.5)*34;
+// The fixed table view uses a shallower angle so both handles clear the status badge.
+function lift(thick=false,tableRise=null){
+ const table=tableRise!==null,up=table?tableRise:1;
+ const tip=-33-up*(table?155:209),angle=table?-.128:-.355;
+ const n=thick?9:12,w=thick?12.6:9.3;
+ const slope=Math.tan(angle);
+ const length=table ? .91 : .956;
+ if(!table)at(-12,-55,1,0,()=>oval(0,0,164,164,radial(0,0,164,'#ffe49865','#ffdf7a2b','#ffd37c00')),.77);
+ chop(-102,tip,angle,length);
+ // Each group follows the same descending S, with a different turn at the waterline.
+ function strand(i,layer){
+ let f=i/(n-1),u=f-.5,phase=i*2.37+layer*.9;
+ let x=-9+u*99+sin(phase)*1.4;
+ let y=tip+(x+102)*slope-5+cos(phase)*1.55;
+ let bias=sin(phase)*4;
+ let neck=-14+u*65+bias,belly=2+u*74+bias*1.6;
+ let foot=-11+u*96+cos(phase)*10;
+ // The near bundle slips diagonally across the back one as its weight turns.
+ if(layer===2){
+ let drift=sin(f*TAU)*14;
+ neck+=drift*.34;
+ belly+=drift-6;
+ foot+=drift*1.36-6
+ }
+ let end=3+layer*8+sin(phase)*10+cos(u*PI)*9;
+ let turn=(f<.48?-1:1)*(18+sin(phase)*9);
+ let surface=layer===2&&i%3===2;
+ if(surface){
+ foot+=8*sin(phase);
+ end=29+cos(i)*9;
+ turn=(i%2?1:-1)*(19+6*sin(i))
+ }
+ if(layer===0&&i===n-1){neck+=7;belly+=8;foot+=7}
+ // At the start of the lift there is only enough length for a short, soft fold.
+ if(table){
+ neck+=(x+(foot-x)*.22-neck)*(1-up);
+ belly+=(x+(foot-x)*.63-belly)*(1-up)
+ }
+ let width=w*(.94+.06*cos(phase)),r=width*.55;
  let p=new Path2D();
- // Smooth fold over upper chopstick -> graceful vertical gravity drape -> gentle flare into golden soup
- p.moveTo(x-4,yTop+20);
- p.quadraticCurveTo(x+1,yTop-12,x+5,yTop+3);
- p.bezierCurveTo(x+4+sway*.4,yTop+96,x+fan*.45-sway*.5,yTop+194,x+fan,16+sin(f*PI)*12);
- p.quadraticCurveTo(x+fan-8,32,x+fan-22,28+sin(f*3)*5);
- path(p,null,'#9c642e99',sw+1.9);
- path(p,null,grad(x,yTop,x+fan,32,'#fffdf5','#fff7df','#fceac2','#f4d498','#e9b96a'),sw);
- path(p,null,'#ffffffd9',sw*.32)
+ // A rounded saddle wraps from the far side of the stick into the compressed neck.
+ p.moveTo(x-r*.42,y+.4);
+ p.bezierCurveTo(x+r*.12,y-4,x+r*.79,y-3.2,x+r*.64,y+6);
+ let lean=(belly-x)*.16;
+ p.bezierCurveTo(x+r*.5,y+7+up*8,neck-lean,y*.84,neck,y*.73);
+ let sway=(foot-neck)*.16;
+ p.bezierCurveTo(neck+lean*1.4,y*.57,belly-sway,y*.51,belly,y*.36);
+ let cx=belly+sway,cy=y*.21,fy=max(cy,end-36);
+ p.bezierCurveTo(cx,cy,foot,fy,foot+turn*.32,end-12);
+ p.bezierCurveTo(foot+turn*.62,end+9,foot+turn*1.44,end-4,foot+turn*1.47,end+7);
+ if(surface)p.bezierCurveTo(foot+turn*1.5,end+18,foot+turn*.3,end+20,foot-turn*.5,end+13);
+ // Off-centre highlights give the rice starch a translucent, round section.
+ let edge=grad(0,y,0,end+12,'#ae683baa','#c6843b87','#d8842780','#b86c2082','#bf681a00');
+ let body=grad(0,y,0,end+14,
+ layer?'#e3b67e':'#e0ae67',layer===2?'#e4b374':layer?'#dfaa6a':'#c58542',
+ layer===2?'#f6cd82':layer?'#e7ae60':'#dc983e',layer===2?'#edb85d':layer?'#f0ad49':'#d98c29','#fbb64a40');
+ // The near curls catch light above the water for longer than the far ones.
+ if(surface){
+ edge.addColorStop(.93,'#ca7921b3');
+ body.addColorStop(.93,'#f1ba68')
  }
- chop(-90,-223,-.302);
- // 4 silky foreground strands hugging across the front chopstick for realistic 3D pinch depth
- for(let idx of [1,4,7,10]){
- let f=min(1,idx/(count-1)),x=-54+f*88,yTop=-254-f*31,fan=(f-.5)*30;
- let p=new Path2D();
- p.moveTo(x+3,yTop-4);
- p.bezierCurveTo(x+7,yTop+84,x+fan*.4-5,yTop+182,x+fan+4,18+sin(f*PI)*10);
- path(p,null,'#a46b3288',sw+1.6);
- path(p,null,grad(x,yTop,x+fan,26,'#fffef8','#fff5da','#f8dfb0'),sw*.92);
- path(p,null,'#ffffffeb',sw*.3)
+ path(p,null,edge,width+1.3);
+ path(p,null,body,width);
+ g.save();g.translate(-width*.075,-.47);
+ let pearl=grad(0,y,0,end+14,'#fffae5d4',layer===2?'#ffefcfaf':'#ffe3ab52',layer===2?'#fff9dfde':'#fff4cab4',surface?'#fffbedf5':'#fff1c493','#fff2c500');
+ if(surface)pearl.addColorStop(.94,'#fff5cfe3');
+ path(p,null,pearl,width*.8);
+ if(layer){
+ g.translate(-width*.088,-.15);
+ path(p,null,grad(0,y,0,end+9,'#fffffff2','#fffde756','#fffff1a3',surface?'#fffeeadf':'#fff7d665','#fff6d600'),width*.43);
+ g.translate(-width*.075,0);
+ let shine=grad(0,y-3,0,end+9,'#ffffff','#fffef54d','#ffffed99','#fffaf240','#ffffffe8','#fff8d500');
+ if(surface)shine.addColorStop(.96,'#ffffeaea');
+ path(p,null,shine,width*.16)
  }
- // Subtle glistening broth droplets clinging to lower lifted noodles
- for(let [dx,dy] of [[-24,-62],[6,-86],[28,-54],[-6,-34]]){
- oval(dx,dy,2.3,3.8,'#ffea9e99','#d4922a66',.7)
+ g.restore();
+ if(layer===2){
+ oval(x-r*.25,y+.26,r*.58,r*.3,'#fffffff5',null,0,-.67);
+ if(i%3===2||i===0){
+ // Sample the descending cubic so beads stay on their strand through the lift.
+ let t=.14+.14*(i%4),a=1-t;
+ let dx=a**3*belly+3*a*a*t*cx+3*a*t*t*foot+t**3*(foot+turn*.32);
+ let dy=a**3*y*.36+3*a*a*t*cy+3*a*t*t*fy+t**3*(end-12);
+ at(dx-width*.29,dy,up*(1+.23*sin(i)),0,()=>{
+ path('M0-7C-1-3-5 1-2 4C0 6 4 4 3 1Z',grad(0,-6,0,5,'#ffc05610','#e78a1cbd','#ffc550','#fff6bd'));
+ oval(-1.3,1,1,1.55,'#fffdf8')
+ })
  }
+ }
+ }
+ for(let i=0;i<n;i++)strand(i,0);
+ chop(-91,tip+11,angle+.043,length);
+ for(let i=1;i<n;i+=3)strand(i,1);
+ for(let i=0;i<n;i+=3)strand(i,2);
+ for(let i=2;i<n;i+=3)strand(i,2);
+ // Broken highlights trace a small bow wave where the last turns slip under the oil.
+ at(-6,24,1,0,()=>{
+ at(0,0,1,0,()=>oval(0,0,87,87,radial(0,0,87,'#ffc45436','#ffc75d25','#ffca5400')),.31);
+ path('M-79-6Q-63-15-40-6T-6-2Q12-9 31-3T77-8Q64 21 8 22T-79-6',grad(0,-7,0,21,'#ffdf813b','#f7ac3a44','#ffcf6100'));
+ path('M-78-6Q-66-14-49-9M-29-2Q-18 2-5-2T16-6M36-2Q56 2 71-6',null,'#fffbd3d9',1.55);
+ arc(0,-2,86,22,.23,1.07,'#fff2aad1',1.6);
+ arc(-4,2,76,18,1.77,2.46,'#fffddcba',1.3);
+ for(let [x,y,r] of [[-63,-4,4],[-55,-2,2],[-31,3,6],[23,-3,3],[33,4,5],[60,7,3],[72,3,6]]){
+ oval(x,y,r,r*.49,'#f1912155','#ffec92be',.8);
+ arc(x,y,r*.87,r*.43,3.43,5.05,'#fffce9',1.25)
+ }
+ })
 }
 function foreground(){
  // Indigo woven runner
@@ -918,7 +1064,8 @@ function renderHero(){
  if(x+900*s<w){let edge=x+899*s;box(edge-106*s,0,109*s,h,grad(edge-106*s,0,edge,0,'#f7f3ec00','#f7f3ec'))}
  let steam=$('.steam');steam.setAttribute('viewBox','0 0 '+w+' '+h);
  $('#vapors').setAttribute('transform','translate('+x+' '+y+') scale('+s+')');
- $('#vapors').innerHTML=Array.from({length:6},(_,i)=>'<path transform="translate('+(225+i*73)+' '+(440+i%2*26)+')" d="M0 0C-76-108 64-123 12-208S-35-312 23-358" stroke-width="'+(i%2?11:18)+'"/>').join('')
+ let wisps=[[242,445,17,1],[316,458,10,-.8],[356,427,13,1.25],[505,450,15,-1.2],[568,439,9,.83],[605,465,15,-1]];
+ $('#vapors').innerHTML=wisps.map(([left,top,width,bend],i)=>'<path transform="translate('+left+' '+top+') scale('+bend+' '+(.74+i%3*.13)+')" d="M0 0C-8-46 37-76 11-124S-13-204 9-238S40-302 15-348" stroke-width="'+width+'" style="animation-delay:-'+(i*1.17+.8)+'s"/>').join('')
 }
 renderHero();
 
@@ -1729,30 +1876,10 @@ function drawCrossing(k,thick){
 function drawRitualLift(k,thick){
  let up=easeBetween(.68,.995,k);
  if(!up)return;
- let alpha=easeBetween(.675,.745,k),w=thick?5.6:4,n=thick?12:17;
- at(crossingEndX+6,crossingEndY,1,0,()=>{
+ let alpha=easeBetween(.675,.745,k);
+ at(crossingEndX+6,crossingEndY-11,.56,0,()=>{
  g.globalAlpha*=alpha;
- let y=-18-up*143;
- at(-58,y+5,.75,-.31,()=>chop(0,0,0));
- // A folded strand passes in front of the second stick in every fourth row.
- function drape(i,front){
- let f=i/(n-1),x=-27+f*51,top=y-4-f*16,foot=x+(f-.5)*15+3*sin(i*1.84);
- let end=2+sin(3.4*f)*8+sin(i*1.72)*3,sway=sin(i*.83)*3.3;
- let p=new Path2D();p.moveTo(x-3,top+13);
- p.quadraticCurveTo(x,top-8,x+3,top+1);
- p.bezierCurveTo(x+2+sway,top*.66,foot-sway,top*.23,foot,end-9);
- p.bezierCurveTo(foot+1,end+1,foot-7,end+4,foot-14+5*cos(i),end+1);
- path(p,null,'#b67f42a6',w+1.3);
- path(p,null,grad(x,top,foot,6,'#fffef8','#fff5da','#ffebbe','#f0bf72'),w);
- path(p,null,front?'#ffffffed':'#fffef1bd',w*.34)
- }
- for(let i=0;i<n;i++)if(i%4!==1)drape(i,false);
- at(-53,y+17,.75,-.267,()=>chop(0,0,0));
- for(let i=1;i<n;i+=4)drape(i,true);
- for(let i=0;i<4;i++){
- let x=-24+15*i;
- oval(x-1,-up*(26+11*(i%3)),1.6,2.7,'#ffed9aa6','#e9ae5890',.7)
- }
+ lift(thick,up)
  })
 }
 
@@ -1850,7 +1977,7 @@ function paintPot(t){
  let tx=(crossingEndX-BOWL_X)/BOWL_S,ty=(crossingEndY-BOWL_Y)/BOWL_S;
  at(tx,ty,1,0,()=>{
  g.globalAlpha*=amount;
- inBroth({id:0,tx:0,ty:0,rx:70,ry:30,depth:.49,landAge:1},t,()=>coil(0,0,.99*sqrt(amount),thickNoodle))
+ inBroth({id:0,tx:0,ty:0,rx:70,ry:30,depth:.49,landAge:1},t,()=>coil(0,0,.99*sqrt(amount),thickNoodle,true))
  });
  for(let start of [.425,.494,.57,.67,.77])drawSplash(tx,ty,(k4-start)/.16,1.12)
  }
