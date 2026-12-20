@@ -127,37 +127,59 @@ section:not(#intro){padding:94px 0 106px}
 .meter{height:3px;background:#dcd0bf;margin:12px 0}
 .meter div{height:100%;width:0;background:var(--red);transition:width .35s}
 
-#ritual{background:radial-gradient(ellipse at 37% 55%,#3e2920,transparent 47%),var(--clay);color:#faefd9;position:relative;isolation:isolate}
+#ritual{background:radial-gradient(ellipse at 32% 46%,#4c2e20 0%,#261914 54%,#16100d 100%);color:#faefd9;position:relative;isolation:isolate;overflow:hidden}
+#ritual .paper{opacity:.09;mix-blend-mode:screen}
+#ritual .band{opacity:.42;filter:brightness(1.75)}
+#ritual .band.top{top:0;bottom:auto}
 #ritual .kicker,#ritual .num,#ritual .link{color:#e8b875}
-#ritual .lead,#ritual .small{color:#c7b49b}
-.stage{display:grid;grid-template-columns:1.6fr 1fr;align-items:center;gap:4%}
-.scene{position:relative;isolation:isolate}
-.scene canvas{width:100%}
-.scene:before,.scene:after{content:"";position:absolute;inset:1% 12%;border:1px solid #ffc87b24;border-radius:50%;z-index:-1}
-.scene:after{inset:4% 15%;border-style:dashed}
-.temperature{position:absolute;top:5%;left:2%;font:42px Georgia;color:#f3c985;line-height:1.05}
-.temperature small{display:block;font:12px var(--sans);margin-bottom:6px}
-.temperature sup{font-size:21px}
-.switch{display:inline-flex;padding:3px;border:1px solid #a28b6866;border-radius:5px}
+#ritual .lead,#ritual .small{color:#cbb89e}
+.stage{display:grid;grid-template-columns:1.58fr 1fr;align-items:start;gap:3.6%}
+.scene{position:relative;isolation:isolate;border-radius:6px;border:1px solid #d9b17436;background:radial-gradient(ellipse at 50% 45%,#362218,#18100d 78%);box-shadow:0 24px 60px #09050385,inset 0 0 0 6px #1a120f;overflow:hidden}
+.scene:before,.scene:after{content:"";position:absolute;width:22px;height:22px;border:2px solid #dfba7a88;pointer-events:none;z-index:3}
+.scene:before{top:10px;left:10px;border-right:0;border-bottom:0}
+.scene:after{bottom:10px;right:10px;border-left:0;border-top:0}
+.scene canvas{width:100%;display:block;touch-action:manipulation}
+.hud-bar{position:absolute;top:16px;left:18px;right:18px;display:flex;align-items:flex-start;justify-content:space-between;pointer-events:none;z-index:2;gap:12px}
+.temperature{font:38px Georgia;color:#f5cd89;line-height:1.02;background:#19110dc7;border:1px solid #d4a65e4a;padding:9px 15px 10px;border-radius:4px;backdrop-filter:blur(4px)}
+.temperature small{display:block;font:11px var(--sans);letter-spacing:.14em;color:#cfb693;margin-bottom:4px}
+.temperature sup{font-size:19px}
+.stage-pill{font-size:12px;letter-spacing:.1em;color:#f5d59c;background:#1c130fd4;border:1px solid #d4a65e55;padding:7px 13px;border-radius:99px;display:inline-flex;align-items:center;gap:8px}
+.stage-pill i{width:7px;height:7px;border-radius:50%;background:#e4a546;box-shadow:0 0 8px #f5b953}
+.scene-hint{position:absolute;bottom:12px;right:16px;white-space:nowrap;font-size:12px;letter-spacing:.08em;color:#e5cda8;background:#17100cd9;border:1px solid #caa16842;padding:5px 14px;border-radius:99px;pointer-events:none;z-index:2}
+.rail{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:16px}
+.rail span{font-size:12px;color:#a99278;padding-bottom:7px;border-bottom:2px solid #9174543d;text-align:center;letter-spacing:.04em;transition:color .25s,border-color .25s}
+.rail span.on{color:#f8d493;border-color:#e8b86d}
+.rail span.done{color:#d3b992;border-color:#a33627}
+.switch{display:inline-flex;padding:3px;border:1px solid #a28b6866;border-radius:5px;background:#1a120f88}
 .switch button{padding:8px 18px;color:#e3ccac;border-radius:3px;font-size:14px}
-.switch button[aria-pressed=true]{background:#e8c38b;color:#342117}
-#readout{min-height:105px;font-size:14px;padding:18px 0;line-height:1.95;color:#d9c5a9}
-#readout svg{width:100%;height:76px}
+.switch button[aria-pressed=true]{background:#e8c38b;color:#342117;font-weight:600}
+#readout{min-height:112px;font-size:14px;padding:15px 0 14px;line-height:1.9;color:#decab0}
+#readout svg{width:100%;height:78px}
+.heat-layers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.heat-layers div{background:#291c16;border:1px solid #c99d6238;border-radius:3px;padding:7px 9px;font-size:11px;line-height:1.45;color:#cdb597}
+.heat-layers b{display:block;font:600 13px Georgia;color:#f6cf8a;margin-top:2px}
 #steps{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.step{position:relative;display:flex;flex-direction:column;gap:5px;align-items:start;padding:16px 19px;background:#ffdb9810;border:1px solid #dcbf8d42;border-radius:4px;font:19px var(--serif);letter-spacing:.07em}
-.step small{font:13px Georgia;color:#ebbb7f}
-.step[aria-current],.step:hover{background:#75413275;border-color:#efbd76}
-.step.done:after,.step[aria-current]:after{content:"✓";position:absolute;right:13px;top:11px;font-size:16px;color:var(--gold)}
+.step{position:relative;display:flex;flex-direction:column;gap:4px;align-items:start;padding:14px 16px;background:linear-gradient(160deg,#2c1e18,#201612);border:1px solid #dcbf8d42;border-radius:4px;font:18px var(--serif);letter-spacing:.06em;text-align:left}
+.step small{font:12px Georgia;color:#ebbb7f}
+.step em{font:normal 11px/1.4 var(--sans);color:#b89f82;letter-spacing:.02em}
+.step[aria-current],.step:hover{background:linear-gradient(160deg,#5b2f21,#3a1e16);border-color:#efbd76;box-shadow:0 6px 18px #0a040255}
+.step.done{border-color:#9b7a4f66;background:#231914}
+.step.done:after,.step[aria-current]:after{content:"✓";position:absolute;right:12px;top:11px;font-size:15px;color:var(--gold)}
 .step[aria-current]:after{content:"↘";color:#ffde9d}
-.tip{margin-top:16px;color:#efc386;font-size:14px;min-height:58px}
-.finish{padding:25px;border:1px solid #ddb58487;text-align:center;background:#241b17e6;animation:unveil .45s ease-out}
+.season-bar{display:flex;align-items:center;gap:9px;margin-top:14px;padding-top:13px;border-top:1px dashed #c8a26a3d;flex-wrap:wrap}
+.season-bar>span{font-size:12px;color:#c7ad8d;letter-spacing:.08em}
+.season-btn{font-size:12px;padding:6px 12px;border-radius:99px;border:1px solid #d5aa6e55;background:#2a1c15;color:#f3d8ad;letter-spacing:.04em}
+.season-btn:hover,.season-btn[aria-pressed=true]{background:#a33627;border-color:#e9b774;color:#fff7e8}
+.tip{margin-top:13px;color:#f3c987;font-size:13.5px;min-height:46px;padding:10px 13px;background:#261a14c4;border-left:2px solid #d9a554;border-radius:2px}
+.finish{padding:24px 22px;border:1px solid #ddb58487;text-align:center;background:linear-gradient(180deg,#2a1d17,#1d1410);border-radius:4px;animation:unveil .45s ease-out}
 @keyframes unveil{from{transform:translateY(10px) scale(.97);opacity:0}
 }
-.finish h3{font-size:25px;margin-bottom:14px}
-.finish .seal{writing-mode:horizontal-tb;margin-bottom:16px;font-size:16px;padding:8px}
+.finish h3{font-size:24px;margin-bottom:10px}
+.finish .seal{writing-mode:horizontal-tb;margin-bottom:14px;font-size:15px;padding:7px 14px}
 .finish p{font-size:14px;color:#ddcaaa}
-.finish .btn{margin-top:18px}
-.footnote{padding-top:17px;border-top:1px solid #dfc8a636;margin-top:18px}
+.finish .btn{margin-top:16px;width:100%}
+.finish .season-bar{justify-content:center;margin-top:14px}
+.footnote{padding-top:17px;border-top:1px solid #dfc8a636;margin-top:22px}
 .footnote button{white-space:nowrap}
 
 .tabs{border-bottom:1px solid var(--edge);margin-bottom:24px;gap:34px}
@@ -186,50 +208,103 @@ section:not(#intro){padding:94px 0 106px}
 .file input{inset:0;opacity:0;position:absolute;width:100%;cursor:pointer}
 .status{font-size:12px;overflow-wrap:anywhere;color:var(--red);margin-top:6px}
 
-#history{background:#f0e9db}
-#history .wrap>article{margin-top:74px;border-top:1px solid #c9bca7;padding-top:38px}
-.subhead{font-size:clamp(26px,2.1vw,38px);margin-bottom:26px;display:flex;align-items:center;gap:16px}
-.subhead:before{content:"";height:23px;width:4px;background:var(--red)}
-.timeline{display:grid;grid-template-columns:repeat(5,1fr);border:0;gap:0}
-.timeline button{font-family:var(--serif);font-weight:600;border-bottom:1px solid #c7b59b;padding:14px 0 19px}
-.timeline button:before{content:"";width:9px;height:9px;border:3px solid #f0e9db;background:#ae936d;position:absolute;bottom:-8px;left:calc(50% - 8px);transform:rotate(45deg);z-index:1}
-.timeline button[aria-pressed=true]:before{background:var(--red)}
-.timeline span{display:block;font:18px/2 Georgia,var(--serif);margin-bottom:4px}
-.story{display:grid;grid-template-columns:1fr 1.6fr;align-items:center;gap:35px;background:#faf7ee;padding:30px 4%;border-radius:3px}
-.story h3{font-size:25px;margin:8px 0}
-.story p{color:#635142;line-height:2}
-.film{position:relative;border:9px solid #211d19;border-width:22px 4px;aspect-ratio:16/9;background:#211d19;color:#fff7e0;overflow:hidden}
+#history{background:radial-gradient(ellipse at 86% 8%,#e7dbc4 0%,transparent 42%),radial-gradient(ellipse at 12% 58%,#e4d7be 0%,transparent 46%),linear-gradient(180deg,#efe7d7 0%,#f5efe3 40%,#ebe2d0 78%,#e4d9c5 100%);position:relative;isolation:isolate;overflow:hidden}
+#history .paper{opacity:.14}
+#history .band.top{top:0;bottom:auto;opacity:.65}
+.hist-backdrop{position:absolute;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
+.hist-backdrop svg{position:absolute;width:100%;left:0}
+.hist-backdrop .ridge-top{top:0;height:280px;opacity:.42}
+.hist-backdrop .ridge-bot{bottom:0;height:260px;opacity:.52}
+#history .wrap{position:relative;z-index:1}
+#history .wrap>article{margin-top:78px;padding-top:42px;position:relative}
+#history .wrap>article:before{content:"";position:absolute;top:0;left:0;right:0;height:5px;border-top:1px solid #bfa98b;border-bottom:1px solid #d8c8b0}
+.chapter-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:24px;flex-wrap:wrap}
+.chapter-tag{display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.14em;color:var(--jade);background:#faf5e9;border:1px solid #d5c5ab;padding:5px 12px;border-radius:3px}
+.chapter-tag b{color:var(--red);font-family:var(--kai);font-size:13px}
+.subhead{font-size:clamp(25px,2.1vw,36px);margin:0;display:flex;align-items:center;gap:14px}
+.subhead:before{content:"";height:24px;width:4px;background:linear-gradient(180deg,var(--red),var(--gold))}
+.timeline{display:grid;grid-template-columns:repeat(5,1fr);border:0;gap:0;position:relative}
+.timeline:after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,#c7b08e 12%,#c7b08e 88%,transparent)}
+.timeline button{font-family:var(--serif);font-weight:600;border-bottom:1px solid transparent;padding:14px 4px 20px;color:#6c5c4c}
+.timeline button[aria-pressed=true]{color:var(--red)}
+.timeline button:before{content:"";width:11px;height:11px;border:3px solid #f0e8d8;background:#b79c77;position:absolute;bottom:-6px;left:calc(50% - 6px);transform:rotate(45deg);z-index:1;transition:background-color .25s,transform .25s}
+.timeline button[aria-pressed=true]:before{background:var(--red);transform:rotate(45deg) scale(1.2)}
+.timeline span{display:block;font:18px/1.9 Georgia,var(--serif);margin-bottom:2px}
+.ornate{position:relative;background:linear-gradient(160deg,#fcf9f1,#f5eee0);border:1px solid #d7c7ae;box-shadow:0 12px 30px #4f381f14;border-radius:4px}
+.ornate:before,.ornate:after{content:"";position:absolute;width:14px;height:14px;border:2px solid #c39a5d;pointer-events:none}
+.ornate:before{top:8px;left:8px;border-right:0;border-bottom:0}
+.ornate:after{bottom:8px;right:8px;border-left:0;border-top:0}
+.story{display:grid;grid-template-columns:minmax(270px,1.02fr) 1.38fr;align-items:stretch;gap:30px;padding:26px 28px;margin-top:6px}
+.story-art{position:relative;border-radius:3px;overflow:hidden;border:1px solid #ccb99b;background:#261d18;min-height:228px;display:flex}
+.story-art canvas{width:100%;height:100%;object-fit:cover;display:block}
+.story-stamp{position:absolute;top:12px;right:12px;writing-mode:vertical-rl;font:13px/1.1 var(--kai);letter-spacing:.14em;color:#fff2d9;background:#a33627e6;border:1px solid #f4cf97;padding:6px 4px;border-radius:2px}
+.story-body{display:flex;flex-direction:column;justify-content:center;padding:4px 0}
+.story-body h3{font-size:26px;margin:9px 0 12px}
+.story-body p{color:#5a493a;line-height:1.95;font-size:14.5px}
+.story-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;padding-top:14px;border-top:1px dashed #d3c2a7}
+.story-meta span{font-size:12px;color:#554537;background:#efe6d4;border:1px solid #d7c6ab;padding:4px 10px;border-radius:2px}
+.story-meta b{color:var(--jade);margin-right:4px}
+.film{position:relative;border:8px solid #211c18;border-width:16px 8px 16px;aspect-ratio:16/9;background:#1b1613;color:#fff7e0;overflow:hidden;border-radius:4px;box-shadow:0 18px 38px #2c1d1229}
 .film canvas,.film video{height:100%;width:100%;object-fit:cover}
 .film video{object-fit:contain}
-.film figcaption{position:absolute;inset:0;padding:5%;display:flex;flex-direction:column;align-items:start;justify-content:space-between;background:linear-gradient(#28191345,transparent 30%,#241810d9)}
-.film h4{font-size:clamp(21px,2.1vw,38px)}
-.film figcaption small{padding:4px 11px;background:#201c16a6;border:1px solid #d4bb8c}
-.chapters button{width:100%;display:flex;gap:17px;border-bottom:1px solid #cbbb9f;padding:14px 0;text-align:left}
-.chapters button[aria-pressed=true]{color:var(--red)}
-.chapters strong{display:block;font:600 18px var(--serif);margin-bottom:6px}
-.chapters small{color:#66584b}
-.chapters .file{margin-top:19px}
-.analytics{display:grid;grid-template-columns:1fr 1.25fr;gap:22px;margin:21px 0}
-.chart{padding:24px 8%;border:1px solid #d8cbb7;background:#faf6ec}
-.chart h4{font-size:19px;margin-bottom:16px}
-.chart svg{width:100%;height:auto;max-height:205px}
+.film figcaption{position:absolute;inset:0;padding:4.5% 5%;display:flex;flex-direction:column;align-items:start;justify-content:space-between;background:linear-gradient(180deg,#1f140eb5 0%,transparent 34%,#1b120ce0 100%)}
+.film-top{display:flex;align-items:center;justify-content:space-between;width:100%;gap:10px}
+.film figcaption small{padding:4px 11px;background:#201b15bf;border:1px solid #d9b88288;color:#f3d6a3;border-radius:2px}
+.film-specs{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:#dec8a5;margin-top:6px}
+.film h4{font-size:clamp(20px,2vw,34px)}
+.chapters{display:flex;flex-direction:column;justify-content:space-between}
+.chapters button{width:100%;display:flex;gap:15px;border-bottom:1px solid #cfc0a8;padding:14px 10px;text-align:left;border-radius:3px}
+.chapters button[aria-pressed=true]{color:var(--red);background:#faf5e9;border-bottom-color:var(--red)}
+.chapters strong{display:block;font:600 17px var(--serif);margin-bottom:4px}
+.chapters small{color:#66584b;line-height:1.6}
+.shoot-note{margin-top:14px;padding:13px 15px;background:#f9f4e8;border:1px solid #d6c5ab;border-left:3px solid var(--jade);border-radius:3px;font-size:12.5px;color:#5d4e3f;line-height:1.75}
+.shoot-note strong{display:block;color:var(--jade);margin-bottom:3px;font-size:13px}
+.chapters .file{margin-top:14px;background:#faf5e9}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:16px 0 18px}
+.kpi{background:linear-gradient(180deg,#fcf8ef,#f5edde);border:1px solid #d8c8ae;border-top:3px solid var(--jade);padding:16px 18px;border-radius:3px}
+.kpi:nth-child(2){border-top-color:var(--red)}
+.kpi:nth-child(3){border-top-color:var(--gold)}
+.kpi:nth-child(4){border-top-color:var(--blue)}
+.kpi small{display:block;color:var(--muted);font-size:12px;margin-bottom:5px}
+.kpi strong{display:block;font:600 24px Georgia,var(--serif);color:var(--ink);line-height:1.25}
+.kpi em{display:block;font:normal 12px var(--sans);color:#6c5c4d;margin-top:4px}
+.analytics{display:grid;grid-template-columns:1fr 1.22fr;gap:20px;margin:18px 0}
+.chart{padding:22px 24px;border:1px solid #d8c8ae;background:linear-gradient(180deg,#fcf9f1,#f6efe1);border-radius:4px;position:relative}
+.chart:before{content:"";position:absolute;top:0;left:20px;width:36px;height:2px;background:var(--red)}
+.chart h4{font-size:18px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.chart h4 span{font:normal 11px var(--sans);color:var(--muted);letter-spacing:.06em}
+.chart svg{width:100%;height:auto;max-height:208px}
 .chart text{font-family:var(--sans)}
-.data-tag{font-size:13px;color:var(--red);letter-spacing:.06em}
-.share-grid{grid-template-columns:1fr .88fr;align-items:center}
-.form{max-width:510px}
-.form label{display:block;font-size:14px;margin-top:17px}
-.form input,.form select{display:block;width:100%;border:1px solid #c9bba4;background:#fcf8ef;padding:12px 15px;border-radius:3px;margin-top:6px;min-width:0}
-.form .btn{width:100%;margin-top:25px}
-.post{background:#cad2c8;display:grid;place-items:center;padding:36px 0;position:relative}
-.post canvas{width:min(68%,360px);box-shadow:0 14px 30px #18322d42;transform:rotate(2deg)}
-.social{margin-top:30px}
-.social .tabs{gap:20px;margin-bottom:12px;font-size:14px}
-.social p{font-size:14px;color:#5f5241}
-.social strong{display:block;margin-bottom:3px}
-footer{background:var(--blue);color:#f4eada;padding:35px 0;position:relative}
+.loop-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0 20px}
+.loop-card{background:#f9f4e7;border:1px solid #d6c5ab;padding:15px 17px;border-radius:3px;position:relative}
+.loop-card b{display:inline-block;font:600 12px Georgia;color:#fff6e4;background:var(--blue);padding:2px 8px;border-radius:2px;margin-bottom:7px}
+.loop-card strong{display:block;font:600 16px var(--serif);margin-bottom:5px;color:var(--ink)}
+.loop-card p{font-size:13px;color:#635343;line-height:1.7}
+.data-tag{font-size:13px;color:var(--red);letter-spacing:.06em;display:inline-flex;align-items:center;gap:8px}
+.data-tag:before{content:"";width:7px;height:7px;background:var(--red);transform:rotate(45deg)}
+.share-grid{grid-template-columns:1fr .92fr;align-items:center}
+.form{max-width:520px}
+.form label{display:block;font-size:14px;margin-top:15px}
+.form input,.form select{display:block;width:100%;border:1px solid #c9bba4;background:#fcf8ef;padding:11px 14px;border-radius:3px;margin-top:6px;min-width:0}
+.form .btn{width:100%;margin-top:22px}
+.card-themes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.card-themes button{padding:9px 12px;border:1px solid #c9b89d;background:#faf5e9;border-radius:3px;font-size:13px;color:#4f3f31}
+.card-themes button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff6e6}
+.post{background:radial-gradient(ellipse at 50% 42%,#3e5f6b 0%,#233a44 72%,#1a2c34 100%);display:grid;place-items:center;padding:40px 20px 44px;position:relative;border-radius:6px;border:1px solid #b9996b55;overflow:hidden;box-shadow:0 20px 42px #1b2a3030}
+.post:before{content:"";position:absolute;inset:0;background:var(--pattern) repeat;opacity:.14;pointer-events:none}
+.post:after{content:"";position:absolute;inset:12px;border:1px solid #e7c58c44;pointer-events:none;border-radius:3px}
+.post canvas{width:min(74%,356px);box-shadow:0 22px 44px #0b141880;transform:rotate(1.6deg);position:relative;z-index:1;border-radius:2px}
+.post-badge{position:relative;z-index:1;margin-top:18px;font-size:11.5px;letter-spacing:.1em;color:#e4d3b4;background:#142228b8;border:1px solid #d9b57d44;padding:4px 12px;border-radius:99px}
+.social{margin-top:26px;padding:16px 18px;background:#faf5e8;border:1px solid #d8c8ae;border-radius:4px}
+.social .tabs{gap:18px;margin-bottom:11px;font-size:13.5px}
+.social p{font-size:13.5px;color:#5a4d3c;line-height:1.8}
+.social strong{display:block;margin-bottom:4px;font-size:14px}
+footer{background:linear-gradient(180deg,#263f4b,#1d313b);color:#f4eada;padding:42px 0 38px;position:relative}
 footer .band{top:0;bottom:auto;filter:brightness(2)}
-footer strong{font:20px var(--serif)}
+footer strong{font:21px var(--serif)}
 footer p{font-size:13px;color:#d7d8cd;margin-top:8px}
+.foot-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.foot-tags span{font-size:11.5px;color:#e7d9bf;border:1px solid #d5ba8e44;background:#ffffff0d;padding:3px 10px;border-radius:2px;letter-spacing:.06em}
 
 dialog{position:fixed;inset:0 0 0 auto;width:min(520px,100%);height:100%;max-width:100%;max-height:none;margin:0;background:var(--paper);color:var(--ink);border:none;padding:0 34px 40px;overscroll-behavior:contain}
 dialog[open]{animation:slide .3s ease-out}
@@ -289,15 +364,17 @@ header{gap:9px}
 .info .line{border:0;margin:0}
 .food.big{flex-direction:row}
 .stage{grid-template-columns:1fr}
-.scene{max-width:610px;margin:auto}
-.stage aside{max-width:630px;margin:auto;width:100%}
-.step{padding:15px 19px}
-.temperature{font-size:34px}
-.share-grid{grid-template-columns:1fr .9fr}
-.post canvas{width:83%}
+.scene{max-width:680px;margin:auto;width:100%}
+.stage aside{max-width:680px;margin:auto;width:100%}
+.step{padding:14px 16px}
+.temperature{font-size:32px}
+.share-grid{grid-template-columns:1fr .92fr}
+.post canvas{width:82%}
 .analytics{grid-template-columns:1fr 1fr}
-.chart{padding:22px}
-.story{grid-template-columns:1fr 1.5fr;gap:15px}
+.kpi-grid{grid-template-columns:repeat(2,1fr)}
+.loop-grid{grid-template-columns:1fr}
+.chart{padding:20px}
+.story{grid-template-columns:1fr 1.25fr;gap:20px}
 .folio{font-size:12px}
 .down{left:57%}
 }
@@ -345,9 +422,16 @@ section:not(#intro){padding:57px 0 65px}
 .food.big canvas{width:80px}
 .info,.share-grid,.analytics,.story{display:block}
 .info .line{border-top:1px solid var(--edge);margin:22px 0 0;padding:16px 0 0}
-.stage{gap:8px}
-.scene{margin:0 -2vw}
-.temperature{font-size:28px;top:0;left:4%}
+.stage{gap:16px}
+.scene{margin:0}
+.hud-bar{top:10px;left:10px;right:10px}
+.temperature{font-size:24px;padding:6px 10px}
+.stage-pill{font-size:11px;padding:5px 10px}
+.scene-hint{font-size:11px;padding:4px 10px}
+.heat-layers{grid-template-columns:1fr}
+.kpi-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+.kpi strong{font-size:20px}
+.story-art{min-height:190px;margin-bottom:16px}
 .temperature sup{font-size:15px}
 .switch{display:flex}
 .switch button{flex:1}
@@ -435,19 +519,26 @@ dialog{padding:0 20px 32px}
 <button class="btn" id="fill">一键配齐正宗九品</button>
 <a class="btn ghost" href="#ritual" id="go">进入过桥演艺 →</a></div></aside></div>
 </div></section>
-<section id="ritual"><div class="wrap">
-<div class="section-head"><div><div class="kicker">第二幕 &nbsp; / &nbsp; 过桥演艺</div><h2>过桥 · 无火烹饪</h2></div><p class="lead">汤已离火，余热仍在。按“先生后熟、先荤后素”的次序，亲手把白练般的米线渡入汤中。</p></div>
+<section id="ritual"><div class="paper"></div><div class="band top"></div><div class="wrap">
+<div class="section-head"><div><div class="kicker">第二幕 &nbsp; / &nbsp; 过桥演艺</div><h2>过桥 · 无火烹饪</h2></div><p class="lead">滇南食案已摆好：紫陶海碗盛滚烫鸡汤，竹桥小碟依序陈列。按“先生后熟、先荤后素”的次序，亲手把白练般的米线渡入汤中。</p></div>
 <div class="stage">
-<div class="scene"><canvas id="pot" width="1240" height="950" role="img" aria-label="油封金汤的建水紫陶海碗，随投料呈现烫煮变化"></canvas><div class="temperature"><small>模拟汤温</small><span id="temp">96.2</span><sup> °C</sup></div></div>
+<div class="scene"><canvas id="pot" width="1320" height="1020" role="img" aria-label="滇南食案上油封金汤的建水紫陶海碗、竹编食桥小碟与红油葱花佐料，随投料呈现烫煮变化"></canvas>
+<div class="hud-bar"><div class="temperature"><small>模拟汤温</small><span id="temp">96.2</span><sup> °C</sup></div><div class="stage-pill"><i></i><span id="stageStatus">待启封汤 · 备齐九品</span></div></div>
+<div class="scene-hint" id="sceneHint">轻点前方竹桥小碟 或 右侧步骤按序投料</div>
+</div>
 <aside>
+<div class="rail" id="ritualRail"><span class="on">01 封汤</span><span>02 生荤</span><span>03 时蔬</span><span>04 过桥</span></div>
 <div id="cooking"><div class="switch" id="modes"><button aria-pressed="true">古法锁温</button><button aria-pressed="false">数智热传感</button></div>
 <div id="readout"></div>
-<div id="steps"><button class="step" aria-current="step"><small>01</small>滚油封汤</button><button class="step"><small>02</small>先入生荤</button><button class="step"><small>03</small>再投时蔬</button><button class="step"><small>04</small>玉带过桥</button></div>
-<div role="status" class="tip" id="tip">从第一步开始，轻点「滚油封汤」观察油膜。</div></div>
-<div class="finish" id="finish" aria-live="polite" hidden><span class="seal">过桥成礼</span><h3>一碗成礼 · 味通古今</h3><p>米线一头在原碗，一头落入金汤。两碗之间的这一程，藏着南湖桥上的牵挂。</p><a class="btn" href="#history">走进百年历史长卷 →</a><a class="link" href="#objects">先看 3D 文创展柜</a></div>
+<div id="steps"><button class="step" aria-current="step"><small>01</small>滚油封汤<em>鸡油铺面 · 隔绝蒸发</em></button><button class="step"><small>02</small>先入生荤<em>鹌鹑蛋 · 里脊 · 火腿</em></button><button class="step"><small>03</small>再投时蔬<em>草芽 · 豌豆尖 · 菊瓣</em></button><button class="step"><small>04</small>玉带过桥<em>细白米线 · 渡入热汤</em></button></div>
+<div class="season-bar"><span>点睛佐味</span><button class="season-btn" id="chiliBtn" aria-pressed="false">淋滇味红油</button><button class="season-btn" id="scallionBtn" aria-pressed="false">撒翠绿葱花</button></div>
+<div role="status" class="tip" id="tip">从第一步开始，轻点「滚油封汤」或点击食桥第一碟观察油膜。</div></div>
+<div class="finish" id="finish" aria-live="polite" hidden><span class="seal">过桥成礼</span><h3>一碗成礼 · 味通古今</h3><p>滚油锁住九十余度暖意，生荤时蔬渐次入汤，白练米线渡过两碗之间——这便是滇南食桌上的一场无火礼仪。</p>
+<div class="season-bar"><span>自由点缀</span><button class="season-btn" data-season="chili" aria-pressed="false">淋滇味红油</button><button class="season-btn" data-season="scallion" aria-pressed="false">撒翠绿葱花</button></div>
+<a class="btn" href="#history">走进百年历史长卷 →</a><a class="link" href="#objects">先看 3D 文创展柜</a></div>
 </aside></div>
 <div class="footnote row"><span class="small">温度与变色仅作工艺演示，不能判断熟度。实际食用须确保肉、禽、蛋彻底熟透。</span><button id="reset" class="link">↺　重新演绎</button></div>
-</div></section>
+</div><div class="band"></div></section>
 <section id="objects"><div class="wrap">
 <div class="section-head"><div><div class="kicker">第三幕 &nbsp; / &nbsp; 3D 非遗文创数智展柜</div><h2>器物 · 掌中观物</h2></div><p class="lead">取建水紫陶的沉色，借南湖石桥的弧度。拖动旋转器物，轻点编号，细看造型里的滇南记忆。</p></div>
 <div id="models" class="tabs"><button>过桥蓄热海碗</button><button>玉带过桥摆件</button><button>滇南暖岁印章</button></div>
@@ -458,28 +549,42 @@ dialog{padding:0 20px 32px}
 </div><aside class="side"><div class="kicker" id="edition"></div><h3 id="objectName"></h3><p id="objectDesc"></p><dl><div class="row"><dt>三角面数</dt><dd id="faces"></dd></div><div class="row"><dt>材质示意</dt><dd id="material"></dd></div></dl><div id="annotation" class="detail" aria-live="polite"></div>
 <label class="file">寒假 3D 建模对接位：支持一键替换为 Blender 导出之 .glb 模型<input id="glb" type="file" accept=".glb" aria-label="载入当前展品 GLB"></label><div class="status" id="modelStatus" role="status"></div><button class="link" id="restore" hidden>恢复程序模型</button></aside></div>
 </div></section>
-<section id="history"><div class="wrap">
-<div class="section-head"><div><div class="kicker">第四幕 &nbsp; / &nbsp; 影像与调研</div><h2>寻脉 · 百年历史长卷</h2></div><p class="lead">从南湖边的家常一餐，到今天的节庆团聚。沿着蒙自的水路与铁路，探寻一碗中餐如何被记住、被传授。</p></div>
+<section id="history"><div class="paper"></div><div class="band top"></div>
+<div class="hist-backdrop" aria-hidden="true">
+<svg class="ridge-top" viewBox="0 0 1440 280" preserveAspectRatio="none"><path d="M0 170Q220 90 480 148T960 112T1440 164V0H0Z" fill="#dfd3be"/><path d="M0 218Q290 132 580 185T1120 142T1440 198V0H0Z" fill="#e6dcc9" opacity=".72"/><use href="#cloud" x="62" y="28" width="240" height="62" style="color:#a98759;opacity:.45"/><use href="#cloud" x="1110" y="54" width="230" height="60" style="color:#53736b;opacity:.35"/></svg>
+<svg class="ridge-bot" viewBox="0 0 1440 260" preserveAspectRatio="none"><path d="M0 260V128Q240 66 510 122T1030 88T1440 136V260Z" fill="#d5c6ac" opacity=".62"/><path d="M0 260V172Q310 118 650 166T1190 128T1440 174V260Z" fill="#9fb2a8" opacity=".32"/></svg>
+</div>
+<div class="wrap">
+<div class="section-head"><div><div class="kicker">第四幕 &nbsp; / &nbsp; 历史、影像、调研与传播</div><h2>寻脉 · 百年历史长卷</h2></div><p class="lead">从南湖边的家常一餐，到入选人类非遗的中餐窗口。沿着蒙自的水路与铁轨，将历史考据、田野影像、数智调研与青年传播织成一卷。</p></div>
 <div class="tabs timeline" id="years"><button><span>明末清初</span>南湖传说</button><button><span>近代</span>铁路商埠</button><button><span>2014</span>国家级非遗</button><button><span>2026</span>中餐入列</button><button><span>2027</span>青年实践</button></div>
-<div class="story" aria-live="polite" id="story"></div>
-<article><h3 class="subhead">调研影像剧场</h3><div class="film-grid">
-<figure class="film"><canvas width="1280" height="620" id="poster"></canvas><figcaption id="caption"><small>寒假待拍摄 · 分镜预览</small><h4 id="shot"></h4></figcaption><video id="video" hidden controls playsinline preload="metadata"></video></figure>
-<div class="chapters"><div id="chapters"><button><i class="num">01</i><span><strong>非遗传承人口述</strong><small>老手艺是怎样教给下一代的？</small></span></button><button><i class="num">02</i><span><strong>蒙自草芽与甜水溯源</strong><small>从草芽田走向古城大井。</small></span></button><button><i class="num">03</i><span><strong>后厨“无火烹饪”特写</strong><small>追踪一勺鸡油与一缕米线的轨迹。</small></span></button></div><label class="file">＋ 为本章载入本地实拍影片<input id="movie" type="file" accept="video/*"></label><div id="videoStatus" class="status" role="status"></div></div></div>
+<div class="story ornate" aria-live="polite" id="story"></div>
+<article><div class="chapter-bar"><h3 class="subhead">调研影像剧场</h3><span class="chapter-tag"><b>卷二</b>田野纪录 · 口述与技艺</span></div><div class="film-grid">
+<figure class="film"><canvas width="1280" height="720" id="poster"></canvas><figcaption id="caption"><div class="film-top"><small>寒假待拍摄 · 分镜预览</small><small id="filmLoc">取景地：云南蒙自</small></div><div><h4 id="shot"></h4><div class="film-specs" id="filmSpecs"></div></div></figcaption><video id="video" hidden controls playsinline preload="metadata"></video></figure>
+<div class="chapters"><div id="chapters"><button><i class="num">01</i><span><strong>非遗传承人口述</strong><small>老手艺是怎样从灶台传给下一代的？</small></span></button><button><i class="num">02</i><span><strong>蒙自草芽与甜水溯源</strong><small>清晨草芽田与古城大井的物产起点。</small></span></button><button><i class="num">03</i><span><strong>后厨“无火烹饪”特写</strong><small>升格镜头追踪滚油封汤与白练过桥。</small></span></button></div>
+<div class="shoot-note" id="shootNote"></div>
+<label class="file">＋ 为本章载入本地实拍影片<input id="movie" type="file" accept="video/*"></label><div id="videoStatus" class="status" role="status"></div></div></div>
 </article>
-<article><h3 class="subhead">非遗数字化底数调研</h3><div class="data-tag" id="dataLabel">调研框架示意数据 · 寒假回填实测样本</div>
-<div class="analytics"><div class="chart"><h4>青年对制作技艺的认知</h4><svg id="donut" viewBox="0 0 370 180" role="img"></svg></div><div class="chart"><h4>青年接触过桥米线的渠道</h4><svg id="bars" viewBox="0 0 420 180" role="img"></svg></div></div>
+<article><div class="chapter-bar"><h3 class="subhead">非遗数字化底数调研</h3><span class="chapter-tag"><b>卷三</b>数智诊断 · 文旅转化路径</span></div><div class="data-tag" id="dataLabel">调研框架示意数据 · 寒假回填实测样本</div>
+<div class="kpi-grid" id="kpis"></div>
+<div class="analytics"><div class="chart"><h4>青年对制作技艺的认知<span>单选 · 合计 100%</span></h4><svg id="donut" viewBox="0 0 370 185" role="img"></svg></div><div class="chart"><h4>青年接触过桥米线的渠道<span>多选 · 触达占比</span></h4><svg id="bars" viewBox="0 0 420 185" role="img"></svg></div></div>
+<div class="loop-grid">
+<div class="loop-card"><b>STEP 01 · 摸清底数</b><strong>问卷摸底与田野访谈</strong><p>以跨省市青年样本与传承人口述双线互证，识别“听过名字但不知无火烹饪机理”的认知断层。</p></div>
+<div class="loop-card"><b>STEP 02 · 数智转译</b><strong>交互网页与 3D 器物建模</strong><p>把鸡油锁温曲线与建水紫陶纹样转译为可触摸、可旋转的云端体验，补足传统图文展陈短板。</p></div>
+<div class="loop-card"><b>STEP 03 · 破圈转化</b><strong>味觉明信片与滇南文旅</strong><p>借春节返乡窗口在短视频与小红书裂变扩散，串联“蒙自南湖—碧色寨—建水紫陶”实景文旅线路。</p></div>
+</div>
 <div class="row"><label class="file">导入汇总数据 CSV / JSON<input id="survey" type="file" accept=".json,.csv"></label><button id="demo" class="link">恢复示意</button></div>
 <div id="surveyStatus" class="status" role="status"></div>
 </article>
-<article><div class="share-grid"><div class="form"><h3 class="subhead">新春中餐非遗味觉明信片</h3><p class="muted">把这一碗滇南年味，寄给想念的人。</p>
+<article><div class="chapter-bar"><h3 class="subhead">新春中餐非遗味觉明信片</h3><span class="chapter-tag"><b>卷四</b>青年传播 · 定制海报导出</span></div><div class="share-grid"><div class="form"><p class="muted">把这一碗滇南风物与中餐礼仪，制成一张可保存分享的专属数字明信片。</p>
+<label>明信片版式<div class="card-themes" id="cardThemes"><button type="button" aria-pressed="true">滇南宣纸雅集（浅底）</button><button type="button" aria-pressed="false">紫陶暗金夜宴（深底）</button></div></label>
 <label>题款人<input maxlength="12" id="signature" placeholder="写下你的名字" value="东大青年"></label>
 <label>新春祝福<input maxlength="28" id="wish" value="愿你岁岁安康，常与家人共一桌。" placeholder="写下祝福，最多 28 字"></label>
 <label>选一句滇味寄语<select id="quote"><option>一碗过桥，山水相逢</option><option>甜水磨米，春在舌尖</option><option>一勺金汤，万家团圆</option><option>米线如丝，牵挂绵长</option></select></label>
 <button class="btn" id="download"><svg class="i" viewBox="0 0 24 24"><path d="M12 2v14m-6-6 6 6 6-6M4 16v5h16v-5"/></svg>下载宣传明信片 (PNG)</button>
-<div class="social"><strong>传播矩阵 · 文案预览</strong><div class="tabs" id="platform"><button>微信公众号</button><button>小红书</button><button>短视频</button></div><p id="socialText"></p></div></div>
-<div class="post"><canvas width="1080" height="1620" id="card" role="img" aria-label="新春味觉明信片实时预览"></canvas></div></div></article>
+<div class="social"><strong>全媒体传播矩阵 · 文案预览</strong><div class="tabs" id="platform"><button>微信公众号</button><button>小红书</button><button>短视频</button></div><p id="socialText"></p></div></div>
+<div class="post"><canvas width="1080" height="1620" id="card" role="img" aria-label="新春味觉明信片实时预览"></canvas><span class="post-badge">1080 × 1620 px · 高清 PNG 可打印 / 朋友圈适配</span></div></div></article>
 </div></section></main>
-<footer><div class="band"></div><div class="wrap row"><div><strong>桥渡滇味 · 过桥米线数字非遗馆</strong><p>东南大学 2027 寒假社会实践　/　数智焕新非遗，青春解码文明</p></div><a href="#intro" class="link">回到序幕 ↑</a></div></footer>
+<footer><div class="band"></div><div class="wrap row"><div><strong>桥渡滇味 · 过桥米线数字非遗馆</strong><p>东南大学 2027 寒假社会实践　/　数智焕新非遗，青春解码文明</p><div class="foot-tags"><span>国家级非遗 Ⅷ-235</span><span>人类非遗 · 中餐实践</span><span>交互网页 + 3D 建模</span><span>调研影像 + 青年传播</span></div></div><a href="#intro" class="link">回到序幕 ↑</a></div></footer>
 <dialog id="design" aria-labelledby="drawerTitle"><div class="row"><h2 id="drawerTitle">UI 规范看板</h2><button class="close" aria-label="关闭规范看板">×</button></div>
 <h3>01　滇南七色</h3><div class="swatches" id="swatches"></div>
 <h3>02　字体与层次</h3><div class="type-sample" style="font-family:STXingkai,KaiTi,var(--serif)">桥渡滇味</div><div style="font:600 22px var(--serif)">以一碗见风土</div><p>展题用行楷，章节用宋体，正文用系统黑体。</p><p class="small">展题 116 / 69　章节 46 / 28　正文 15 / 14　题注 12 px</p>
@@ -773,29 +878,141 @@ food.forEach(([name],i)=>{
 $('#fill').onclick=()=>{chosen=new Set(food.keys());refreshFood();restart()};
 $('#clear').onclick=()=>{chosen.clear();focusFood=0;refreshFood();restart()};
 refreshFood();
-// Ritual: fixed demo values sampled by stage, never presented as a food safety measurement.
-const pot=$('#pot'),base=canvas(1240,950),temps=[96.2,95.4,89.6,85.1,78.3];
-setup(base.getContext('2d'));g.scale(2,2);at(310,239,.88,0,()=>{oval(0,213,178,30,'#0e090683');bowl()});
-const tips=['从第一步开始，轻点「滚油封汤」观察油膜。','油膜已铺开。趁汤热，让鹌鹑蛋与薄肉片先入汤。','生荤已入，轮到草芽、嫩叶与熟配菜。','两碗相连。最后挑起米线，让白练过桥。','一碗成礼。'];
-const lore=['油星汇成薄薄一层，遮住水面。热汤看似平静，入口仍可能烫伤。','油封减缓水分蒸发，温热的厚陶碗也有助于减少汤刚入碗时的热损失。','薄片缩短了热量从表面传到中心的距离。投料会吸热，汤温随之下降。','草芽清脆，豆皮吸汤，熟鸡片随后添入。次序里也藏着对口感的照顾。','一头在碗里，一头已落汤，米线架起一道可以入口的桥。'];
+// Ritual: Yunnan dining table with bamboo dish bridge, chopsticks, gourmet bowl & interactive garnish.
+const pot=$('#pot'),base=canvas(1320,1020),temps=[96.2,95.4,89.6,85.1,78.3];
+const dishSpots=[
+ {x:252,y:410,r:44,label:'① 滚油铜盏'},
+ {x:356,y:390,r:46,label:'② 生荤双碟'},
+ {x:462,y:368,r:46,label:'③ 滇南时蔬'},
+ {x:566,y:345,r:45,label:'④ 白练米线'}
+];
+const spiceSpots=[
+ {x:76,y:392,r:38,key:'chili',label:'红油辣子'},
+ {x:156,y:434,r:34,key:'scallion',label:'鲜翠葱花'}
+];
+function drawStarAnise(x,y,s){
+ at(x,y,s,.3, ()=>{
+ for(let i=0;i<8;i++)at(0,0,1,i*TAU/8,()=>{path('M0-2Q8-8 16-2Q8 5 0 2Z',grad(0,-4,16,3,'#5c2c18','#2e140b'),'#1d0b05',.9);oval(7,0,3.2,1.6,'#8d4c27')});
+ oval(0,0,4,4,'#3a190d')
+ })
+}
+function buildRitualTable(){
+ setup(base.getContext('2d'));g.scale(2,2);rng=seeded(319);
+ // Dark warm walnut dining table & soft lantern vignette
+ box(0,0,660,510,radial(340,210,430,'#452a1b','#251610','#140d0a'));
+ for(let i=0;i<90;i++){let y=i*6+rng()*3;line(0,y,660,y+sin(i*.3)*4,i%2?'#633d271c':'#0c060430',1.4+rng()*2)}
+ for(let i=0;i<1800;i++){let x=rng()*660,y=rng()*510;oval(x,y,rng()*1.4,rng()*.8,i%2?'#f4c58714':'#0904022a')}
+ // Subtle Yunnan ethnic woven runner strip across far back
+ at(330,78,1,-.03,()=>{
+ box(-360,-22,720,44,grad(0,-22,0,22,'#243942a8','#1b2d35cc','#15222899'));
+ for(let x=-320;x<320;x+=36)path('M'+x+' 0l10-8 10 8-10 8z',null,'#d9c59844',1.1);
+ line(-360,-20,360,-20,'#d4a55b55',1);line(-360,20,360,20,'#d4a55b55',1)
+ });
+ // Fresh emerald banana leaf curving beneath the main pottery bowl (inspired by Yunnan banquet staging)
+ at(268,142,1,-.22,()=>{
+ let d='M-220 26Q-85-62 125-44Q235-32 288 38Q142 98-65 86Q-175 76-220 26Z';
+ path(d,grad(-180,-30,220,70,'#1c3c29','#2d5d3c','#1d412c','#12291c'),'#102418',1.5);
+ g.save();g.clip(new Path2D(d));
+ line(-215,24,275,32,'#82a86175',2.6);
+ for(let x=-185;x<255;x+=13){line(x,26,x+34,-54,'#93b87036',1.1);line(x,28,x+28,96,'#0c1e144a',1.2)}
+ g.restore()
+ });
+ // Background Jianshui steam pot silhouette (upper right) & bamboo platter rim (upper left)
+ at(585,124,.82,0,()=>{
+ oval(0,36,68,20,'#08040377');
+ path('M-56 0C-54 34-34 50 0 50C34 50 54 34 56 0Z',grad(-56,0,56,0,'#21120f','#542d21','#2a1612','#140b09'),'#150a08',1.6);
+ oval(0,0,56,19,'#2c1813','#a97742',1.6);oval(0,-2,47,15,'#5e3418','#d6a55a',1.2);
+ oval(0,-4,11,5,'#2a1510','#c6934c',1.4);oval(0,-4,5,2,'#140906')
+ });
+ at(92,158,.66,0,()=>{
+ oval(0,18,86,34,'#09050368');
+ oval(0,0,86,34,'#8f6234','#58381a',2.2);oval(0,0,75,28,'#f3ead8','#bda682',1.5);
+ for(let a=0;a<6;a++){let ang=a*PI/3;line(0,0,cos(ang)*73,sin(ang)*27,'#cfc0a2',1.4)}
+ oval(0,0,26,11,'#fbf5e6','#9b8667',1.4);egg(0,-1,.42,0)
+ });
+ // Warm wooden board pedestal under the Jianshui bowl
+ at(352,262,1,-.03,()=>{
+ path('M-196-54L204-54L236 66L-224 66Z',grad(-210,0,220,0,'#4f301c','#7c502f','#674124','#3f2414'),'#25130a',2);
+ path('M-224 66L236 66L234 78L-222 78Z','#321c10','#1a0d07',1.4);
+ for(let j=-42;j<60;j+=14)line(-205,j,215,j,'#3a201140',1.1)
+ });
+ // Decorative star anise & spices on foreground slate
+ drawStarAnise(212,334,.75);drawStarAnise(182,356,.52);
+ for(let i=0;i<9;i++)oval(195+rng()*45,355+rng()*28,2.2,1.6,i%2?'#a93b21':'#522714');
+ // Main giant Jianshui Purple Pottery Bowl
+ at(352,202,.76,0,()=>{oval(0,222,205,36,'#090503a8');bowl()});
+ // Left foreground condiment bowls (Chili Oil & Scallions)
+ at(76,392,1,0,()=>{
+ oval(2,18,41,17,'#07040388');
+ path('M-37 0Q-31 24 0 25Q31 24 37 0Z','#2b1a16','#160c09',1.4);
+ oval(0,0,38,16,'#3a231c','#b7874b',1.6);oval(0,0,33,13,radial(-6,-4,32,'#d43218','#93180c','#4f0a06'));
+ for(let i=0;i<24;i++){let a=rng()*TAU,d=sqrt(rng())*26;oval(cos(a)*d,sin(a)*d*.38,2.1,1.1,i%3?'#f6b763':'#ff5a2d')}
+ arc(-4,-2,24,8,3.4,5.4,'#ffbe9e66',1.3)
+ });
+ at(156,434,1,0,()=>{
+ oval(2,16,35,14,'#07040388');
+ path('M-32 0Q-26 20 0 21Q26 20 32 0Z','#2b1a16','#160c09',1.3);
+ oval(0,0,33,14,'#3a231c','#b7874b',1.5);oval(0,0,28,11,'#1c2e1c');
+ for(let i=0;i<36;i++){let a=rng()*TAU,d=sqrt(rng())*23;oval(cos(a)*d,sin(a)*d*.36,3.1,1.9,i%2?'#67a846':'#35742c','#1d4618',.6,rng()*3)}
+ });
+ // Miniature Yunnan Bamboo Food Bridge across the front-right foreground (inspired by bamboo bridge staging!)
+ at(0,0,1,0,()=>{
+ let deck='M202 454L626 364L606 322L190 402Z';
+ path('M206 468L630 378L626 364L202 454Z','#110a0699');
+ path(deck,grad(200,450,620,330,'#76562b','#b68f4a','#9a7437','#6d4e25'),'#412d14',1.6);
+ g.save();g.clip(new Path2D(deck));
+ for(let k=0;k<22;k++){let t=k/21,x1=192+t*418,y1=404-t*80;line(x1,y1,x1+18,y1+52,'#49321678',1.6);line(x1+3,y1,x1+21,y1+52,'#e5cb834a',1)}
+ g.restore();
+ // Back bamboo rail
+ line(188,384,606,304,'#6d8843',4.2);line(188,383,606,303,'#c5d68a',1.3);
+ for(let k=0;k<9;k++){let t=k/8,x=192+t*412,y=402-t*80;line(x,y,x,y-22,'#5e7639',3.8);line(x-1,y-2,x-1,y-21,'#c7d98b',1.1);oval(x,y-22,2.8,1.7,'#e2e9a8')}
+ // Front bamboo rail & posts (drawn in front of deck edges)
+ line(202,438,626,348,'#5b7435',4.8);line(202,436,626,346,'#cee091',1.5);
+ for(let k=0;k<9;k++){let t=k/8,x=204+t*420,y=456-t*90;line(x,y+6,x,y-24,'#4d642c',4.5);line(x-1.2,y+4,x-1.2,y-23,'#cddf8f',1.3);oval(x,y-24,3.1,1.9,'#e5eba8')}
+ })
+}
+buildRitualTable();
+
+const tips=['从第一步开始，轻点「滚油封汤」或竹桥第一碟观察油膜。','油膜已铺开。趁 95°C 高油温，先下生鹌鹑蛋与极薄肉片。','生荤已烫至微白嫩熟，轮到草芽、豌豆尖与熟配菜落碗。','百味齐备。最后挑起细白米线，见证“玉带过桥”。','一碗成礼，还可点击红油辣子或翠绿葱花自由点缀。'];
+const stageLabels=['待启封汤 · 备齐九品','滚油已封 · 锁温待烫','生荤入汤 · 鲜嫩变白','时蔬绽彩 · 百味融汤','过桥成礼 · 味通古今'];
+const lore=['油星在九十余度的高汤表面铺成一层薄被，压住水汽蒸发。看似平静无烟，实则滚烫锁鲜。','油膜隔绝水面散热，预热的建水紫陶厚壁同步蓄热，为后续“无火烫熟”留出充足温区。','极薄脊肉片增大受热面积，迅速由红转白锁住肉汁；食材吸热后，模拟汤温随之阶梯下降。','蒙自草芽清甜爽脆，腐竹豆皮吸饱鸡汤，豌豆尖与菊瓣最后入碗，保留脆嫩与花香。','筷子挑起细白米线渡过两碗之间，白练浸润金汤，让南湖桥上的温情落回今日餐桌。'];
 let phase=0,digital=false,started=[],completeTimer,shownTemp=temps[0],fromTemp=temps[0],lastPot=-1;
+let chiliOn=false,scallionOn=false,chiliStart=0,scallionStart=0,hoverDish=-1,hoverSpice=-1;
 function readHeat(){
  let svg='<svg viewBox="0 0 330 78" role="img" aria-label="投料模拟温度曲线"><path d="M4 15H326M4 44H326M4 73H326" stroke="#91765455"/>';
  let points=temps.map((t,i)=>[25+i*70,21+(96.2-t)*2.1]);
- for(let j of [4,phase])svg+='<polyline points="'+points.slice(0,j+1).join(' ')+'" fill="none" stroke="'+(j===phase?'#ffcf79':'#a6835c77')+'" stroke-width="2"/>';
- points.forEach(([x,y],i)=>{if(i<=phase)svg+='<circle cx="'+x+'" cy="'+y+'" r="3" fill="#ffdb97"/><text text-anchor="middle" x="'+x+'" y="'+(y-8)+'" fill="#ffdeb1" font-size="12">'+temps[i]+'°</text>'});
- $('#readout').innerHTML=digital?svg+'</svg><small>模拟轨迹 · 初温 / 封汤 / 生荤 / 时蔬 / 米线</small>':lore[phase]
+ for(let j of [4,phase])svg+='<polyline points="'+points.slice(0,j+1).join(' ')+'" fill="none" stroke="'+(j===phase?'#ffcf79':'#a6835c77')+'" stroke-width="2.2"/>';
+ points.forEach(([x,y],i)=>{if(i<=phase)svg+='<circle cx="'+x+'" cy="'+y+'" r="3.5" fill="#ffdb97"/><text text-anchor="middle" x="'+x+'" y="'+(y-8)+'" fill="#ffdeb1" font-size="12">'+temps[i]+'°</text>'});
+ let oilT=(temps[phase]+(phase?0.6:0)).toFixed(1),wallT=(temps[phase]-7.4).toFixed(1);
+ let layers='<div class="heat-layers"><div>浮油锁温层<b>'+oilT+' °C</b></div><div>高汤核心区<b>'+temps[phase].toFixed(1)+' °C</b></div><div>紫陶蓄热壁<b>'+wallT+' °C</b></div></div>';
+ $('#readout').innerHTML=digital?svg+'</svg><small>模拟热传感轨迹 · 初温 / 封汤 / 生荤 / 时蔬 / 米线</small>'+layers:lore[phase]
 }
 pick('#modes',i=>{digital=!!i;readHeat()});
+function syncSeasonBtns(){
+ [$('#chiliBtn'),...$$('[data-season="chili"]')].forEach(b=>b&&b.setAttribute('aria-pressed',chiliOn));
+ [$('#scallionBtn'),...$$('[data-season="scallion"]')].forEach(b=>b&&b.setAttribute('aria-pressed',scallionOn));
+}
+function toggleSeason(kind){
+ if(kind==='chili'){chiliOn=!chiliOn;if(chiliOn)chiliStart=performance.now()}
+ else{scallionOn=!scallionOn;if(scallionOn)scallionStart=performance.now()}
+ syncSeasonBtns();lastPot=-1;paintPot(performance.now())
+}
+$('#chiliBtn').onclick=()=>toggleSeason('chili');
+$('#scallionBtn').onclick=()=>toggleSeason('scallion');
+$$('[data-season]').forEach(b=>b.onclick=()=>toggleSeason(b.dataset.season));
 function syncSteps(){
  $$('.step').forEach((b,i)=>{b.classList.toggle('done',i<phase);if(i===phase)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+ $$('#ritualRail span').forEach((s,i)=>{s.className=i<phase?'done':i===phase?'on':''});
+ $('#stageStatus').textContent=stageLabels[phase];
+ $('#sceneHint').textContent=phase<4?'轻点竹桥「'+dishSpots[phase].label+'」或右侧步骤继续':'已成礼 · 点击左下红油/葱花碟可自由点缀';
  $('#tip').textContent=tips[phase];readHeat()
 }
 function restart(){
- clearTimeout(completeTimer);phase=0;started=[];shownTemp=fromTemp=temps[0];$('#finish').hidden=true;$('#cooking').hidden=false;syncSteps();lastPot=-1
+ clearTimeout(completeTimer);phase=0;started=[];chiliOn=false;scallionOn=false;syncSeasonBtns();
+ shownTemp=fromTemp=temps[0];$('#finish').hidden=true;$('#cooking').hidden=false;syncSteps();lastPot=-1;paintPot(performance.now())
 }
 $('#reset').onclick=restart;
-bind('#steps',i=>{
+function triggerStep(i){
  if(i!==phase){
  $('#tip').textContent=i<phase?'这一味已入碗。'+tips[phase]:['先让滚油封汤，留住鲜汤的热意。','非遗口诀 · 先生后熟。趁汤热先入生荤，米线留到最后。','先投时蔬和熟配菜，再让玉带过桥。'][phase];return
  }
@@ -803,42 +1020,191 @@ bind('#steps',i=>{
  if(!chosen.size){chosen=new Set(food.keys());refreshFood()}
  if(!chosen.has(0)||!chosen.has(1)||!chosen.has(3)&&!chosen.has(5)||![6,7,8,9].some(k=>chosen.has(k))){
  $('#tip').innerHTML='还需米线、高汤、生荤与时蔬。<button class="link" id="topUp">一键补齐并封汤 →</button>';
- $('#topUp').onclick=()=>{$('#fill').click();$('.step').click()};return
+ $('#topUp').onclick=()=>{$('#fill').click();triggerStep(0)};return
  }}
- fromTemp=shownTemp;started[++phase]=performance.now();syncSteps();
- if(phase===4)completeTimer=setTimeout(()=>{$('#finish').hidden=false;$('#cooking').hidden=true;if($('#steps').contains(document.activeElement))$('#finish a').focus({preventScroll:true})},reduce?80:1700)
-});
+ fromTemp=shownTemp;started[++phase]=performance.now();syncSteps();lastPot=-1;
+ if(phase===4)completeTimer=setTimeout(()=>{$('#finish').hidden=false;$('#cooking').hidden=true;if($('#steps').contains(document.activeElement))$('#finish a').focus({preventScroll:true})},reduce?80:1750)
+}
+bind('#steps',triggerStep);
+function canvasPt(e){let r=pot.getBoundingClientRect();return [(e.clientX-r.left)/r.width*660,(e.clientY-r.top)/r.height*510]}
+pot.onpointermove=e=>{
+ let [x,y]=canvasPt(e);
+ let hd=dishSpots.findIndex(d=>(x-d.x)**2+(y-d.y)**2<d.r*d.r);
+ let hs=spiceSpots.findIndex(s=>(x-s.x)**2+(y-s.y)**2<s.r*s.r);
+ if(hd!==hoverDish||hs!==hoverSpice){hoverDish=hd;hoverSpice=hs;pot.style.cursor=(hd>=0||hs>=0)?'pointer':'default';lastPot=-1}
+};
+pot.onpointerleave=()=>{if(hoverDish!==-1||hoverSpice!==-1){hoverDish=-1;hoverSpice=-1;pot.style.cursor='default';lastPot=-1}};
+pot.onclick=e=>{
+ let [x,y]=canvasPt(e);
+ let hd=dishSpots.findIndex(d=>(x-d.x)**2+(y-d.y)**2<d.r*d.r);
+ if(hd>=0){triggerStep(hd);return}
+ let hs=spiceSpots.findIndex(s=>(x-s.x)**2+(y-s.y)**2<s.r*s.r);
+ if(hs>=0)toggleSeason(spiceSpots[hs].key)
+};
+function drawBridgeDish(i,d,empty,active,hovered,t){
+ at(d.x,d.y,1,0,()=>{
+ if(active||hovered){
+ let pulse=active?(.45+.35*sin(t*.006)):.75;
+ oval(0,2,40,21,null,'rgba(248,205,121,'+pulse+')',hovered?2.6:1.8)
+ }
+ oval(1,8,34,17,'#09050368');
+ if(i===0){
+ // Brass oil bowl
+ path('M-28 0Q-22 17 0 18Q22 17 28 0Z',grad(-28,0,28,0,'#6e4319','#d9a653','#865320'),'#3c220a',1.3);
+ oval(0,0,28,13,'#9e682a','#f3cf85',1.5);
+ if(!empty){oval(0,1,23,10,radial(-4,-3,22,'#fff09b','#f2ae29','#b3660f'));arc(-3,-1,16,6,3.3,5.5,'#fffad2aa',1.2)}
+ else oval(0,2,22,9,'#5f3a15')
+ }else{
+ // Blue-and-white Yunnan porcelain plate
+ path('M-34 0Q-26 16 0 17Q26 16 34 0Z','#cbbba0','#735d42',1.2);
+ oval(0,0,34,16,'#fbf6ea','#8f7759',1.3);oval(0,0,29,13,'#efe6d2','#3d5f68',1.2);
+ if(!empty){
+ if(i===1){slice(-9,-1,.32,-.3,1);slice(8,-4,.3,.25,0);egg(2,5,.33,0)}
+ if(i===2){shoots(-8,-3,.3,-.2);greens(11,-1,.36);bloom(-11,5,.28)}
+ if(i===3){coil(0,0,.34)}
+ }
+ }
+ // Subtle step number pill
+ oval(-26,-12,9,9,empty?'#45665D':active?'#A33627':'#2a1e18','#f2cf94',1.2);
+ ink(empty?'✓':String(i+1),-26,-8.5,10,'#fff6e3','center','Georgia,serif');
+ if(active||hovered){
+ box(-36,18,72,17,'#17100cd9');g.strokeStyle='#dfb57288';g.lineWidth=1;g.strokeRect(-36,18,72,17);
+ ink(d.label,0,30,9.5,'#f9ddb0','center',getComputedStyle(document.documentElement).getPropertyValue('--sans'))
+ }
+ })
+}
 function paintPot(t){
  setup(pot.getContext('2d'));g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,pot.width,pot.height);g.drawImage(base,0,0);g.scale(2,2);
  rng=seeded(87);let p=n=>n>phase?0:reduce||!n?1:clamp((t-started[n])/1250),q=p(phase);
  shownTemp=fromTemp+(temps[phase]-fromTemp)*(1-(1-q)**3);$('#temp').textContent=shownTemp.toFixed(1);
- at(310,239,.88,0,()=>{
- if(phase)oval(0,0,254*p(1),87*p(1),'#ffcc3080');
- for(let i=0;i<46;i++){let a=rng()*TAU+t*.00009,d=sqrt(rng());let x=232*d*cos(a),y=78*d*sin(a),r=5+rng()*10;
- arc(x,y,r,r*.48,t*.002+i,t*.002+i+2.3,'#fff2a3c9',1.8)}
- if(phase>1){
- let k=p(2),drop=-217*(1-clamp(k*2.3))**2,ivory=clamp((k-.42)*1.8);
- g.save();g.globalAlpha=.65+ivory*.35;
- if(chosen.has(3))for(let j=0;j<3;j++)slice(-91+j*20,drop-21+j*21,1.22,.27,1,ivory);
- if(chosen.has(5))at(92,drop+9,1.23,0,()=>{
- oval(0,0,40,25,'#fff6cc80');oval(0,0,18,14,'#f3a50a','#d9810b',1);
- g.globalAlpha=.2+.8*ivory;egg(0,0,1.04,-.16)
- });g.restore();
- if(chosen.has(2))slice(-148,9+drop,.86,-.32);
- }
- if(phase>2){let k=p(3);at(0,-92*(1-k)**3,.23+.77*k,.32*(1-k),()=>{
- if(chosen.has(6))shoots(32,-39,.84,.35);if(chosen.has(7))greens(156,-12,1.08);if(chosen.has(8)){bloom(-147,30,.83);bloom(19,47,.66)}if(chosen.has(9))shoots(-77,-68,.61,-.12,1);if(chosen.has(4))slice(-64,42,.81,-.09,2)})}
- if(phase===4){
- let k=p(4);if(k<1){g.save();g.globalAlpha=sin(k*PI);bridge(29,-33,1.17);g.restore();
- for(let i=0;i<13;i++){let curve=new Path2D();curve.moveTo(-267+i*4,-66);
- curve.bezierCurveTo(-137,-284+i*7,53,-174+i*2,20,22);g.save();g.setLineDash([450,720]);g.lineDashOffset=430-930*k;path(curve,null,'#fff3d1',4.4);g.restore()}}
- if(k>.36)coil(2,8,clamp((k-.36)*1.8)*1.1)
- }
- if(phase&&q>.28&&q<1)for(let i=0;i<3;i++){let w=(q*211+i*32)%240;arc(0,0,w,w*.33,0,TAU,'rgba(255,249,187,'+(1-q)+')',2)}
+ // Left side ceramic rice-noodle bowl (visually empties into the hot bowl on Step 4)
+ at(104,238,.94,0,()=>{
+ oval(2,34,74,22,'#07040378');
+ path('M-68 0C-64 36-38 52 0 54C38 52 64 36 68 0Z',grad(-68,0,68,0,'#b9ae9a','#f5efe0','#d7cbb6','#948874'),'#574b3d',1.5);
+ oval(0,0,68,26,'#fcf7ea','#8d785e',1.6);oval(0,0,61,22,'#e9e0cc','#395c64',1.5);
+ let rem=phase<4?1:max(.18,1-p(4)*.82);
+ g.save();g.globalAlpha=rem;coil(0,-2,.68);g.restore()
  });
- for(let j=0;j<35;j++){let a=(j*.213+t*.00024)%1,x=123+(j*129%360)+sin(a*7+j)*22,y=239-a*209,r=10+34*a;
- oval(x,y,r,r*1.7,radial(x,y,r,'rgba(255,248,218,'+(.075*sin(a*PI))+')','#fff4ce00'))}
- for(let j=0;j<6;j++){let x=j*63+145,w=sin(t*.001+j)*29;for(let m=0;m<10;m++)path('M'+(x+m)+' 213c'+(w-34)+'-48 '+(23+m)+' -73 '+w+' -118s-22 -57 9 -93',null,grad(0,22,0,211,'#fff5dc00','#ffefd828','#fff5dc00'),1.25)}
+ // Highlight hovered condiment dishes
+ spiceSpots.forEach((s,idx)=>{
+ let on=s.key==='chili'?chiliOn:scallionOn;
+ if(hoverSpice===idx||on){
+ oval(s.x,s.y,s.r+3,s.r*.46,null,on?'#e8b86d':'#f4cf8e88',on?2.2:1.5);
+ if(hoverSpice===idx){box(s.x-30,s.y+20,60,16,'#17100cd9');ink(s.label,s.x,s.y+31,9.5,'#f7d8a4','center','sans-serif')}
+ }
+ });
+ // Main bowl contents & animated cooking choreography
+ at(352,202,.76,0,()=>{
+ if(phase){
+ let k1=p(1);
+ oval(0,0,256*k1,88*k1,radial(-30,-25,256,'#ffe67a78','#f2a72466','#b95d0d44'));
+ // Brass ladle pouring golden oil during Step 1
+ if(phase===1&&k1<1){
+ let tilt=-.45+.32*sin(k1*PI);
+ at(175-30*sin(k1*PI),-142+18*sin(k1*PI),1,tilt,()=>{
+ path('M22-6L230-34L232-24L24 5Z',grad(0,-20,230,-20,'#8d551e','#f0c472','#6d3f14'),'#3a2008',1.3);
+ oval(0,0,46,20,grad(-40,0,40,0,'#7b4919','#f3c674','#935a22'),'#46270b',1.5);
+ oval(0,-2,38,14,'#f5b228')
+ });
+ if(k1>.14&&k1<.86){
+ let stream=new Path2D();stream.moveTo(132,-125);stream.quadraticCurveTo(96,-68,62,2);
+ path(stream,null,'#f6b82d',7.5*sin(k1*PI));path(stream,null,'#fff6b5',2.6*sin(k1*PI))
+ }
+ }
+ }
+ // Live animated shimmering golden chicken oil pearls
+ for(let i=0;i<54;i++){
+ let a=rng()*TAU+t*.00009,d=sqrt(rng());let x=235*d*cos(a),y=80*d*sin(a),r=4+rng()*11;
+ arc(x,y,r,r*.46,t*.002+i,t*.002+i+2.4,'#fff2a3c4',1.7)
+ }
+ // Step 2: Raw pork loin slices, Xuanwei ham & quail egg dropping & cooking from ruby-pink to succulent ivory
+ if(phase>1){
+ let k=p(2),drop=-225*(1-clamp(k*2.2))**2,ivory=clamp((k-.35)*1.65);
+ if(chosen.has(2))slice(-156,-12+drop,.95,-.38);
+ if(chosen.has(3)){
+ g.save();g.globalAlpha=.72+ivory*.28;
+ slice(-126,10+drop,1.18,-.22,1,ivory);
+ slice(-72,26+drop,1.24,-.16,1,ivory);
+ slice(-14,34+drop,1.2,-.1,1,ivory);
+ g.restore()
+ }
+ if(chosen.has(5))at(72,20+drop,1.18,0,()=>{
+ oval(0,2,42,26,'rgba(255,248,220,'+(.42+.52*ivory)+')','#d4aa6266',1.2);
+ oval(2,-1,20,16,radial(-4,-6,20,'#ffe766','#f9a811','#d65c09'),'#dd7f0e',1.2);
+ oval(-4,-7,5.5,2.4,'#fffbc0',null,0,-.45)
+ });
+ if(phase===2&&k<.88)at(-45+60*k,-115+95*sin(k*PI),1,-.18,()=>{chop(-50,-10,-.26);chop(-44,8,-.2)})
+ }
+ // Step 3: Rich layered Yunnan greens, caoya/enoki cluster, wood ear, pleated tofu skin & golden chrysanthemum (inspired by 52684.jpg!)
+ if(phase>2){
+ let k=p(3),ease=1-(1-k)**3;
+ at(0,-85*(1-ease),.32+.68*ease,.22*(1-ease),()=>{
+ // Pale ivory caoya & enoki shoots upper-left
+ if(chosen.has(6))shoots(-82,-42,.92,.14);
+ // Glossy dark wood-ear mushroom accents
+ at(-146,-2,.9,0,()=>{for(let j=0;j<5;j++)oval(-16+j*9,sin(j*1.7)*8,12,7,radial(-3,-3,12,'#574239','#221612','#0f0907'),'#7a5e4e55',.9,j*.5)});
+ // Pleated golden tofu skin ribbons on right rim
+ if(chosen.has(9))at(154,18,.95,.18,()=>{for(let j=0;j<4;j++){path('M-34 '+(j*12-18)+'Q0 '+(j*12-26)+' 36 '+(j*12-16)+'L32 '+(j*12-6)+'Q0 '+(j*12-14)+' -32 '+(j*12-6)+'Z',grad(0,-20,0,25,'#f7df9d','#d59d4b','#f2d286'),'#9d6c2c',1)}});
+ // Crisp emerald pea shoots & herbs center-back
+ if(chosen.has(7))greens(18,-28,1.06);
+ // Cooked chicken slices
+ if(chosen.has(4))slice(76,-34,.82,.18,2);
+ // Edible chrysanthemum petals
+ if(chosen.has(8)){bloom(-178,18,.68);bloom(126,-24,.64)}
+ });
+ if(phase===3&&k<.85)at(35,-125+88*sin(k*PI),1,.05,()=>{chop(-40,-12,-.31);chop(-32,6,-.25)})
+ }
+ // Step 4: "玉带过桥" gleaming rice noodles crossing from left bowl + iconic lifted chopsticks curtain (52684.jpg homage!)
+ if(phase===4){
+ let k=p(4);
+ if(k<.95){
+ g.save();g.globalAlpha=sin(clamp(k/.95)*PI)*.72;bridge(-35,-36,1.06);g.restore();
+ for(let i=0;i<14;i++){
+ let curve=new Path2D();curve.moveTo(-320+i*4,46);
+ curve.bezierCurveTo(-195,-265+i*6,28,-195+i*3,58,12);
+ g.save();g.setLineDash([430,760]);g.lineDashOffset=410-920*k;
+ path(curve,null,'#c69351',5.6);path(curve,null,'#fff7dc',3.8);g.restore()
+ }
+ }
+ if(k>.32){
+ let ck=clamp((k-.32)*1.6);
+ g.save();g.globalAlpha=ck;coil(48,4,ck*.96);g.restore();
+ // Dramatic chopsticks holding silky rice noodle veil above the steaming bowl!
+ let liftY=26-26*(1-ck);
+ at(76,liftY,.84,0,()=>{
+ g.save();g.globalAlpha=ck;
+ lift();
+ g.restore()
+ })
+ }
+ }
+ // Optional Chili Oil drizzle & Scallion scatter (interactive finishing touch!)
+ if(chiliOn){
+ let ck=reduce?1:clamp((t-chiliStart)/650);
+ g.save();g.globalAlpha=.88*ck;
+ for(let [x,y,rx,ry] of [[-78,24,14,6],[-36,34,11,5],[12,28,16,7],[-112,8,9,4],[44,12,13,5],[96,26,10,4],[-18,46,8,3.5],[128,8,11,4.5]]){
+ oval(x,y,rx*ck,ry*ck,radial(-2,-1,rx,'#e53714','#a81609','#6b0904'));
+ oval(x-rx*.25,y-ry*.25,rx*.25,ry*.25,'#ffbf8e88')
+ }
+ g.restore()
+ }
+ if(scallionOn){
+ let sk=reduce?1:clamp((t-scallionStart)/550);
+ g.save();g.globalAlpha=.95*sk;
+ for(let i=0;i<32;i++){
+ let a=i*2.1,rad=16+(i*31)%145,x=cos(a)*rad,y=sin(a)*rad*.34;
+ oval(x,y,4.6,2.8,i%2?'#68af45':'#3b7f2d','#1d4618',.7,a)
+ }
+ g.restore()
+ }
+ if(phase&&q>.18&&q<1)for(let i=0;i<3;i++){let w=(q*225+i*36)%245;arc(0,0,w,w*.33,0,TAU,'rgba(255,249,187,'+(1-q)+')',2)}
+ });
+ // Draw the 4 interactive dishes sitting on the foreground bamboo bridge
+ dishSpots.forEach((d,i)=>drawBridgeDish(i,d,i<phase,i===phase,hoverDish===i,t));
+ // Rising silky warm steam wisps
+ for(let j=0;j<28;j++){let a=(j*.213+t*.00024)%1,x=185+(j*127%320)+sin(a*7+j)*20,y=192-a*178,r=10+30*a;
+ oval(x,y,r,r*1.65,radial(x,y,r,'rgba(255,248,218,'+(.08*sin(a*PI))+')','#fff4ce00'))}
+ for(let j=0;j<6;j++){let x=j*54+215,w=sin(t*.001+j)*26;for(let m=0;m<8;m++)path('M'+(x+m)+' 176c'+(w-30)+'-44 '+(20+m)+' -66 '+w+' -106s-20 -52 8 -86',null,grad(0,18,0,176,'#fff5dc00','#ffefd82e','#fff5dc00'),1.25)}
 }
 // Mesh laboratory. World coordinates are Y-up. Faces, lights and annotations share one projection.
 const artifacts=[
@@ -937,7 +1303,8 @@ EMBEDDED_GLB.forEach((b,i)=>{
 });
 sizeModel();pick('#models',switchModel);
 function renderModel(){
- let w=model.width,h=model.height,r=min(w*.31,h*.405)*zoom*(selectedModel===1?.88:1),cx=w*.5,cy=h*.48;
+ let w=model.width,h=model.height;if(!zbuf||!w||!h)return;
+ let r=min(w*.31,h*.405)*zoom*(selectedModel===1?.88:1),cx=w*.5,cy=h*.48;
  setup(view);g.clearRect(0,0,w,h);
  let ca=cos(angleY),sa=sin(angleY),ct=cos(tilt),st=sin(tilt);
  function project([x,y,z]){
@@ -1042,23 +1409,123 @@ $('#glb').onchange=async e=>{
 };
 // Fieldwork slots. Runtime file pickers are local and deliberately session-only.
 const historyItems=[
- ['地方传说 · 清代故事','一座桥，一路送饭的牵挂','明代以来，不同饮食习惯在蒙自相遇。当地流传着一则清代故事：南湖小岛上，书生埋头苦读，妻子过桥送来米线与热汤。传说寄托了家人的牵挂，确切起源年代仍待考证。'],
- ['商埠记忆 · 碧色寨','铁轨把远方带到餐桌','蒙自开埠后，滇越铁路连接起商旅往来。站台、商号与汤铺同在一座城里。沿着碧色寨的铁轨回望，不同地方的人怎样在此相遇，又怎样分享一顿饭？'],
- ['国家级名录 · Ⅷ-235','一门技艺，三道工序','2014 年，蒙自过桥米线制作技艺列入第四批国家级非物质文化遗产代表性项目名录。米线榨制、汤料制作、佐菜配料，三道工序靠家传与师授延续。'],
- ['人类非遗 · 中餐','从一碗到一桌','2026 年，“中餐——中国人关于食物烹饪及享用的知识和实践”列入人类非物质文化遗产代表作名录。蒙自的一碗米线让我们看见其中的择料、次序与共享，是理解中餐的一扇地方窗口。'],
- ['东南大学 · 实践计划','让经验留下可读的记录','2027 年寒假，团队计划采集口述史，记录汤温变化，制作器物模型。以“两个结合”为思考起点，把传承人的经验讲给同龄人，也在家常饮食里理解文化自信。']
+ ['地方传说 · 清代故事','一座桥，一路送饭的牵挂','明代以来，不同饮食习惯在蒙自相遇。当地流传着一则清代故事：南湖小岛上，书生埋头苦读，妻子过桥送来米线与热汤，无意间发现厚鸡油能长久锁住汤温。传说寄托了家人的牵挂，确切起源年代仍待考证。','南湖书灯',[['地标','蒙自南湖'],['智慧','浮油锁温'],['口径','清代地方传说']]],
+ ['商埠记忆 · 碧色寨','铁轨把远方带到餐桌','蒙自开埠后，滇越铁路连接起滇南与远方的商旅往来。碧色寨的法式钟楼、商号与热气腾腾的米线铺同在一座城里，让这碗乡味从湖畔家常走向八方客旅的集体记忆。','滇越商埠',[['地标','蒙自碧色寨'],['脉络','滇越铁路通商'],['变迁','乡味成名馔']]],
+ ['国家级名录 · Ⅷ-235','一门技艺，三道工序','2014 年，蒙自过桥米线制作技艺列入第四批国家级非物质文化遗产代表性项目名录。米线榨制、汤料熬制、佐菜配料三道核心工序，凭家传与师授在滇南延续至今。','名录授牌',[['编号','国家级 Ⅷ-235'],['工序','榨粉 · 煨汤 · 配菜'],['保护','活态师徒传承']]],
+ ['人类非遗 · 中餐','从一碗到一桌的文明连续性','2026 年，“中餐——中国人关于食物烹饪及享用的知识和实践”列入人类非物质文化遗产代表作名录。蒙自一碗米线里的择料、次序、器物与共享，正是理解中华饮食礼仪的地方窗口。','和合中餐',[['名录','UNESCO 人类非遗'],['意蕴','顺时应食 · 器以载道'],['视野','一碗见中华']]],
+ ['东南大学 · 实践计划','让老手艺留下可读的数字档案','2027 年寒假，实践团队计划深入采集传承人口述史、记录模拟热传感变化、制作建水紫陶 3D 数字文创，并构建可交互云端展馆，以“两个结合”视角推动非遗在青年群体中破圈传播。','数智焕新',[['团队','东南大学 2027 寒假'],['产出','影像 · 3D · 网页 · 调研'],['立意','文化自信 · 青春解码']]]
 ];
-pick('#years',i=>{let [tag,title,body]=historyItems[i];$('#story').innerHTML='<div><div class="kicker">'+tag+'</div><h3>'+title+'</h3></div><p>'+body+'</p>'});
+function drawEraArt(i){
+ let c=$('#eraArt');if(!c)return;
+ setup(c.getContext('2d'));g.setTransform(1,0,0,1,0,0);let W=760,H=480;rng=seeded(900+i*17);
+ if(i===0){
+ // Dusk Nanhu lake, glowing moon, arch bridge & lantern crossing
+ box(0,0,W,H,grad(0,0,0,H,'#1a2d3a','#31505c','#c48b56','#233c42'));
+ oval(590,115,52,52,radial(590,115,52,'#fff3cc','#f4b961','#f4b96100'));
+ oval(590,115,34,34,'#fff4cf');
+ for(let j=0;j<3;j++){let p=new Path2D();p.moveTo(0,290);for(let x=0;x<=W;x+=8)p.lineTo(x,225+j*22+sin(x*.012+j)*28+cos(x*.03)*10);p.lineTo(W,290);path(p,['#36515a99','#284148bb','#1e3339'][j])}
+ box(0,286,W,194,grad(0,286,0,H,'#2f4b52','#1a2e35'));
+ for(let k=0;k<48;k++)line(rng()*W,298+rng()*165,rng()*W+60,298+rng()*165,'#f7d79d38',1.3);
+ pavilion(605,274,.95);
+ // Warm glowing study window in pavilion
+ oval(605,258,14,10,radial(605,258,14,'#ffe28a','#f49a3800'));
+ bridge(310,336,1.15);
+ // Glowing red lantern dot crossing the stone arch bridge
+ oval(310,214,22,22,radial(310,214,22,'#ff8c42aa','#d43e2300'));oval(310,214,6,8,'#ffdf9e','#b8331e',1.5);
+ }else if(i===1){
+ // Bisezhai iconic yellow French station & converging Yunnan-Vietnam railway
+ box(0,0,W,H,grad(0,0,0,H,'#355360','#89a5a2','#e7c796','#664d36'));
+ for(let j=0;j<2;j++){let p=new Path2D();p.moveTo(0,300);for(let x=0;x<=W;x+=10)p.lineTo(x,215+j*30+sin(x*.009+j*2)*32);p.lineTo(W,300);path(p,j?'#55706a':'#758f89')}
+ // Station building (yellow ochre wall, red roof, iconic clock gable)
+ box(118,175,335,135,'#deb15c');g.strokeStyle='#8e6429';g.lineWidth=2;g.strokeRect(118,175,335,135);
+ path('M102 178L286 122L470 178Z','#9e3727','#5d1d14',2);
+ path('M254 176L286 134L318 176Z','#e7be6a','#8c6326',2);
+ oval(286,162,13,13,'#fbf3df','#5a3d1f',2);line(286,162,286,153,'#2b1e16',1.6);line(286,162,293,164,'#2b1e16',1.4);
+ for(let wx of [146,192,350,396]){path('M'+wx+' 258V214Q'+(wx+15)+' 198 '+(wx+30)+' 214V258Z','#3a2a21','#f4e3b8',2.2)}
+ path('M266 310V230Q286 210 306 230V310Z','#2d1f18','#f4e3b8',2.4);
+ // Converging meter-gauge railway tracks
+ box(0,310,W,170,grad(0,310,0,H,'#887056','#3b2c22'));
+ for(let k=0;k<18;k++){let t=k/17,y=316+t*t*160,w=40+t*410,cx=495+t*80;line(cx-w*.55,y,cx+w*.55,y,'#523925',3+t*6)}
+ line(476,310,330,480,'#e8d5b3',3.5);line(514,310,710,480,'#e8d5b3',4.2);
+ }else if(i===2){
+ // National ICH Certificate Scroll & 3 Craft Medallions
+ box(0,0,W,H,grad(0,0,W,H,'#2b1c17','#462a20','#221612'));
+ for(let z of [26,38]){g.strokeStyle=z===26?'#d9a95e':'#d9a95e66';g.lineWidth=z===26?2.4:1;g.strokeRect(z,z,W-z*2,H-z*2)}
+ path('M180 96H580V226H180Z','#f6efe1','#c59247',2.2);
+ ink('国家级非物质文化遗产名录',380,145,24,'#5c432d','center','"Songti SC","SimSun",serif');
+ ink('蒙自过桥米线制作技艺',380,192,34,'#2c1f1a','center','"Songti SC","SimSun",serif');
+ box(602,118,52,96,'#a33627');g.strokeStyle='#f8d9a0';g.lineWidth=1.5;g.strokeRect(606,122,44,88);
+ ink('Ⅷ',628,154,20,'#fff3db','center','Georgia,serif');ink('235',628,186,18,'#fff3db','center','Georgia,serif');
+ [['壹 · 榨粉','古城甜水磨浆'],['贰 · 煨汤','土鸡筒骨慢炖'],['叁 · 配菜','生熟分碟九品']].forEach(([t1,t2],idx)=>{
+ let cx=185+idx*195,cy=342;
+ oval(cx,cy,72,72,'#35231c','#d7a85d',2);oval(cx,cy,63,63,null,'#d7a85d66',1);
+ ink(t1,cx,cy-4,22,'#f7d9a3','center','"Songti SC","SimSun",serif');ink(t2,cx,cy+24,13,'#cbb290','center','sans-serif')
+ });
+ }else if(i===3){
+ // UNESCO Human ICH "Chinese Cuisine" Ceremonial Round Banquet Overhead
+ box(0,0,W,H,radial(380,240,390,'#2c4954','#1c303a','#132028'));
+ oval(380,240,196,196,null,'#e2bc7855',1.5);oval(380,240,168,168,'#243b45','#d8ac63',2);
+ for(let k=0;k<8;k++){
+ let a=k*TAU/8,px=380+cos(a)*126,py=240+sin(a)*126;
+ oval(px,py,30,30,'#f6eedb','#c5964d',1.8);oval(px,py,23,23,k%2?'#45665D33':'#a3362728','#3a5c64',1)
+ }
+ oval(380,240,74,74,radial(365,225,74,'#ffe793','#d99124','#8c450d'),'#f3cf85',3);
+ oval(380,240,62,62,null,'#fff3c788',1.4);
+ ink('人类非遗',380,229,18,'#421d0c','center','sans-serif');
+ ink('中 餐',380,264,36,'#2f160a','center','"Songti SC","SimSun",serif');
+ ink('顺时应食  ·  器以载道  ·  围桌共享',380,446,16,'#e8cfa0','center','"STKaiti","KaiTi",serif');
+ }else{
+ // 2027 SEU Youth Digital Revitalization Blueprint
+ box(0,0,W,H,grad(0,0,W,H,'#192833','#253c48','#1a252d'));
+ for(let x=0;x<W;x+=38)line(x,0,x,H,'#8bb4c218',1);
+ for(let y=0;y<H;y+=38)line(0,y,W,y,'#8bb4c218',1);
+ // Left: SEU Grand Auditorium dome silhouette
+ at(178,318,1,0,()=>{
+ path('M-98 0V-70H98V0Z','#2b4452','#d8b06d',1.8);
+ path('M-56-70C-56-135 56-135 56-70Z','#314f5e','#f0cb86',2);
+ for(let c=-72;c<=72;c+=24)line(c,-68,c,-4,'#d8b06d99',2.2);
+ ink('SEU · 2027',0,30,15,'#ebd09a','center','Georgia,serif')
+ });
+ // Right: Yunnan Stone Bridge + 3D wireframe bowl
+ at(572,318,.78,0,()=>{bridge(0,0,1);ink('YUNNAN · 非遗',0,38,18,'#ebd09a','center','sans-serif')});
+ // Golden digital thermal wave bridging Nanjing & Yunnan
+ let wv=new Path2D();wv.moveTo(178,215);
+ for(let x=178;x<=572;x+=6){let t=(x-178)/394;wv.lineTo(x,215-sin(t*PI)*92+sin(t*18)*12)}
+ path(wv,null,'#f4c772',2.8);
+ for(let x of [245,375,505]){let t=(x-178)/394,y=215-sin(t*PI)*92+sin(t*18)*12;oval(x,y,6,6,'#a33627','#ffe3a5',2)}
+ ink('热传感曲线 · 三维模型 · 云端展陈',380,82,19,'#f5d7a0','center','"Songti SC","SimSun",serif');
+ }
+ g.globalAlpha=.14;box(0,0,W,H,g.createPattern(texture,'repeat'));g.globalAlpha=1
+}
+pick('#years',i=>{
+ let [tag,title,body,stamp,meta]=historyItems[i];
+ $('#story').innerHTML='<div class="story-art"><canvas id="eraArt" width="760" height="480" role="img" aria-label="'+title+'"></canvas><span class="story-stamp">'+stamp+'</span></div><div class="story-body"><div class="kicker">'+tag+'</div><h3>'+title+'</h3><p>'+body+'</p><div class="story-meta">'+meta.map(([k,v])=>'<span><b>'+k+'</b>'+v+'</span>').join('')+'</div></div>';
+ drawEraArt(i)
+});
 // 寒假素材 1 · 口述、溯源、后厨。可在下面的三个空字符串中依次填入影片地址。
 const FILMS=['','',''],movie=$('#video');let chapter=0;
+const filmMeta=[
+ ['云南蒙自 · 老字号非遗工坊','计划时长：4–6 分钟','核心机位：人物中近景 + 师徒手部特写','录音：领夹麦口述 + 后厨环境底噪','聚焦非遗传承人的授艺故事与“三道工序”口诀，计划结合老照片做历史叠化剪辑。'],
+ ['蒙自草芽田 & 古城大井','计划时长：3–5 分钟','核心机位：航拍水田 + 晨光采摘微距','录音：流水声 + 稻米磨浆现场原声','追踪一碗米线的物产源头，展现“顺时应食”的滇南水土与鲜米线榨制技艺。'],
+ ['老店后厨 & 建水紫陶桌台','计划时长：2–4 分钟','核心机位：120fps 升格慢镜 + 俯拍滚油','录音：高汤浇油滋啦声 + 测温口播','用特写镜头呈现“滚油封汤、先生后熟、玉带过桥”的无火烹饪全过程，与本页交互舞台互证。']
+];
 function filmPreview(i){
  movie.pause();movie.removeAttribute('src');movie.load();movie.hidden=true;$('#caption').hidden=false;$('#poster').hidden=false;
- setup($('#poster').getContext('2d'));g.setTransform(1,0,0,1,0,0);box(0,0,1280,620,'#f7edcf');
+ setup($('#poster').getContext('2d'));g.setTransform(1,0,0,1,0,0);box(0,0,1280,720,'#f5ebd0');
  rng=seeded(60+i);
- if(i===0){at(-85,-108,1.63,0,()=>lake());at(799,480,1.3,0,()=>{bowl();garnish()});at(415,490,1.45,0,()=>{for(let j=0;j<9;j++)leaf(-75+j*23,67,1.4,j*.9,'#234938','#859751');bloom(0,0,1.25,true)})}
- if(i===1){at(200,-228,1.85,0,()=>lake());at(610,560,1.8,0,()=>{for(let j=0;j<18;j++)leaf(20*j-180,0,rng()*2+1.5,(rng()-.5)*.8,'#2c4633','#819148');shoots(0,-84,2.3,.12)})}
- if(i===2){box(0,0,1280,620,grad(0,0,1200,0,'#341c14','#9c572b'));at(674,482,2.64,.13,()=>{bowl();garnish();lift()})}
- box(0,0,1280,620,'#41291027');$('#shot').textContent=$$('#chapters strong')[i].textContent
+ if(i===0){at(-85,-60,1.63,0,()=>lake());at(810,520,1.3,0,()=>{bowl();garnish()});at(400,530,1.45,0,()=>{for(let j=0;j<9;j++)leaf(-75+j*23,67,1.4,j*.9,'#234938','#859751');bloom(0,0,1.25,true)})}
+ if(i===1){at(200,-180,1.85,0,()=>lake());at(610,600,1.8,0,()=>{for(let j=0;j<18;j++)leaf(20*j-180,0,rng()*2+1.5,(rng()-.5)*.8,'#2c4633','#819148');shoots(0,-84,2.3,.12)})}
+ if(i===2){box(0,0,1280,720,grad(0,0,1200,720,'#2c1710','#784021','#1d100b'));at(680,505,2.5,.11,()=>{bowl();garnish();lift()})}
+ // Viewfinder framing brackets & subtle play preview badge
+ box(0,0,1280,720,'#2e1b0e2e');
+ g.strokeStyle='#f5d9a488';g.lineWidth=2.5;
+ for(let [x,y,dx,dy] of [[42,42,36,36],[1238,42,-36,36],[42,678,36,-36],[1238,678,-36,-36]]){line(x,y,x+dx,y,'#f5d9a488',2.5);line(x,y,x,y+dy,'#f5d9a488',2.5)}
+ oval(640,350,48,48,'#1d140fa8','#f3d297cc',2.2);path('M628 328L662 350L628 372Z','#fff3d6');
+ let m=filmMeta[i];
+ $('#shot').textContent=$$('#chapters strong')[i].textContent;
+ $('#filmLoc').textContent='取景地：'+m[0];
+ $('#filmSpecs').innerHTML='<span>'+m[1]+'</span><span>'+m[2]+'</span><span>'+m[3]+'</span>';
+ $('#shootNote').innerHTML='<strong>寒假拍摄分镜要点</strong>'+m[4]
 }
 function showFilm(i){
  chapter=i;movie.onerror=null;$('#videoStatus').textContent='';filmPreview(i);
@@ -1077,14 +1544,21 @@ function chart(data,example){
  let {n,aware,heard,unknown,short,wechat,lifestyle,offline}=data;
  if(!Number.isSafeInteger(n)||n<1||![aware,heard,unknown,short,wechat,lifestyle,offline].every(x=>Number.isFinite(x)&&x>=0&&x<=100)||abs(aware+heard+unknown-100)>.11)throw Error('请核对样本数、百分比和认知三项的总和。');
  let labels=['了解制作技艺','仅听过名称','尚不了解'],vals=[aware,heard,unknown],fill=['#45665D','#CE9C55','#c8bca8'],offset=0,pct=x=>round(x*10)/10+'%';
+ let channels=['短视频','微信图文','生活方式社区','线下展陈'],rates=[short,wechat,lifestyle,offline];
+ let topIdx=rates.indexOf(max(...rates));
+ $('#kpis').innerHTML=[
+ ['有效调研样本','n = '+n,example?'寒假计划跨省市青年回收':'已载入本地汇总样本'],
+ ['技艺深度认知',pct(aware),'仅听过名称者占 '+pct(heard)+'（存在转译空间）'],
+ ['首选触达渠道',channels[topIdx]+' '+pct(rates[topIdx]),'线上新媒体显著高于线下展陈'],
+ ['数智转化目标','3 维联动','交互网页 + 3D 紫陶 + 滇南文旅']
+ ].map(([k,v,sub])=>'<div class="kpi"><small>'+k+'</small><strong>'+v+'</strong><em>'+sub+'</em></div>').join('');
  let html='<text x="88" y="92" text-anchor="middle" font-size="28" fill="#30241f">'+pct(aware)+'</text><text x="88" y="116" font-size="13" text-anchor="middle" fill="#756557">了解技艺</text>';
  vals.forEach((v,i)=>{
  html+='<circle cx="88" cy="90" r="66" stroke="'+fill[i]+'" fill="none" stroke-width="21" pathLength="100" stroke-dasharray="'+v+' '+(100-v)+'" stroke-dashoffset="'+(-offset)+'" transform="rotate(-90 88 90)"/><rect x="191" y="'+(40+i*39)+'" height="11" width="11" fill="'+fill[i]+'"/><text x="212" y="'+(51+i*39)+'" font-size="14" fill="#493827">'+labels[i]+'</text><text x="364" y="'+(51+i*39)+'" font-size="14" text-anchor="end" fill="#30241f">'+pct(v)+'</text>';
  offset+=v
  });
  $('#donut').innerHTML=html;$('#donut').setAttribute('aria-label',labels.map((l,i)=>l+pct(vals[i])).join('，'));
- let channels=['短视频','微信图文','生活方式社区','线下展陈'],rates=[short,wechat,lifestyle,offline];
- $('#bars').innerHTML=rates.map((v,i)=>'<g transform="translate(0 '+(13+i*43)+')"><text y="14" font-size="15" fill="#493827">'+channels[i]+'</text><rect x="109" y="2" width="251" height="14" fill="#ece2d1"/><rect x="109" y="2" width="'+(v*2.51)+'" height="14" fill="'+(i?'#45665D':'#A33627')+'"/><text x="418" text-anchor="end" y="15" fill="#493827" font-size="15">'+pct(v)+'</text></g>').join('');
+ $('#bars').innerHTML=rates.map((v,i)=>'<g transform="translate(0 '+(14+i*43)+')"><text y="14" font-size="15" fill="#493827">'+channels[i]+'</text><rect x="109" y="2" width="251" height="14" rx="2" fill="#ece2d1"/><rect x="109" y="2" width="'+(v*2.51)+'" height="14" rx="2" fill="'+(i?'#45665D':'#A33627')+'"/><text x="418" text-anchor="end" y="15" fill="#493827" font-size="15">'+pct(v)+'</text></g>').join('');
  $('#bars').setAttribute('aria-label',channels.map((k,i)=>k+pct(rates[i])).join('，'));
  $('#dataLabel').textContent=(example?'调研框架示意数据 · 寒假回填实测样本':'本地导入 · 汇总数据')+'　/　n = '+n+'　·　渠道可多选';
  $('#surveyStatus').textContent=''
@@ -1097,25 +1571,36 @@ function parseSurvey(t){
 }
 $('#survey').onchange=async e=>{let f=e.target.files[0];if(!f)return;e.target.value='';try{if(f.size>65536)throw Error('请使用单行汇总数据。');chart(parseSurvey(await f.text()),false)}catch(err){$('#surveyStatus').textContent='未替换图表。'+err.message}};
 $('#demo').onclick=()=>chart(DEMO_DATA,true);chart(DEMO_DATA,true);
-// Postcard artwork at native export resolution. Text remains local, drawn as text even if it contains markup.
+// Postcard artwork at native export resolution (supports both Light Parchment & Dark Jianshui Banquet themes!).
 // 寒假素材 4 · QR_IMAGE 填写已验证的本地 PNG 数据网址。
 const card=$('#card'),paper=canvas(1080,1620),QR_IMAGE='';
+let cardTheme=0;
 function stationery(){
- setup(paper.getContext('2d'));box(0,0,1080,1620,'#f7f3e8');
+ setup(paper.getContext('2d'));
+ let dark=cardTheme===1;
+ box(0,0,1080,1620,dark?grad(0,0,0,1620,'#1a120f','#2c1d16','#160f0c'):'#f7f3e8');
+ if(!dark){
  g.save();g.beginPath();g.rect(42,310,996,888);g.clip();g.drawImage(panorama(),1200,0,1800,1600,42,310,996,851);g.restore();
  box(0,0,1080,1620,grad(0,1090,0,1162,'#f7f3e800','#f7f3e8'));
- for(let z of [29,39]){g.lineWidth=z===29?4:1;g.strokeStyle='#ae8141';g.strokeRect(z,z,1080-z*2,1620-z*2)}
- for(let x=76;x<1004;x+=116)g.drawImage(band,x,78);
- ink('桥 渡 滇 味',540,236,113,'#30241f','center','"STXingkai","KaiTi",serif');
+ }else{
+ // Dark gourmet night-banquet aesthetic inspired by high-contrast Yunnan bowl photography
+ g.save();g.beginPath();g.rect(42,316,996,860);g.clip();
+ box(42,316,996,860,radial(540,760,520,'#4f2e1e','#231510','#140c09'));
+ at(560,775,1.42,0,()=>{bowl();garnish();lift()});
+ g.restore();
+ box(0,0,1080,1620,grad(0,1040,0,1180,'#1a120f00','#1a120f'));
+ }
+ for(let z of [29,39]){g.lineWidth=z===29?4:1;g.strokeStyle=dark?'#d9aa5f':'#ae8141';g.strokeRect(z,z,1080-z*2,1620-z*2)}
+ g.save();if(dark)g.globalAlpha=.55;for(let x=76;x<1004;x+=116)g.drawImage(band,x,78);g.restore();
+ ink('桥 渡 滇 味',540,236,113,dark?'#f6ddb0':'#30241f','center','"STXingkai","KaiTi",serif');
  at(911,140,.94,.04,()=>{box(0,0,72,168,'#a33627');g.strokeStyle='#fff0d0';g.lineWidth=2;g.strokeRect(5,5,62,158);Array.from('丁未新春').forEach((c,i)=>ink(c,36,39+37*i,32,'#fff0dc'))});
- ink('云南蒙自 · 过桥米线制作技艺',540,308,31,'#8c3426');
- line(105,1198,975,1198,'#af8b5b',2);
- ink('中餐非遗味觉明信片',105,1477,35,'#304b58','left');
- ink('东南大学 · 2027 寒假社会实践',105,1536,26,'#594837','left');
- // Deliberately not a scannable code until a verified destination is available.
- g.strokeStyle='#795e44';g.lineWidth=3;g.setLineDash([9,6]);g.strokeRect(860,1408,125,125);g.setLineDash([]);
- ink('二维码',922,1462,23,'#634f3a');ink('待上线',922,1496,21,'#634f3a');
- g.globalAlpha=.12;box(0,0,1080,1620,g.createPattern(texture,'repeat'));g.globalAlpha=1
+ ink('云南蒙自 · 过桥米线制作技艺',540,308,31,dark?'#e8b873':'#8c3426');
+ line(105,1198,975,1198,dark?'#d9aa5f88':'#af8b5b',2);
+ ink('中餐非遗味觉明信片',105,1477,35,dark?'#f0d4a4':'#304b58','left');
+ ink('东南大学 · 2027 寒假社会实践',105,1536,26,dark?'#bca689':'#594837','left');
+ g.strokeStyle=dark?'#c9a26b':'#795e44';g.lineWidth=3;g.setLineDash([9,6]);g.strokeRect(860,1408,125,125);g.setLineDash([]);
+ ink('二维码',922,1462,23,dark?'#dec293':'#634f3a');ink('待上线',922,1496,21,dark?'#dec293':'#634f3a');
+ g.globalAlpha=dark?.07:.12;box(0,0,1080,1620,g.createPattern(texture,'repeat'));g.globalAlpha=1
 }
 let network=0,qr=null;
 function socialCopy(){
@@ -1123,16 +1608,18 @@ function socialCopy(){
  $('#socialText').textContent=[words+'｜跟着东大青年走进蒙自，寻一碗米线的来处，从古城甜水读到南湖家书。',words+'。把草芽、菊花和细米线收进一张年味明信片。 #云南蒙自 #中餐非遗 #新春味道','镜头从南湖桥转向汤面，鸡油微动，白练入碗。画外音“'+words+'。”'][network]
 }
 function drawCard(){
+ let dark=cardTheme===1;
  setup(card.getContext('2d'));g.drawImage(paper,0,0);
- ink($('#quote').value,540,1162,53,'#923222');
+ ink($('#quote').value,540,1162,53,dark?'#f5cb82':'#923222');
  let text=Array.from($('#wish').value.trim()||'岁岁安康，家家团圆。');
  let rows=[],row='';g.font='38px "STKaiti","KaiTi",serif';
  for(let ch of text){if(g.measureText(row+ch).width>842){rows.push(row);row=''}row+=ch}rows.push(row);
- rows.forEach((l,i)=>ink(l,540,1292+(i-(rows.length-1)/2)*60,38,'#403127'));
- ink(($('#signature').value.trim()||'一位旅人')+'　敬贺',816,1390,32,'#49362a','right');
+ rows.forEach((l,i)=>ink(l,540,1292+(i-(rows.length-1)/2)*60,38,dark?'#ece0cc':'#403127'));
+ ink(($('#signature').value.trim()||'一位旅人')+'　敬贺',816,1390,32,dark?'#d9bf97':'#49362a','right');
  if(qr)g.drawImage(qr,854,1402,138,138);socialCopy()
 }
-stationery();pick('#platform',i=>{network=i;socialCopy()});drawCard();
+pick('#cardThemes',i=>{cardTheme=i;stationery();drawCard()});
+pick('#platform',i=>{network=i;socialCopy()});drawCard();
 if(QR_IMAGE.startsWith('data:image/')){let im=new Image();im.onload=()=>{qr=im;drawCard()};im.src=QR_IMAGE}
 for(let e of $$('.form input,.form select'))e.oninput=drawCard;
 $('#download').onclick=()=>{drawCard();let a=document.createElement('a');a.href=card.toDataURL('image/png');a.download='桥渡滇味_新春中餐非遗味觉明信片.png';document.body.append(a);a.click();a.remove()};
