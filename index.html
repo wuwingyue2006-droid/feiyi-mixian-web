@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#F7F3EC">
 <title>桥渡滇味 · 过桥米线数字非遗馆｜东南大学 2027 寒假社会实践</title>
+<meta name="description" content="沿蒙自南湖寻味，挑选滇南食材，体验滚油封汤与玉带过桥，赏建水紫陶，寄一张新春味觉明信片。">
+<meta property="og:title" content="桥渡滇味 · 过桥米线数字非遗馆">
+<meta property="og:description" content="从滇南田野到一碗金汤，跟随东南大学青年走近蒙自过桥米线制作技艺。">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' rx='12' fill='%23A33627'/%3E%3Crect x='7' y='7' width='50' height='50' rx='8' fill='none' stroke='%23F6D89E' stroke-width='2'/%3E%3Cpath d='M13 39 Q32 22 51 39' fill='none' stroke='%23FFF4DC' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpath d='M15 41 C17 51 47 51 49 41 Z' fill='%23F6D89E'/%3E%3Cpath d='M26 24 C25 19 28 17 27 13 M32 22 C31 17 34 15 33 11 M38 24 C37 19 40 17 39 13' fill='none' stroke='%23FFF4DC' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
 :root{--paper:#F7F3EC;--ink:#30241F;--clay:#1C1715;--red:#A33627;--gold:#CE9C55;--jade:#45665D;--blue:#304B58;--muted:#756557;--edge:#D6C9B7;--serif:"Songti SC","STSong","SimSun","Noto Serif CJK SC","Source Han Serif SC",serif;--kai:"STKaiti","KaiTi","Kaiti SC",var(--serif);--sans:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;--nav:78px;--pad:clamp(24px,6.8vw,125px)}
 
@@ -42,7 +46,7 @@ strong,b{font-weight:600}
 .seal{display:inline-grid;place-items:center;writing-mode:vertical-rl;letter-spacing:.16em;font:17px/1.1 var(--kai);color:#fff0d7;background:var(--red);border:2px solid var(--red);box-shadow:inset 0 0 0 1px #ffdfaf;border-radius:6px 3px 5px 3px;padding:7px 4px;transform:rotate(2deg);white-space:nowrap}
 .seal.outline{color:var(--red);background:none;box-shadow:inset 0 0 0 1px var(--red);border:1px solid var(--red);outline:1px solid var(--red);outline-offset:2px}
 
-header{height:var(--nav);display:flex;align-items:center;justify-content:space-between;padding:0 4.5vw;position:sticky;top:0;background:rgba(247,243,236,.97);border-bottom:1px solid #89603835;z-index:20;gap:16px}
+header{height:var(--nav);display:flex;align-items:center;justify-content:space-between;padding:0 4.5vw;position:sticky;top:0;background:rgba(247,243,236,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid #89603835;z-index:20;gap:16px}
 .logo{width:43px;height:43px;color:var(--red)}
 .brand{font:600 22px var(--serif);white-space:nowrap;letter-spacing:.06em;gap:10px}
 .brand span{font:15px var(--serif);letter-spacing:.06em}
@@ -51,6 +55,11 @@ header{height:var(--nav);display:flex;align-items:center;justify-content:space-b
 .navlinks a[aria-current],.navlinks a:hover{color:var(--red)}
 .navlinks a[aria-current]:after{content:"";position:absolute;height:2px;bottom:16px;background:var(--red);left:4%;right:4%}
 header .btn{min-height:39px;font-size:13px;padding:8px 16px;gap:9px}
+.header-actions{display:flex;align-items:center;gap:9px;white-space:nowrap}
+#soundToggle[aria-pressed=true]{background:var(--jade);color:#fffaf0;border-color:var(--jade)}
+.progress-rail{position:absolute;height:2px;bottom:-1px;inset-inline:0;overflow:hidden;pointer-events:none}
+#scrollProgress{height:100%;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg, #A33627, #CE9C55, #EED091)}
+@media(min-width:961px) and (max-width:1150px){.brand span{display:none}}
 #menu{display:none}
 
 #intro{position:relative;isolation:isolate;overflow:hidden;height:clamp(660px,54vw,860px);background:var(--paper)}
@@ -95,9 +104,13 @@ section:not(#intro){padding:94px 0 106px}
 .section-head{display:flex;align-items:end;justify-content:space-between;gap:25px;margin-bottom:43px}
 .section-head h2{font-size:clamp(33px,3.22vw,56px);margin-top:12px}
 .section-head .lead{max-width:410px;line-height:2;font-size:15px}
+.section-head .kicker:after{content:attr(data-folio);font:italic 14px Georgia;color:#8A6024;letter-spacing:.07em;border-left:1px solid #b3925e80;padding-left:12px;white-space:nowrap}
+#ritual .kicker:after{color:#e8b875}
 .num{font:italic 18px Georgia;color:var(--red)}
 .line{border-top:1px solid var(--edge)}
-#source{background:#fcfaf5}
+#source{background:#fcfaf5;position:relative;isolation:isolate}
+#source .paper{opacity:.075}
+.terraces{position:absolute;right:0;top:0;width:min(890px,82%);color:var(--jade);opacity:.09;z-index:-1;pointer-events:none}
 .source-grid,.display,.film-grid,.share-grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(310px,1fr);gap:clamp(26px,4vw,76px)}
 .source-grid{grid-template-columns:1.9fr 1fr;align-items:start}
 .tray{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
@@ -137,6 +150,9 @@ section:not(#intro){padding:94px 0 106px}
 #ritual .paper{opacity:.09;mix-blend-mode:screen}
 #ritual .band{opacity:.42;filter:brightness(1.75)}
 #ritual .band.top{top:0;bottom:auto}
+#ritual:before,#ritual:after{content:"";position:absolute;inset-inline:3%;height:5px;border-block:1px solid #c599583d;background:linear-gradient(90deg,transparent,#e4be7a,transparent) center/100% 1px no-repeat}
+#ritual:before{top:18px}
+#ritual:after{bottom:18px}
 #ritual .kicker,#ritual .num,#ritual .link{color:#e8b875}
 #ritual .lead,#ritual .small{color:#cbb89e}
 .stage{display:grid;grid-template-columns:1.58fr 1fr;align-items:start;gap:3.6%}
@@ -148,7 +164,7 @@ section:not(#intro){padding:94px 0 106px}
 .hud-bar{position:absolute;top:16px;left:18px;right:18px;display:flex;align-items:flex-start;justify-content:space-between;pointer-events:none;z-index:2;gap:12px}
 .temperature{font:38px Georgia;color:#f5cd89;line-height:1.02;background:#19110dc7;border:1px solid #d4a65e4a;padding:9px 15px 10px;border-radius:4px;backdrop-filter:blur(4px)}
 .temperature small{display:block;font:11px var(--sans);letter-spacing:.14em;color:#cfb693;margin-bottom:4px}
-.temperature sup{font-size:19px}
+.temperature sup{font:500 .51em Georgia,var(--serif);vertical-align:.64em;letter-spacing:.02em;color:#f4d7a5}
 .stage-pill{font-size:12px;letter-spacing:.1em;color:#f5d59c;background:#1c130fd4;border:1px solid #d4a65e55;padding:7px 13px;border-radius:99px;display:inline-flex;align-items:center;gap:8px}
 .stage-pill i{width:7px;height:7px;border-radius:50%;background:#e4a546;box-shadow:0 0 8px #f5b953}
 .scene-hint{position:absolute;bottom:12px;right:16px;white-space:nowrap;font-size:12px;letter-spacing:.08em;color:#e5cda8;background:#17100cd9;border:1px solid #caa16842;padding:5px 14px;border-radius:99px;pointer-events:none;z-index:2}
@@ -178,7 +194,7 @@ section:not(#intro){padding:94px 0 106px}
 .season-btn:hover,.season-btn[aria-pressed=true]{background:#a33627;border-color:#e9b774;color:#fff7e8}
 .tip{margin-top:13px;color:#f3c987;font-size:13.5px;min-height:46px;padding:10px 13px;background:#261a14c4;border-left:2px solid #d9a554;border-radius:2px}
 .finish{padding:24px 22px;border:1px solid #ddb58487;text-align:center;background:linear-gradient(180deg,#2a1d17,#1d1410);border-radius:4px;animation:unveil .45s ease-out}
-@keyframes unveil{from{transform:translateY(10px) scale(.97);opacity:0}
+@keyframes unveil{from{transform:translateY(10px) scale(.97);opacity:.75}
 }
 .finish h3{font-size:24px;margin-bottom:10px}
 .finish .seal{writing-mode:horizontal-tb;margin-bottom:14px;font-size:15px;padding:7px 14px}
@@ -211,6 +227,9 @@ section:not(#intro){padding:94px 0 106px}
 .tools button[aria-pressed=true],.tools button:hover{background:var(--blue);color:white}
 .hot{background:var(--red);color:white;border:2px solid #fff2d4;border-radius:50%;min-width:30px;height:30px;padding:0;position:absolute;transform:translate(-50%,-50%);font-family:Georgia;box-shadow:0 0 0 5px #b5402540}
 .hot[aria-pressed=true]{background:var(--jade);box-shadow:0 0 0 5px #40645640}
+.hot.back{opacity:.38;border-style:dashed;box-shadow:none}
+.hot:not(.back):after{content:"";pointer-events:none;position:absolute;inset:-6px;border-radius:50%;border:1.5px solid #d5a356;animation:beacon 2.2s ease-out infinite}
+@keyframes beacon{from{opacity:.98;transform:scale(.87)}to{opacity:0;transform:scale(1.43)}}
 .view-hint{position:absolute;top:15px;left:19px;color:#6b5946;pointer-events:none}
 .side{align-self:center;min-width:0}
 .side h3{margin:9px 0 16px}
@@ -256,6 +275,13 @@ section:not(#intro){padding:94px 0 106px}
 .story-art canvas,.story-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .story-art.framed:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 46%,transparent 52%,#5c321414 78%,#2c170a52)}
 .story-art.photo img{filter:sepia(.08) contrast(1.03) saturate(.95)}
+.story-art img{transition:transform .65s ease}
+.kpi,.loop-card,.post canvas{transition:transform .35s,box-shadow .35s}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .story-art:hover img{transform:scale(1.035)}
+ .kpi:hover,.loop-card:hover{transform:translateY(-3px);box-shadow:0 9px 22px #43271712}
+ .post canvas:hover{transform:rotate(0) scale(1.015)}
+}
 .story-credit{position:absolute;z-index:1;left:10px;bottom:9px;font-size:10.5px;letter-spacing:.05em;color:#f6ebd4;background:#1d1510b8;border:1px solid #d9b88044;padding:3px 8px;border-radius:2px;backdrop-filter:blur(2px)}
 .story-stamp{position:absolute;z-index:1;top:12px;right:12px;writing-mode:vertical-rl;font:13px/1.1 var(--kai);letter-spacing:.14em;color:#fff2d9;background:#a33627e6;border:1px solid #f4cf97;padding:6px 4px;border-radius:2px}
 .story-body{display:flex;flex-direction:column;justify-content:center;padding:4px 0}
@@ -267,9 +293,11 @@ section:not(#intro){padding:94px 0 106px}
 .film{position:relative;aspect-ratio:16/9;background:#1b1613;color:#fff7e0;overflow:hidden;border-radius:4px;box-shadow:0 18px 38px #2c1d1229}
 .film canvas,.film video{height:100%;width:100%;object-fit:cover}
 .film video{object-fit:contain}
-.film figcaption{position:absolute;inset:0;padding:4.5% 5%;display:flex;flex-direction:column;align-items:start;justify-content:space-between;background:linear-gradient(180deg,#1f140ea8 0%,transparent 26%,transparent 57%,#1b120cf5 100%)}
+#poster{cursor:pointer}
+#poster:focus-visible{outline-offset:-4px}
+.film figcaption{pointer-events:none;transition:opacity .3s;position:absolute;inset:0;padding:4.5% 5%;display:flex;flex-direction:column;align-items:start;justify-content:flex-end;gap:6px;background:linear-gradient(180deg,transparent 48%,#1b120cf5 100%)}
 .film-top{display:flex;align-items:center;justify-content:space-between;width:100%;gap:10px}
-.film figcaption small{padding:4px 11px;background:#201b15bf;border:1px solid #d9b88288;color:#f3d6a3;border-radius:2px}
+.film figcaption small{color:#f3d6a3;letter-spacing:.04em}
 .film-extra{display:none}
 .film-specs{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:#dec8a5;margin-top:6px}
 .film h4{font-size:clamp(20px,2vw,34px)}
@@ -296,6 +324,12 @@ section:not(#intro){padding:94px 0 106px}
 .chart h4 span{font:normal 11px var(--sans);color:var(--muted);letter-spacing:.06em}
 .chart svg{width:100%;height:auto;max-height:208px}
 .chart text{font-family:var(--sans)}
+.chart g[tabindex]{cursor:pointer;outline:none}
+.chart g[tabindex]:is(:hover,:focus-visible) text{font-weight:600;fill:var(--red)}
+.chart g:focus-visible .hit{stroke:#8A6024;stroke-width:1.5}
+#donut g:is(:hover,:focus-visible) circle{stroke-width:26}
+#bars g:is(:hover,:focus-visible) .value{filter:brightness(.78)}
+#donut circle{transition:stroke-width .18s}
 .loop-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0 20px}
 .loop-card{background:#f9f4e7;border:1px solid #d6c5ab;padding:15px 17px;border-radius:3px;position:relative}
 .loop-card b{display:inline-block;font:600 12px Georgia;color:#fff6e4;background:var(--blue);padding:2px 8px;border-radius:2px;margin-bottom:7px}
@@ -306,7 +340,7 @@ section:not(#intro){padding:94px 0 106px}
 .share-grid{grid-template-columns:1fr .92fr;align-items:center}
 .form{max-width:520px}
 .form label{display:block;font-size:14px;margin-top:15px}
-.form input,.form select{display:block;width:100%;border:1px solid #c9bba4;background:#fcf8ef;padding:11px 14px;border-radius:3px;margin-top:6px;min-width:0}
+.form input:not([type=file]),.form select{display:block;width:100%;border:1px solid #c9bba4;background:#fcf8ef;padding:11px 14px;border-radius:3px;margin-top:6px;min-width:0}
 .form .btn{width:100%;margin-top:22px}
 .card-themes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 .card-themes button{padding:9px 12px;border:1px solid #c9b89d;background:#faf5e9;border-radius:3px;font-size:13px;color:#4f3f31}
@@ -320,6 +354,10 @@ section:not(#intro){padding:94px 0 106px}
 .social .tabs{gap:18px;margin-bottom:11px;font-size:13.5px}
 .social p{font-size:13.5px;color:#5a4d3c;line-height:1.8}
 .social strong{display:block;margin-bottom:4px;font-size:14px}
+#copySocial{width:auto;margin:10px 0 0 auto;min-height:34px;padding:6px 13px;color:var(--red);font-size:13px}
+.qr-control{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.qr-control .file{margin:6px 0 14px}
+#removeQR{font-size:13px;color:var(--red)}
 footer{background:linear-gradient(180deg,#263f4b,#1d313b);color:#f4eada;padding:42px 0 38px;position:relative}
 footer .band{top:0;bottom:auto;filter:brightness(2)}
 footer strong{font:21px var(--serif)}
@@ -339,8 +377,11 @@ dialog h3{margin:30px 0 16px;font-size:18px;color:var(--red)}
 dialog p,dialog li{font-size:14px;line-height:2}
 dialog ul{padding-left:18px}
 .swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+#ratioBar{display:flex;border:1px solid var(--edge);height:16px;border-radius:3px;overflow:hidden;margin-bottom:16px}
+.swatches button{text-align:left}
+.swatches button:hover i{border-color:var(--ink);box-shadow:0 3px 9px #30241f21}
 .swatches i{display:block;height:48px;border:1px solid #30171220;border-radius:3px;margin-bottom:5px}
-.swatches div{font-size:12px}
+.swatches button{font-size:12px}
 .swatches small{display:block;font:12px Georgia;color:var(--muted)}
 .type-sample{font:34px var(--serif);margin-bottom:6px}
 .demo{display:flex;gap:12px;margin:12px 0;align-items:center}
@@ -370,7 +411,7 @@ dialog ul{padding-left:18px}
 .navlinks a{line-height:56px}
 .navlinks a[aria-current]:after{bottom:9px}
 #menu{display:grid;place-items:center;width:36px;height:42px;font-size:20px}
-header .btn{margin-left:auto}
+.header-actions{margin-left:auto}
 header{gap:9px}
 .actions{align-items:start;flex-direction:column;gap:13px}
 .motto{font-size:16px;margin:24px 0;max-width:300px}
@@ -405,7 +446,9 @@ header{gap:9px}
 .brand span{display:none}
 .logo{width:35px;height:35px}
 header{padding:0 4%}
-header .btn{font-size:12px;min-height:34px;padding:6px 10px;gap:6px}
+header .btn{font-size:12px;letter-spacing:.02em;min-height:34px;padding:6px clamp(6px,2vw,10px);gap:5px}
+.header-actions{gap:6px}
+header [data-design] .i{display:none}
 .navlinks{font-size:12px;letter-spacing:0;gap:3.6vw}
 #intro{height:auto;min-height:620px;display:flex;flex-direction:column;justify-content:center}
 .intro-copy{position:relative;left:auto;top:auto;transform:none;text-align:center;padding:38px 0 0;order:0}
@@ -477,27 +520,30 @@ section:not(#intro){padding:57px 0 65px}
 .film figcaption{padding:4% 5%}
 .film h4{font-size:17px}
 .film-specs{gap:6px;font-size:10px;margin-top:2px}
-.film-specs span:not(:first-child),.film-top #filmLoc{display:none}
+.film-specs span:not(:first-child){display:none}
 #shootNote .film-extra{display:block;margin-top:10px;font-size:12px;line-height:1.8}
 .subhead{font-size:23px;gap:10px}
 .chart+.chart{margin-top:12px}
 .share-grid{display:flex;flex-direction:column-reverse}
 .post{width:100%}
-.post canvas{width:70%}
+.post canvas{width:85%}
+.post-badge{text-align:center;font-size:11px;letter-spacing:.02em;padding:4px 8px}
 .form{width:100%}
 footer .row{display:block}
 footer .link{justify-content:start}
 dialog{padding:0 20px 32px}
 .swatches{gap:7px}
 .swatches small{font-size:11px}
-.swatches div{font-size:11px}
+.swatches button{font-size:11px}
 }
 
 @media(max-width:370px){.actions{gap:11px}
+header{padding:0 2.5%;gap:4px}
+.brand{font-size:16px;gap:4px}
+.logo{width:30px;height:30px}
+#menu{width:30px}
 .actions .btn{padding:11px 10px;font-size:12px}
 .navlinks{gap:3vw}
-.food{font-size:12px}
-.food:nth-child(7){font-size:10px}
 .timeline{font-size:11px}
 .motto{font-size:12px}
 .tools button{padding:0 6px}
@@ -505,6 +551,7 @@ dialog{padding:0 20px 32px}
 
 /* Keep the upper flight path clear even in a narrow two-column stage. */
 @container (max-width:660px){
+ .scene:before,.scene:after{display:none}
  .hud-bar{position:static;grid-row:1;align-items:center;gap:4px;padding:9px 15px}
  .temperature{display:flex;gap:4px;align-items:center;background:none;border:none;padding:0;font-size:21px;white-space:nowrap}
  .temperature small{margin:0;font-size:10px;letter-spacing:.03em}
@@ -512,6 +559,9 @@ dialog{padding:0 20px 32px}
  .stage-pill{font-size:10px;letter-spacing:.04em;padding:4px 7px;gap:4px}
  .scene-hint{position:static;white-space:normal;text-align:center;padding:8px 12px;border:0;background:none;font-size:11px}
 }
+.temperature,.kpi strong,.count,.count b,.timeline span{font-variant-numeric:tabular-nums}
+@media(max-width:720px){.section-head .kicker{gap:8px;letter-spacing:.08em;font-size:12px}.section-head .kicker:after{font-size:12px;padding-left:8px}}
+@media(max-width:360px){.section-head .kicker:before{display:none}}
 @media(prefers-reduced-motion:reduce){*,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
 
@@ -528,8 +578,10 @@ dialog{padding:0 20px 32px}
 <header>
 <a class="brand" href="#intro" aria-label="桥渡滇味 · 过桥米线数字非遗馆"><svg class="logo"><use href="#brand"/></svg>桥渡滇味<span>· 过桥米线数字非遗馆</span></a>
 <nav class="navlinks" aria-label="展馆导览"><a href="#intro" aria-current="location">序幕</a><a href="#source">选料溯源</a><a href="#ritual">过桥演艺</a><a href="#objects">3D 文创</a><a href="#history">影像与调研</a></nav>
-<button class="btn ghost" data-design><svg class="i"><use href="#grid"/></svg>UI 规范看板</button>
+<div class="header-actions"><button class="btn ghost" id="soundToggle" aria-pressed="false" aria-label="开关沉浸式非遗声景">声景 · 关</button>
+<button class="btn ghost" data-design><svg class="i"><use href="#grid"/></svg>UI 规范看板</button></div>
 <button id="menu" aria-label="展开导览" aria-expanded="false"><svg class="i" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+<div class="progress-rail" aria-hidden="true"><div id="scrollProgress"></div></div>
 </header>
 <main>
 <section id="intro" aria-labelledby="title">
@@ -546,8 +598,14 @@ dialog{padding:0 20px 32px}
 </div>
 <div class="folio"><span><svg class="i"><use href="#school"/></svg>东南大学 &nbsp;·&nbsp; 2027 寒假社会实践</span><a href="#source" class="down">向下探寻<svg class="i" viewBox="0 0 24 24"><path d="M12 1v21m-6-7 6 7 6-7"/></svg></a><span class="count"><b>01</b><em>05</em></span></div><div class="band"></div>
 </section>
-<section id="source"><div class="wrap">
-<div class="section-head"><div><div class="kicker">第一幕 &nbsp; / &nbsp; 选料溯源</div><h2>溯源 · 寻味</h2></div><p class="lead">一碗米线，先寻水土。从两款高汤与十四味滇南物产中自由选配，最多选满九品入碗，在下一幕体验各异的入汤风味。</p></div>
+<section id="source"><div class="paper"></div>
+<svg class="terraces" viewBox="0 0 880 330" aria-hidden="true" fill="none" stroke="currentColor">
+<path d="M0 196Q135 112 223 143T510 94T735 72T880 40V330H0Z" fill="currentColor" fill-opacity=".28"/>
+<path id="terrace" d="M0 196C145 110 156 196 317 146S461 81 546 102Q609 115 678 75T890 37"/>
+<use href="#terrace" y="10"/><use href="#terrace" y="23"/><use href="#terrace" y="40"/><use href="#terrace" y="61"/>
+<path d="M223 310Q317 237 515 208T881 94M300 310Q400 242 563 220T887 118M445 310Q492 271 610 245T890 152" stroke-width="2"/>
+</svg><div class="wrap">
+<div class="section-head"><div><div class="kicker" data-folio="02 / 05">第一幕 &nbsp; / &nbsp; 选料溯源</div><h2>溯源 · 寻味</h2></div><p class="lead">一碗米线，先寻水土。从两款高汤与十四味滇南物产中自由选配，最多选满九品入碗，在下一幕体验各异的入汤风味。</p></div>
 <div class="source-grid"><div class="tray" id="tray"></div>
 <aside class="info"><div id="origin" aria-live="polite"></div><div class="line"><div class="row"><h4>备料清单</h4><button class="link" id="clear">清空</button></div>
 <div class="meter"><div id="progress"></div></div><div class="row small"><span id="total"></span><span id="soupTag">老母鸡筒骨汤</span></div>
@@ -557,7 +615,7 @@ dialog{padding:0 20px 32px}
 <a class="btn ghost" href="#ritual" id="go">进入过桥演艺 →</a></div></aside></div>
 </div></section>
 <section id="ritual"><div class="paper"></div><div class="band top"></div><div class="wrap">
-<div class="section-head"><div><div class="kicker">第二幕 &nbsp; / &nbsp; 过桥演艺</div><h2>过桥 · 无火烹饪</h2></div><p class="lead">滇南食案已摆好：紫陶海碗盛滚烫鸡汤，竹桥小碟依序陈列。按“先生后熟、先荤后素”的次序，亲手把白练般的米线渡入汤中。</p></div>
+<div class="section-head"><div><div class="kicker" data-folio="03 / 05">第二幕 &nbsp; / &nbsp; 过桥演艺</div><h2>过桥 · 无火烹饪</h2></div><p class="lead">滇南食案已摆好：紫陶海碗盛滚烫鸡汤，竹桥小碟依序陈列。按“先生后熟、先荤后素”的次序，亲手把白练般的米线渡入汤中。</p></div>
 <div class="stage">
 <div class="scene"><canvas id="pot" width="1320" height="1020" role="img" aria-label="滇南食案上油封金汤的建水紫陶海碗、竹编食桥小碟与红油葱花佐料，随投料呈现烫煮变化"></canvas>
 <div class="hud-bar"><div class="temperature"><small>模拟汤温</small><span id="temp">96.2</span><sup> °C</sup></div><div class="stage-pill"><i></i><span id="stageStatus">待启封汤 · 备齐九品</span></div></div>
@@ -565,8 +623,9 @@ dialog{padding:0 20px 32px}
 </div>
 <aside>
 <div class="rail" id="ritualRail"><span class="on">01 封汤</span><span>02 生荤</span><span>03 时蔬</span><span>04 过桥</span></div>
-<div id="cooking"><div class="switch" id="modes"><button aria-pressed="true">古法锁温</button><button aria-pressed="false">数智热传感</button></div>
+<div class="switch" id="modes"><button aria-pressed="true">古法锁温</button><button aria-pressed="false">数智热传感</button></div>
 <div id="readout"></div>
+<div id="cooking">
 <div id="steps"><button class="step" aria-current="step"><small>01</small>滚油封汤<em>鸡油铺面 · 隔绝蒸发</em></button><button class="step"><small>02</small>先入生荤<em>鹌鹑蛋 · 里脊 · 火腿</em></button><button class="step"><small>03</small>再投时蔬<em>草芽 · 豌豆尖 · 菊瓣</em></button><button class="step"><small>04</small>玉带过桥<em>细白米线 · 渡入热汤</em></button></div>
 <div class="season-bar"><span>点睛佐味</span><button class="season-btn" id="chiliBtn" aria-pressed="false">淋滇味红油</button><button class="season-btn" id="scallionBtn" aria-pressed="false">撒翠绿葱花</button></div>
 <div role="status" class="tip" id="tip">从第一步开始，轻点「滚油封汤」或点击食桥第一碟观察油膜。</div></div>
@@ -577,7 +636,7 @@ dialog{padding:0 20px 32px}
 <div class="footnote row"><span class="small">温度与变色仅作工艺演示，不能判断熟度。实际食用须确保肉、禽、蛋彻底熟透。</span><button id="reset" class="link">↺　重新演绎</button></div>
 </div><div class="band"></div></section>
 <section id="objects"><div class="wrap">
-<div class="section-head"><div><div class="kicker">第三幕 &nbsp; / &nbsp; 3D 非遗文创数智展柜</div><h2>器物 · 掌中观物</h2></div><p class="lead">取建水紫陶的沉色，借南湖石桥的弧度。拖动旋转器物，轻点编号，细看造型里的滇南记忆。</p></div>
+<div class="section-head"><div><div class="kicker" data-folio="04 / 05">第三幕 &nbsp; / &nbsp; 3D 非遗文创数智展柜</div><h2>器物 · 掌中观物</h2></div><p class="lead">取建水紫陶的沉色，借南湖石桥的弧度。拖动旋转器物，轻点编号，细看造型里的滇南记忆。</p></div>
 <div id="models" class="tabs"><button>过桥蓄热海碗</button><button>玉带过桥摆件</button><button>滇南暖岁印章</button></div>
 <div class="display"><div class="viewer">
 <canvas id="model" tabindex="0" aria-label="器物三维视图，拖动或用方向键旋转，按加减键缩放"></canvas><span class="view-hint small">拖动旋转 360°　/　点按标记</span>
@@ -593,18 +652,18 @@ dialog{padding:0 20px 32px}
 <svg class="ridge-bot" viewBox="0 0 1440 260" preserveAspectRatio="none"><path d="M0 260V128Q240 66 510 122T1030 88T1440 136V260Z" fill="#d5c6ac" opacity=".62"/><path d="M0 260V172Q310 118 650 166T1190 128T1440 174V260Z" fill="#9fb2a8" opacity=".32"/></svg>
 </div>
 <div class="wrap">
-<div class="section-head"><div><div class="kicker">第四幕 &nbsp; / &nbsp; 历史、影像、调研与传播</div><h2>寻脉 · 百年历史长卷</h2></div><p class="lead">从南湖边的家常一餐，到入选人类非遗的中餐窗口。沿着蒙自的水路与铁轨，将历史考据、田野影像、数智调研与青年传播织成一卷。</p></div>
+<div class="section-head"><div><div class="kicker" data-folio="05 / 05">第四幕 &nbsp; / &nbsp; 历史、影像、调研与传播</div><h2>寻脉 · 百年历史长卷</h2></div><p class="lead">从南湖边的家常一餐，到入选人类非遗的中餐窗口。沿着蒙自的水路与铁轨，将历史考据、田野影像、数智调研与青年传播织成一卷。</p></div>
 <div class="tabs timeline" id="years"><button><span>明末清初</span>南湖传说</button><button><span>近代</span>铁路商埠</button><button><span>2014</span>国家级非遗</button><button><span>2026</span>中餐入列</button><button><span>2027</span>青年实践</button></div>
 <div class="story ornate" aria-live="polite" id="story"></div>
 <article><div class="chapter-bar"><h3 class="subhead">调研影像剧场</h3><span class="chapter-tag"><b>卷二</b>田野纪录 · 口述与技艺</span></div><div class="film-grid">
-<figure class="film"><canvas width="1280" height="720" id="poster"></canvas><figcaption id="caption"><div class="film-top"><small>寒假待拍摄 · 分镜预览</small><small id="filmLoc">取景地：云南蒙自</small></div><div><h4 id="shot"></h4><div class="film-specs" id="filmSpecs"></div></div></figcaption><video id="video" hidden controls playsinline preload="metadata"></video></figure>
+<figure class="film"><canvas width="1280" height="720" id="poster" role="button" tabindex="0" aria-label="播放分镜试映"></canvas><figcaption id="caption"><div class="film-top"><small id="filmLoc">取景地：云南蒙自</small></div><div><h4 id="shot"></h4><div class="film-specs" id="filmSpecs"></div></div></figcaption><video id="video" hidden controls playsinline preload="metadata"></video></figure>
 <div class="chapters"><div id="chapters"><button><i class="num">01</i><span><strong>非遗传承人口述</strong><small>老手艺是怎样从灶台传给下一代的？</small></span></button><button><i class="num">02</i><span><strong>蒙自草芽与甜水溯源</strong><small>清晨草芽田与古城大井的物产起点。</small></span></button><button><i class="num">03</i><span><strong>后厨“无火烹饪”特写</strong><small>升格镜头追踪滚油封汤与白练过桥。</small></span></button></div>
 <div class="shoot-note" id="shootNote"></div>
 <label class="file">＋ 为本章载入本地实拍影片<input id="movie" type="file" accept="video/*"></label><div id="videoStatus" class="status" role="status"></div></div></div>
 </article>
 <article><div class="chapter-bar"><h3 class="subhead">非遗数字化底数调研</h3><span class="chapter-tag"><b>卷三</b>数智诊断 · 文旅转化路径</span></div><div class="data-tag" id="dataLabel">调研框架示意数据 · 寒假回填实测样本</div>
 <div class="kpi-grid" id="kpis"></div>
-<div class="analytics"><div class="chart"><h4>青年对制作技艺的认知<span>单选 · 合计 100%</span></h4><svg id="donut" viewBox="0 0 370 185" role="img"></svg></div><div class="chart"><h4>青年接触过桥米线的渠道<span>多选 · 触达占比</span></h4><svg id="bars" viewBox="0 0 420 185" role="img"></svg></div></div>
+<div class="analytics"><div class="chart"><h4>青年对制作技艺的认知<span>单选 · 合计 100%</span></h4><svg id="donut" viewBox="0 0 370 185" role="group"></svg></div><div class="chart"><h4>青年接触过桥米线的渠道<span>多选 · 触达占比</span></h4><svg id="bars" viewBox="0 0 420 185" role="group"></svg></div></div>
 <div class="loop-grid">
 <div class="loop-card"><b>STEP 01 · 摸清底数</b><strong>问卷摸底与田野访谈</strong><p>以跨省市青年样本与传承人口述双线互证，识别“听过名字但不知无火烹饪机理”的认知断层。</p></div>
 <div class="loop-card"><b>STEP 02 · 数智转译</b><strong>交互网页与 3D 器物建模</strong><p>把鸡油锁温曲线与建水紫陶纹样转译为可触摸、可旋转的云端体验，补足传统图文展陈短板。</p></div>
@@ -618,16 +677,18 @@ dialog{padding:0 20px 32px}
 <label>题款人<input maxlength="12" id="signature" placeholder="写下你的名字" value="东大青年"></label>
 <label>新春祝福<input maxlength="28" id="wish" value="愿你岁岁安康，常与家人共一桌。" placeholder="写下祝福，最多 28 字"></label>
 <label>选一句滇味寄语<select id="quote"><option>一碗过桥，山水相逢</option><option>甜水磨米，春在舌尖</option><option>一勺金汤，万家团圆</option><option>米线如丝，牵挂绵长</option></select></label>
+<div class="qr-control"><label class="file">＋ 添加本地二维码 PNG<input id="qrFile" type="file" accept="image/png"></label><button type="button" id="removeQR" hidden>移除二维码</button></div><div class="status" id="qrStatus" role="status"></div>
 <button class="btn" id="download"><svg class="i" viewBox="0 0 24 24"><path d="M12 2v14m-6-6 6 6 6-6M4 16v5h16v-5"/></svg>下载宣传明信片 (PNG)</button>
-<div class="social"><strong>全媒体传播矩阵 · 文案预览</strong><div class="tabs" id="platform"><button>微信公众号</button><button>小红书</button><button>短视频</button></div><p id="socialText"></p></div></div>
+<div class="social"><strong>全媒体传播矩阵 · 文案预览</strong><div class="tabs" id="platform"><button>微信公众号</button><button>小红书</button><button>短视频</button></div><p id="socialText"></p><button type="button" class="btn ghost" id="copySocial" aria-live="polite">复制当前文案</button></div></div>
 <div class="post"><canvas width="1080" height="1620" id="card" role="img" aria-label="新春味觉明信片实时预览"></canvas><span class="post-badge">1080 × 1620 px · 高清 PNG 可打印 / 朋友圈适配</span></div></div></article>
 </div></section></main>
 <footer><div class="band"></div><div class="wrap row"><div><strong>桥渡滇味 · 过桥米线数字非遗馆</strong><p>东南大学 2027 寒假社会实践　/　数智焕新非遗，青春解码文明</p><div class="foot-tags"><span>国家级非遗 Ⅷ-235</span><span>人类非遗 · 中餐实践</span><span>交互网页 + 3D 建模</span><span>调研影像 + 青年传播</span></div></div><a href="#intro" class="link">回到序幕 ↑</a></div></footer>
 <dialog id="design" aria-labelledby="drawerTitle"><div class="row"><h2 id="drawerTitle">UI 规范看板</h2><button class="close" aria-label="关闭规范看板">×</button></div>
-<h3>01　滇南七色</h3><div class="swatches" id="swatches"></div>
+<h3>01　滇南七色</h3><div id="ratioBar" aria-hidden="true"></div><div class="swatches" id="swatches"></div>
 <h3>02　字体与层次</h3><div class="type-sample" style="font-family:STXingkai,KaiTi,var(--serif)">桥渡滇味</div><div style="font:600 22px var(--serif)">以一碗见风土</div><p>展题用行楷，章节用宋体，正文用系统黑体。</p><p class="small">展题 116 / 69　章节 46 / 28　正文 15 / 14　题注 12 px</p>
 <h3>03　组件与纹样</h3><div class="demo"><span class="btn">主操作</span><span class="btn ghost">次操作</span><span class="seal">滇味</span></div><p>4 px 圆角，1 px 陶色描边。以 8 px 为间距基准，朱砂用于落印和主操作，鎏金描绘热意。桥弧连起南湖与碗口，靛蓝扎染纹收束画面。</p>
-<h3>04　寒假素材替换</h3><ul><li>展柜 · 分别载入三款静态 GLB 网格。</li><li>剧场 · 选中章节后，载入授权影片。</li><li>调研 · 导入匿名汇总 CSV 或 JSON。</li><li>明信片 · 上线后填入正式二维码图案。</li></ul>
+<p>展柜以暖灯展柜、清光鉴物和暗夜鎏金三种灯光呈现器物。手动开启声景后，Web Audio 实时合成瓷器轻响、入汤水声与古筝拨弦。</p>
+<h3>04　寒假素材替换</h3><ul><li>展柜 · 分别载入三款静态 GLB 网格。</li><li>剧场 · 选中章节后，载入授权影片。</li><li>调研 · 导入匿名汇总 CSV 或 JSON。</li><li>明信片 · 可载入本地二维码 PNG。</li></ul>
 <p class="muted">载入仅在本页会话有效。持久替换方法与字段见 DESIGN_SYSTEM.md。</p>
 </dialog>
 <script>
@@ -640,19 +701,148 @@ function canvas(w,h){let c=document.createElement('canvas');c.width=w;c.height=h
 function toggles(s,i){$$(s+' button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))}
 function bind(s,f){$$(s+' button').forEach((b,i)=>b.onclick=()=>f(i))}
 function pick(s,fn){let pickOne=i=>{toggles(s,i);fn(i)};bind(s,pickOne);pickOne(0);return pickOne}
+const Sound = (() => {
+  let ac = null, master = null, noise = null, enabled = false;
+
+  function ensure() {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return false;
+    if (!ac) {
+      ac = new AC();
+      master = ac.createGain();
+      master.gain.value = 0.85;
+      master.connect(ac.destination);
+      const len = round(ac.sampleRate * 1.6);
+      noise = ac.createBuffer(1, len, ac.sampleRate);
+      for (let d = noise.getChannelData(0), i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    }
+    if (ac.state === 'suspended') ac.resume().catch(() => {});
+    return true;
+  }
+
+  function tone(freq, dur, vol, delay = 0, endFreq = freq) {
+    const t0 = ac.currentTime + delay, o = ac.createOscillator(), g = ac.createGain();
+    o.frequency.setValueAtTime(freq, t0);
+    if (endFreq !== freq) o.frequency.exponentialRampToValueAtTime(max(40, endFreq), t0 + dur);
+    g.gain.setValueAtTime(max(0.0001, vol), t0);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g).connect(master); o.start(t0); o.stop(t0 + dur + 0.015);
+  }
+
+  function ksPluck(freq, dur = 1.3, vol = 0.14, delay = 0, damp = 0.9945) {
+    const sr = ac.sampleRate, N = max(2, round(sr / freq - 0.5)), len = round(sr * dur);
+    const buf = ac.createBuffer(1, len, sr), s = buf.getChannelData(0);
+    let lp = 0, mean = 0;
+    for (let i = 0; i < N; i++) { lp = 0.52 * lp + 0.48 * (Math.random() * 2 - 1); s[i] = lp; mean += lp; }
+    for (let i = 0, m = mean / N; i < N; i++) s[i] -= m;
+    for (let i = N; i < len; i++) { const p = i - N; s[i] = damp * 0.5 * (s[p] + (p > 0 ? s[p - 1] : s[N - 1])); }
+    for (let i = 0, f = min(N, round(sr * 0.003)); i < f; i++) s[i] *= i / f;
+    for (let i = 0, f = min(len, round(sr * 0.03)); i < f; i++) s[len - 1 - i] *= i / f;
+    const src = ac.createBufferSource(), body = ac.createBiquadFilter(), g = ac.createGain(), t0 = ac.currentTime + delay;
+    src.buffer = buf; body.type = 'lowpass'; body.frequency.value = min(3000, freq * 5); body.Q.value = 0.7;
+    g.gain.setValueAtTime(vol, t0); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    src.connect(body).connect(g).connect(master); src.start(t0); src.stop(t0 + dur + 0.02);
+  }
+
+  function noiseHit(type, f0, Q, dur, vol, delay = 0, f1 = f0, f2 = 0) {
+    const t0 = ac.currentTime + delay, src = ac.createBufferSource(), flt = ac.createBiquadFilter(), g = ac.createGain();
+    src.buffer = noise; flt.type = type; flt.Q.value = Q; flt.frequency.setValueAtTime(f0, t0);
+    if (f1 !== f0) flt.frequency.exponentialRampToValueAtTime(f1, t0 + (f2 ? dur * 0.36 : dur));
+    if (f2) flt.frequency.exponentialRampToValueAtTime(f2, t0 + dur);
+    g.gain.setValueAtTime(max(0.0001, vol), t0); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    src.connect(flt).connect(g).connect(master); src.start(t0, (delay * 0.73) % 1.1, dur + 0.015);
+  }
+
+  const guard = fn => (...a) => { if (!enabled || !ac) return; try { fn(...a); } catch {} };
+
+  return {
+    get enabled() { return enabled; },
+    toggle(btn) {
+      try {
+        enabled = !enabled;
+        if (enabled && !ensure()) enabled = false;
+        if (!enabled && ac) {
+          master.disconnect();
+          ac.close().catch(() => {});
+          ac = master = noise = null;
+        }
+        if (btn) { btn.setAttribute('aria-pressed', enabled); btn.textContent = enabled ? '声景 · 开' : '声景 · 关'; }
+        if (enabled) this.chime(0);
+      } catch { enabled = false; }
+    },
+    clink: guard(() => {
+      tone(1720, 0.095, 0.11); tone(3080, 0.068, 0.055); noiseHit('highpass', 4200, 0.7, 0.016, 0.02);
+    }),
+    oilPour: guard(() => {
+      const t0 = ac.currentTime, src = ac.createBufferSource(), bp = ac.createBiquadFilter(), g = ac.createGain();
+      src.buffer = noise; bp.type = 'bandpass'; bp.Q.value = 2.3;
+      bp.frequency.setValueAtTime(1800, t0); bp.frequency.exponentialRampToValueAtTime(3200, t0 + 1.35);
+      g.gain.setValueAtTime(0.0001, t0); g.gain.linearRampToValueAtTime(0.11, t0 + 0.18);
+      g.gain.exponentialRampToValueAtTime(0.018, t0 + 1.15); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 1.48);
+      src.connect(bp).connect(g).connect(master); src.start(t0); src.stop(t0 + 1.52);
+      for (let i = 0; i < 12; i++) {
+        const u = i / 11;
+        noiseHit('bandpass', 3900 + (i % 4) * 650, 3.6, 0.034 + (i % 2) * 0.014, 0.052 * (1 - u * 0.8), 0.24 + u * 0.96);
+      }
+    }),
+    splash: guard((pitchScale = 1) => {
+      const p = clamp(pitchScale, 0.65, 1.5);
+      noiseHit('bandpass', 320 * p, 2.9, 0.19, 0.16, 0, 1150 * p, 400 * p);
+      tone(1480 * p, 0.11, 0.026, 0.008); tone(260 * p, 0.075, 0.038, 0.012, 520 * p);
+    }),
+    guzhengBridge: guard(() => {
+      [293.66, 329.63, 392.00, 440.00, 587.33, 659.25].forEach((f, i) => ksPluck(f, 1.35, 0.13 + i * 0.005, i * 0.095, 0.9945));
+    }),
+    chime: guard((idx = 0) => {
+      const f = [392.00, 440.00, 587.33, 659.25, 783.99][abs(idx | 0) % 5];
+      ksPluck(f, 0.95, 0.10, 0, 0.9935); tone(f * 2, 0.22, 0.02);
+    }),
+    season: guard(() => {
+      for (let i = 0; i < 5; i++) noiseHit('bandpass', 2600 + i * 620, 4.2, 0.044, 0.042, i * 0.036);
+      tone(2420, 0.09, 0.02, 0.02);
+    })
+  };
+})();
+$('#soundToggle').onclick=e=>Sound.toggle(e.currentTarget);
+let frameId=0,visiblePot=false,visibleModel=false,lastView=0;
+function wake(){
+ if(!frameId&&!document.hidden&&!drawer.open)frameId=requestAnimationFrame(frame)
+}
 const menu=$('#menu'),nav=$('nav'),drawer=$('#design');
 function toggleMenu(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',open);menu.setAttribute('aria-label',open?'收起导览':'展开导览')}
 menu.onclick=()=>toggleMenu(!nav.classList.contains('open'));
 document.addEventListener('click',e=>{if(!menu.contains(e.target))toggleMenu(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')toggleMenu(false)});
-$$('[data-design]').forEach(b=>b.onclick=()=>drawer.showModal());
+$$('[data-design]').forEach(b=>b.onclick=()=>{drawer.showModal();resumeView()});
 $('.close').onclick=()=>drawer.close();drawer.onclick=e=>{if(e.clientX<drawer.getBoundingClientRect().left)drawer.close()};
 const sections=$$('main>section'),links=$$('nav a');
-function mark(){let index=sections.filter(el=>el.getBoundingClientRect().top<=innerHeight*.38).length-1;links.forEach((a,i)=>i===max(0,index)?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'))}
-window.addEventListener('scroll',mark,{passive:true});mark();
+function mark(){
+ const index=sections.filter(el=>el.getBoundingClientRect().top<=innerHeight*.38).length-1;
+ links.forEach((a,i)=>i===max(0,index)?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'));
+ $('#scrollProgress').style.transform='scaleX('+clamp(scrollY/max(1,document.documentElement.scrollHeight-innerHeight))+')'
+}
+window.addEventListener('scroll',()=>{mark();if(visiblePot)stirPot();else wake()},{passive:true});mark();
 const ratios=[57,12,14,5,5,4,3];
 const colors=['纸白','松烟','紫陶','朱砂','汤金','青瓷','靛蓝'];
-$('#swatches').innerHTML=['paper','ink','clay','red','gold','jade','blue'].map((k,i)=>{let v=getComputedStyle(document.documentElement).getPropertyValue('--'+k).trim();return '<div><i style="background:'+v+'"></i>'+colors[i]+' '+ratios[i]+'%<small>'+v+'</small></div>'}).join('');
+const tokens=['paper','ink','clay','red','gold','jade','blue'].map(k=>getComputedStyle(document.documentElement).getPropertyValue('--'+k).trim());
+$('#ratioBar').innerHTML=tokens.map((v,i)=>'<span style="width:'+ratios[i]+'%;background:'+v+'"></span>').join('');
+$('#swatches').innerHTML=tokens.map((v,i)=>'<button title="复制 '+v+'"><i style="background:'+v+'"></i>'+colors[i]+' '+ratios[i]+'%<small aria-live="polite">'+v+'</small></button>').join('');
+const copyTimers=new WeakMap();
+async function copyText(value,feedback,normal,success){
+ let ok=false;
+ try{await navigator.clipboard.writeText(value);ok=true}catch{
+  const field=document.createElement('textarea'),before=document.activeElement;
+  field.value=value;field.readOnly=true;field.style.cssText='position:fixed;left:-9999px;top:0';
+  (drawer.open?drawer:document.body).append(field);
+  try{field.select();ok=document.execCommand('copy')}catch{}
+  field.remove();before?.focus({preventScroll:true})
+ }
+ clearTimeout(copyTimers.get(feedback));
+ feedback.textContent=ok?success:'复制失败';
+ copyTimers.set(feedback,setTimeout(()=>feedback.textContent=normal,1600))
+}
+bind('#swatches',i=>copyText(tokens[i],$$('#swatches small')[i],tokens[i],'已复制'));
+$('#copySocial').onclick=e=>copyText($('#socialText').textContent,e.currentTarget,'复制当前文案','已复制 ✓');
 // Reusable illustration brushes. The illustration stays local and can also be printed on the postcard.
 let g, rng=seeded(19);
 function path(d,fill,stroke,width=1){
@@ -675,8 +865,12 @@ setup(texture.getContext('2d'));let pixels=g.createImageData(192,192);
 for(let i=0;i<pixels.data.length;i+=4){let n=rng()*205;pixels.data.set([n,n*.9,n*.8,rng()*100],i)}
 g.putImageData(pixels,0,0);
 document.documentElement.style.setProperty('--grain','url('+texture.toDataURL()+')');
-const band=canvas(116,24);setup(band.getContext('2d'));
-for(let x=0;x<116;x+=58){at(x,0,1,0,()=>{path('M0 12L12 1L24 12L12 23ZM4 12L12 5L20 12L12 19ZM26 12L36 2L46 12L36 22ZM24 3H28M24 21H28',null,'#304B58',1.6);oval(12,12,3,3,'#304b58');oval(36,12,2,2,'#304b58');path('M48 12l4-4 4 4-4 4z','#ae7e48')})}
+function makeBand(main,accent){
+ const band=canvas(116,24);setup(band.getContext('2d'));
+for(let x=0;x<116;x+=58){at(x,0,1,0,()=>{path('M0 12L12 1L24 12L12 23ZM4 12L12 5L20 12L12 19ZM26 12L36 2L46 12L36 22ZM24 3H28M24 21H28',null,main,1.6);oval(12,12,3,3,main);oval(36,12,2,2,main);path('M48 12l4-4 4 4-4 4z',accent)})}
+ return band
+}
+const band=makeBand('#304B58','#ae7e48'),nightBand=makeBand('#E6BE7C','#A4CCBA');
 document.documentElement.style.setProperty('--pattern','url('+band.toDataURL()+')');
 // Nanhu panorama, distant ridges and a stone bridge
 function pine(x,y,s,col){
@@ -809,20 +1003,22 @@ function peaSprig(x,y,s,a,j){
  at(18,-12,-.95,0,tendril,.95)
  })
 }
-function coil(x,y,s,thick=false,inSoup=false){
+function coil(x,y,s,thick=false,inSoup=false,mixed=false){
  at(x,y,s,.06,()=>{
- let w=thick?11.4:inSoup?6.4:3.45;
+ let turnIndex=0;
  const base=inSoup?'#eaa33b':'#d5b783',cream=inSoup?'#fff5d7':'#fff8e9';
  oval(0,1,64,27,radial(-4,0,66,cream,base+'b0',base+'00'));
  // Interleave a few loose turns. The ends tuck under the next fold.
  const body=grad(-61,0,61,0,inSoup?'#ffd379':'#e8ca95',cream,'#fffdf3',cream,inSoup?'#ecac45':'#e8ca95');
  function loop(d){
+ const plump=mixed?turnIndex++%3===1:thick;
+ const w=plump?11.4:inSoup?6.4:3.45;
  let p=new Path2D(d);
- path(p,null,inSoup?'#cb771fba':thick?'#aa793fc9':'#957655aa',w+1.58);
+ path(p,null,inSoup?'#cb771fba':plump?'#aa793fc9':'#957655aa',w+1.58);
  path(p,null,body,w);
- if(thick){g.save();g.translate(0,w*.24);path(p,null,'#deb16672',w*.34);g.restore()}
+ if(plump){g.save();g.translate(0,w*.24);path(p,null,'#deb16672',w*.34);g.restore()}
  g.save();g.translate(-.45,-w*.21);path(p,null,'#fffff7b8',w*.28);
- if(thick){g.translate(0,-w*.08);path(p,null,grad(-52,0,55,0,'#ffffff33','#fff','#ffffff70','#ffffff','#ffffff66'),w*.12)}
+ if(plump){g.translate(0,-w*.08);path(p,null,grad(-52,0,55,0,'#ffffff33','#fff','#ffffff70','#ffffff','#ffffff66'),w*.12)}
  g.restore()
  }
  if(!thick&&!inSoup)for(let j=0;j<9;j++){
@@ -929,31 +1125,160 @@ function tofu(j,cook,wave){
  g.restore()
 }
 // Oil lenses use a dark inner meniscus, a reflected window and a warm caustic.
-function oilLens(x,y,r){
+function oilLens(x,y,r,wild=false,alpha=1){
+ if(r<.8||alpha<=.01)return;
  at(x,y,r,0,()=>{
- oval(0,0,1,1,radial(.13,.17,1.21,'#ffdf6490','#ffe68372','#ffa60d8f','#ab4a08b8'),'#ffed9588',.067);
+ g.globalAlpha*=alpha;
+ oval(0,0,1,1,radial(.13,.17,1.21,...(wild?['#f8d26c8c','#e09a2672','#b5590c88','#6a2606b2']:['#ffdf6490','#ffe68372','#ffa60d8f','#ab4a08b8'])),'#ffed9588',.067);
  arc(0,0,.87,.86,3.04,5.44,'#9f480566',.105);
  arc(0,0,.78,.75,.28,1.68,'#ffe282',.18);
+ arc(-.04,-.04,.67,.65,3.4,4.56,"#fffef4e8",.135);
  oval(-.43,-.49,.26,.17,'#fffef1',null,0,-.62);
  oval(-.11,-.63,.077,.08,'#fff');
  oval(.42,.53,.17,.091,'#fff6b8')
  },r*.49)
 }
-function broth(r,wild=false){
- g.save();let clip=new Path2D();clip.ellipse(0,0,258,89,0,0,TAU);g.clip(clip);
- at(0,0,1,0,()=>oval(0,0,262,262,radial(-14,-33,284,...(wild?['#ffd260','#de8521','#ab4e0f','#6d2808']:['#fff29c','#ffc044','#eb8c13','#a64609']))),.35);
- path('M-237-36Q-181-83-21-83L-122 32Q-224 20-237-36Z',grad(-142,-81,-109,28,'#fff9cb5e','#fff3c200'));
- let lenses=[];
- for(let i=0;i<425;i++){
- let a=r()*TAU,t=sqrt(r())*.972,x=253*cos(a)*t,y=87*sin(a)*t,w=i<21?8+r()*12:1+r()**3*6;
- if(lenses.some(([u,v,b])=>(x-u)**2+4*(y-v)**2<(w+b)**2))continue;
- if(w>4){lenses.push([x,y,w]);oilLens(x,y,w)}
- else oval(x,y,w,w*.52,'#f7900b66','#fffbc1a1',.96)
- }
- for(let j=0;j<9;j++)arc(0,0,246-r()*12,84-r()*8,j,j+.35,'#fff6b98a',2.6);
- g.restore()
+// Warm golden soup-to-wall bounce reflection on the exposed dark Jianshui clay wall (#391a11).
+function bowlInnerBounce(ctx, wild = false) {
+  ctx.save();
+  const inner = new Path2D();
+  inner.ellipse(0, 0, 265, 93, 0, 0, TAU);
+  ctx.clip(inner);
+  // Soft upward amber bounce onto the dark clay cavity behind the soup meniscus
+  const wallGlow = ctx.createLinearGradient(0, -94, 0, -56);
+  wallGlow.addColorStop(0, wild ? 'rgba(214,126,38,0.08)' : 'rgba(246,178,72,0.12)');
+  wallGlow.addColorStop(0.55, wild ? 'rgba(232,146,48,0.28)' : 'rgba(255,204,96,0.34)');
+  wallGlow.addColorStop(1, 'rgba(57,26,17,0)');
+  ctx.fillStyle = wallGlow;
+  ctx.fillRect(-266, -94, 532, 42);
+  // Crisp warm golden bounce rim right where soup meets dark clay (rx=255, ry=87)
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.ellipse(0, -1, 255, 87, 0, PI * 1.07, PI * 1.93);
+  ctx.strokeStyle = wild ? 'rgba(235,152,56,0.42)' : 'rgba(255,212,108,0.52)';
+  ctx.lineWidth = 4.2;
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.ellipse(0, -0.5, 255, 87, 0, PI * 1.18, PI * 1.82);
+  ctx.strokeStyle = wild ? 'rgba(255,212,122,0.45)' : 'rgba(255,238,162,0.56)';
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+  ctx.restore();
 }
-function bowl(){
+
+// Bare rolling golden-amber stock (oiled = false) OR fully oil-glazed broth (oiled = true).
+function broth(r, wild = false, oiled = true) {
+  bowlInnerBounce(g, wild);
+  g.save();
+  const clip = new Path2D();
+  clip.ellipse(0, 0, 258, 89, 0, 0, TAU);
+  g.clip(clip);
+
+  // 1. Deep center optical absorption (Beer-Lambert depth) -> warm glowing shallow rim
+  at(0, 0, 1, 0, () => {
+    oval(
+      0, 0, 264, 264,
+      radial(
+        8, 22, 270,
+        ...(wild
+          ? ['#682809', '#943f0d', '#c66c17', '#e49930', '#a95110']
+          : ['#a34c0b', '#ce7716', '#eba429', '#fad168', '#c87414'])
+      )
+    );
+  }, 0.345);
+
+  // Warm overhead studio lantern sheen (softer/diffused on bare stock, sharper once oiled)
+  path(
+    'M-237-36Q-181-83-21-83L-122 32Q-224 20-237-36Z',
+    grad(-142, -81, -109, 28, oiled ? '#fff9cb5e' : '#ffefc034', '#fff3c200')
+  );
+
+  // 2. Inner dark-clay rim contact shadow & warm golden bounce reflection (rx=255, ry=87)
+  oval(0, 0, 255, 87, null, '#391a118c', 3.4);
+  arc(0, 0, 255, 87, PI * 1.04, PI * 1.96, wild ? '#e89d3b66' : '#ffd57278', 2.8);
+  arc(0, 0, 253, 85.5, 0.24, PI - 0.24, wild ? '#f2ae4b3d' : '#ffe28c4c', 1.8);
+
+  if (!oiled) {
+    // Subtle simmering bare-stock subsurface swells (ZERO chicken oil droplets)
+    for (let i = 0; i < 14; i++) {
+      const a = r() * TAU, t = sqrt(r()) * 0.84;
+      const sx = 230 * cos(a) * t, sy = 76 * sin(a) * t, sr = 18 + r() * 34;
+      at(sx, sy, sr, 0, () => {
+        oval(0, 0, 1, 1, radial(0, 0, 1, wild ? '#f5b3491c' : '#ffdf7a22', '#ffcb5200'));
+      }, sr * 0.38);
+    }
+    g.restore();
+    return;
+  }
+
+  // 3. Static oiled finish (for Hero, Tureen, Postcard)
+  at(-14, -18, 1, 0, () => {
+    oval(0, 0, 260, 260, radial(0, 0, 260, wild ? '#f8d27042' : '#ffe9854c', '#e6941b26', '#9b440a00'));
+  }, 0.36);
+  const lenses = [];
+  for (let i = 0; i < 425; i++) {
+    const a = r() * TAU, t = sqrt(r()) * 0.972;
+    const x = 253 * cos(a) * t, y = 87 * sin(a) * t;
+    const w = i < 21 ? 8 + r() * 12 : 1 + r() ** 3 * 6;
+    if (lenses.some(([u, v, b]) => (x - u) ** 2 + 4 * (y - v) ** 2 < (w + b) ** 2)) continue;
+    if (w > 4) { lenses.push([x, y, w]); oilLens(x, y, w, wild); }
+    else oval(x, y, w, w * 0.52, '#f7900b66', '#fffbc1a1', 0.92);
+  }
+  for (let j = 0; j < 9; j++) {
+    arc(0, 0, 254 - r() * 6, 86.5 - r() * 3.5, j * 0.72, j * 0.72 + 0.38, '#fff6b98a', 2.4);
+  }
+  g.restore();
+}
+// Curved 3D studio light/shadow wrap + 1px recessed 阴刻 collar groove applied AFTER gilt inlay.
+function bowlCylindricalOverlay(ctx, rx = 279, ry = 250) {
+  ctx.save();
+
+  // 1. Horizontal cylindrical shading wrap (dims gilt inlay naturally around left/right curvature)
+  const horiz = ctx.createLinearGradient(-rx, 0, rx, 0);
+  horiz.addColorStop(0.00, 'rgba(16,8,7,0.58)');
+  horiz.addColorStop(0.16, 'rgba(36,18,13,0.16)');
+  horiz.addColorStop(0.34, 'rgba(255,224,168,0.15)');
+  horiz.addColorStop(0.54, 'rgba(24,12,9,0.04)');
+  horiz.addColorStop(0.78, 'rgba(15,7,6,0.44)');
+  horiz.addColorStop(0.93, 'rgba(11,5,4,0.62)');
+  horiz.addColorStop(1.00, 'rgba(96,58,36,0.22)');
+  ctx.fillStyle = horiz;
+  ctx.fillRect(-rx - 2, 0, rx * 2 + 4, ry + 16);
+
+  // 2. Vertical under-lip overhang & under-belly ground occlusion shadow
+  const vert = ctx.createLinearGradient(0, 0, 0, ry);
+  vert.addColorStop(0.00, 'rgba(14,7,5,0.42)');
+  vert.addColorStop(0.16, 'rgba(20,10,8,0)');
+  vert.addColorStop(0.68, 'rgba(18,9,7,0)');
+  vert.addColorStop(1.00, 'rgba(10,5,4,0.58)');
+  ctx.fillStyle = vert;
+  ctx.fillRect(-rx - 2, 0, rx * 2 + 4, ry + 16);
+
+  // 3. Burnished Jianshui pottery specular luster ribbon (unifies clay + inlaid gold)
+  const spec = ctx.createRadialGradient(-rx * 0.34, ry * 0.42, 8, -rx * 0.34, ry * 0.42, rx * 0.46);
+  spec.addColorStop(0, 'rgba(255,235,192,0.14)');
+  spec.addColorStop(0.55, 'rgba(255,214,154,0.04)');
+  spec.addColorStop(1, 'rgba(255,214,154,0)');
+  ctx.fillStyle = spec;
+  ctx.fillRect(-rx, 0, rx * 2, ry);
+
+  // 4. 1px recessed 阴刻 decorative shoulder groove cue (dark top recess + warm lower catch-light)
+  const grooveRx = rx * 0.985, grooveRy = ry * 0.405;
+  ctx.beginPath();
+  ctx.ellipse(0, 29, grooveRx, grooveRy, 0, 0.04, PI - 0.04);
+  ctx.strokeStyle = 'rgba(14,6,5,0.72)';
+  ctx.lineWidth = 1.1;
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.ellipse(0, 30.2, grooveRx, grooveRy, 0, 0.08, PI - 0.08);
+  ctx.strokeStyle = 'rgba(244,202,132,0.34)';
+  ctx.lineWidth = 0.85;
+  ctx.stroke();
+
+  ctx.restore();
+}
+function bowl(oiled=true,wild=false){
  rng=seeded(53);
  oval(0,229,112,26,grad(-113,0,114,0,'#1e1414','#734331','#43271e','#130f0d'),'#251816',2);
  arc(0,228,106,22,.05,3.08,'#bd8846',3);
@@ -977,12 +1302,17 @@ function bowl(){
  for(let side of [-1,1])at(side*159,157,side*.84,0,()=>{path('M-100 37Q-53-1-7-24T85-42M-39 6Q-4 1 43-35M0-25L-2-53',null,gold,2.6);
  for(let i=0;i<15;i++){let x=i*9-63,y=-7-x*.55;at(x,y,rng()*.66+.32,(i%2?-.3:1.8)+rng()*.49,()=>path('M0 0Q-15-18 0-41Q10-19 0 0',gold))}
  },.84);
+ bowlCylindricalOverlay(g,279,250);
  g.restore();
  for(let j of [0,5,25,29])arc(0,-2+j,278-j*.2,101,0,PI,j===0?'#170e0c':'#d9a554',j===0?12:1.8);
- for(let i=0;i<39;i++){let a=(i+.5)*PI/39,x=272*cos(a),y=114*sin(a);at(x,y,max(.15,sin(a)),-.35*cos(a),()=>path('M-10 0L0-7L10 0L0 7ZM-4 0L0-3L4 0L0 3Z',null,'#e8bd69',1.3),1)}
+for (let i = 0; i < 39; i++) {
+  const a = (i + 0.5) * PI / 39, x = 275 * cos(a), y = 13 + 101 * sin(a);
+  at(x, y, max(0.16, sin(a)), -0.36 * cos(a), () =>
+    path('M-10 0L0-7L10 0L0 7ZM-4 0L0-3L4 0L0 3Z', null, '#e8bd69', 1.3), 1);
+}
  oval(0,0,280,102,grad(-268,0,278,0,'#231615','#995e40','#4c261e','#170e0c','#8f5535'),'#281715',2.5);
  oval(0,-2,278,99,null,'#ecc17c',2.8);oval(0,0,266,94,'#391a11','#b6743d',2);arc(0,-1,273,99,3.6,4.74,'#ffe6ab',2.4);
- broth(rng)
+ broth(rng,wild,oiled)
 }
 function garnish(){
  g.save();
@@ -1065,16 +1395,17 @@ function chop(x,y,a,length=1){
  line(32,-2,365,-4,'#db9b62',1.2)},1)
 }
 // The fixed table view uses a shallower angle so both handles clear the status badge.
-function lift(thick=false,tableRise=null){
+function lift(thick=false,tableRise=null,mixed=false){
  const table=tableRise!==null,up=table?tableRise:1;
  const tip=-33-up*(table?155:209),angle=table?-.128:-.355;
- const n=thick?9:12,w=thick?12.6:9.3;
+ const n=mixed?12:thick?9:12;
  const slope=Math.tan(angle);
  const length=table ? .91 : .956;
  if(!table)at(-12,-55,1,0,()=>oval(0,0,164,164,radial(0,0,164,'#ffe49865','#ffdf7a2b','#ffd37c00')),.77);
  chop(-102,tip,angle,length);
  // Each group follows the same descending S, with a different turn at the waterline.
  function strand(i,layer){
+ const w=mixed?(i%3===0?13.8:6.1):thick?12.6:9.3;
  let f=i/(n-1),u=f-.5,phase=i*2.37+layer*.9;
  let x=-9+u*99+sin(phase)*1.4;
  let y=tip+(x+102)*slope-5+cos(phase)*1.55;
@@ -1172,6 +1503,105 @@ function lift(thick=false,tableRise=null){
  }
  })
 }
+function camellia(ctx, x, y, s = 1) {
+  const rand = seeded(701 + round(x * 7 + y * 13));
+  const tiers = [
+    { n: 7, sc: 1.00, rot: 0.12, c0: '#5e1116', c1: '#a82223', c2: '#de5b4e', edge: '#75181b' },
+    { n: 6, sc: 0.77, rot: 0.56, c0: '#74161b', c1: '#c4302b', c2: '#ee7864', edge: '#8c2020' },
+    { n: 5, sc: 0.53, rot: 0.94, c0: '#8a1c20', c1: '#da4235', c2: '#f89b82', edge: '#9f2822' }
+  ];
+  const petalPath = new Path2D(
+    'M0 0C-11-5-20-19-14-30C-10-36-3-35 0-29C3-35 10-36 14-30C20-19 11-5 0 0Z'
+  );
+
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(s, s);
+  ctx.lineJoin = 'round';
+  ctx.lineCap = 'round';
+
+  tiers.forEach((tier, ti) => {
+    // Inter-tier cupped shadow for floral depth
+    if (ti > 0) {
+      const sh = ctx.createRadialGradient(0, 0, 2, 0, 0, 25 * tier.sc);
+      sh.addColorStop(0, 'rgba(42,6,9,0.42)');
+      sh.addColorStop(0.7, 'rgba(42,6,9,0.14)');
+      sh.addColorStop(1, 'rgba(42,6,9,0)');
+      ctx.fillStyle = sh;
+      ctx.beginPath();
+      ctx.arc(0, 0, 25 * tier.sc, 0, TAU);
+      ctx.fill();
+    }
+    for (let i = 0; i < tier.n; i++) {
+      const ang = tier.rot + (i * TAU) / tier.n + (rand() - 0.5) * 0.12;
+      const sx = tier.sc * (0.94 + rand() * 0.12);
+      const sy = tier.sc * (0.95 + rand() * 0.1);
+      ctx.save();
+      ctx.rotate(ang);
+      ctx.scale(sx, sy);
+
+      const gr = ctx.createLinearGradient(0, 0, 0, -35);
+      gr.addColorStop(0, tier.c0);
+      gr.addColorStop(0.58, tier.c1);
+      gr.addColorStop(1, tier.c2);
+      ctx.fillStyle = gr;
+      ctx.fill(petalPath);
+      ctx.strokeStyle = tier.edge;
+      ctx.lineWidth = 0.8;
+      ctx.stroke(petalPath);
+
+      // Subtle radiating botanical veining & cupped notch highlight
+      ctx.strokeStyle = 'rgba(255,216,188,0.24)';
+      ctx.lineWidth = 0.65;
+      ctx.beginPath();
+      ctx.moveTo(0, -3); ctx.quadraticCurveTo(-5, -15, -8, -26);
+      ctx.moveTo(0, -3); ctx.lineTo(0, -25);
+      ctx.moveTo(0, -3); ctx.quadraticCurveTo(5, -15, 8, -26);
+      ctx.stroke();
+
+      ctx.strokeStyle = 'rgba(255,228,204,0.42)';
+      ctx.lineWidth = 0.9;
+      ctx.beginPath();
+      ctx.moveTo(-11, -28);
+      ctx.quadraticCurveTo(-6, -34, 0, -29);
+      ctx.quadraticCurveTo(6, -34, 11, -28);
+      ctx.stroke();
+      ctx.restore();
+    }
+  });
+
+  // Golden stamen cluster (filaments + plump pollen anthers)
+  const core = ctx.createRadialGradient(0, 0, 1, 0, 0, 10.5);
+  core.addColorStop(0, '#a64212');
+  core.addColorStop(0.65, '#d87a1c');
+  core.addColorStop(1, 'rgba(130,28,24,0)');
+  ctx.fillStyle = core;
+  ctx.beginPath();
+  ctx.arc(0, 0, 10.5, 0, TAU);
+  ctx.fill();
+
+  for (let i = 0; i < 22; i++) {
+    const a = (i * TAU) / 22 + (rand() - 0.5) * 0.2;
+    const len = 4.2 + rand() * 5.8;
+    const tx = cos(a) * len, ty = sin(a) * len;
+    ctx.strokeStyle = 'rgba(252,226,142,0.85)';
+    ctx.lineWidth = 0.75;
+    ctx.beginPath();
+    ctx.moveTo(cos(a) * 1.4, sin(a) * 1.4);
+    ctx.lineTo(tx, ty);
+    ctx.stroke();
+
+    ctx.fillStyle = i % 3 ? '#ffbe26' : '#f49c16';
+    ctx.beginPath();
+    ctx.ellipse(tx, ty, 1.55, 1.15, a, 0, TAU);
+    ctx.fill();
+    ctx.fillStyle = '#fff9cc';
+    ctx.beginPath();
+    ctx.arc(tx - 0.35, ty - 0.35, 0.45, 0, TAU);
+    ctx.fill();
+  }
+  ctx.restore();
+}
 function foreground(){
  // Indigo woven runner
  at(352,636,1,-.084,()=>{
@@ -1184,12 +1614,12 @@ function foreground(){
  at(422,449,.978,0,()=>{bowl();garnish();lift()});
  at(706,622,1,0,()=>{
  for(let i=0;i<13;i++)leaf(26+cos(i)*49,10+sin(i)*20,1+rng()*.64,i*1.27,'#233d33','#758249');
- bloom(45,7,1.38,true);bloom(111,-18,.95,true);bloom(83,36,.66,true)});
+ camellia(g,45,7,1.38);camellia(g,111,-18,.95);camellia(g,83,36,.66)});
  at(146,610,.91,0,()=>{oval(0,33,113,27,'#4731213d');path('M-107 0Q-68 90 88 35L106 0','#a48d65','#624936',2);oval(0,0,108,39,'#f6e8c7','#85623d',2.6);
  oval(0,0,100,33,null,'#43686a',3);oval(0,0,87,26,'#cebd96','#476861',1.5);egg(-40,-10,1.06,.33,true);egg(17,-17,.94,-.43,true);egg(52,3,.92,-.42,true);egg(-9,6,1.04,-.09,true)});
  for(let i=0;i<22;i++){let x=rng()*234+33,y=639+rng()*38;oval(x,y,6,2.2,i%3?'#bc4a24':'#6f852e',null,1,rng()*3)}
 }
-let landscape;
+let landscape,heroSize='';
 function panorama(){
  if(landscape)return landscape;
  landscape=canvas(3000,1600);setup(landscape.getContext('2d'));g.scale(2,2);g.translate(600,0);lake();
@@ -1197,8 +1627,14 @@ function panorama(){
  foreground();g.save();g.globalCompositeOperation='source-atop';g.globalAlpha=.33;box(-600,0,1500,800,g.createPattern(texture,'repeat'));g.restore();return landscape
 }
 function renderHero(){
- let art=panorama(),c=$('#hero'),w=c.clientWidth,h=c.clientHeight,s=innerWidth<=720?min(w/913,h/810):min(w/1430,h/828),x=innerWidth<=720?w/2-422*s:min(w*.74-422*s,max(w*.69-422*s,w-899*s)),y=(h-800*s)/2;
- let d=min(2,window.devicePixelRatio||1);c.width=w*d;c.height=h*d;setup(c.getContext('2d'));g.scale(d,d);
+ const c=$('#hero'),w=c.clientWidth,h=c.clientHeight;
+ if (!w || !h) return;
+ const d=min(2,window.devicePixelRatio||1),size=[w,h,d,innerWidth<=720].join('/');
+ if(heroSize===size)return;
+ heroSize=size;
+ const rng=seeded(167),art=panorama(),s=innerWidth<=720?min(w/913,h/810):min(w/1430,h/828),x=innerWidth<=720?w/2-422*s:min(w*.74-422*s,max(w*.69-422*s,w-899*s)),y=(h-800*s)/2;
+ // Keep the static washes on one raster path across resizes and canvas readbacks.
+ c.width=w*d;c.height=h*d;setup(c.getContext('2d',{willReadFrequently:true}));g.scale(d,d);
  if(innerWidth>720){
  g.save();g.globalAlpha=.57;
  for(let j=0;j<4;j++){let p=new Path2D();p.moveTo(0,h);for(let k=0;k<=w*.6;k+=2)p.lineTo(k,h*(.735+j*.048)+sin(k*.011+j)*23+sin(k*.03+j)*7+sin(k*.18)*2+rng()*4+k*.43);p.lineTo(w*.6,h);path(p,grad(0,h*.69,0,h*.98,['#adc0b5','#849f92','#709285','#537971'][j],'#f7f3ec00'))}g.restore()}
@@ -1320,12 +1756,16 @@ function dish(kind,i){
  }
  return c
 }
-function refreshFood(note=''){
+function previewFood(kind,index){
+ focusKind=kind;focusIdx=index;
  let item=focusKind==='soup'?soups[focusIdx]:food[focusIdx];
  let code=focusKind==='soup'?'汤底 · 0'+(focusIdx+1):'顺时应食 · '+(focusIdx+1+'').padStart(2,'0');
+ $('#origin').innerHTML='<div class="kicker">'+code+'</div><h3>'+item[0]+'</h3>'+['风土','时令','巧思'].map((k,idx)=>'<p><b>'+k+'</b>'+item[idx+2]+'</p>').join('');
+}
+function refreshFood(note=''){
+ previewFood(focusKind,focusIdx);
  $$('.food.soup').forEach((b,j)=>b.setAttribute('aria-pressed',chosenSoup===j));
  $$('.food.item').forEach((b,j)=>b.setAttribute('aria-pressed',chosen.has(j)));
- $('#origin').innerHTML='<div class="kicker">'+code+'</div><h3>'+item[0]+'</h3>'+['风土','时令','巧思'].map((k,idx)=>'<p><b>'+k+'</b>'+item[idx+2]+'</p>').join('');
  $('#progress').style.width=min(100,chosen.size/MAX_ITEMS*100)+'%';
  $('#total').textContent=chosen.size+' / '+MAX_ITEMS+' 品　·　'+(chosen.size===MAX_ITEMS?'九品已满':'可自由换选');
  $('#soupTag').textContent='汤底：'+soups[chosenSoup][0];
@@ -1339,7 +1779,8 @@ function refreshFood(note=''){
  soups.forEach(([name,tag],i)=>{
  let b=document.createElement('button');b.className='food big soup';
  b.innerHTML='<span>'+name+'<br><span class="tag">'+tag+'</span></span>';b.prepend(dish('soup',i));
- b.onclick=()=>{chosenSoup=i;focusKind='soup';focusIdx=i;refreshFood();buildRitualTable();restart()};
+ b.onpointerenter=b.onfocus=()=>previewFood('soup',i);
+ b.onclick=()=>{Sound.clink();chosenSoup=i;focusKind='soup';focusIdx=i;refreshFood();buildRitualTable();restart()};
  tray.append(b)
  });
  const groups=[[0,'02　主食米线','任选 1–2 品'],[2,'03　鲜嫩荤配','6 味自由挑选'],[8,'04　滇南时蔬与山珍','6 味自由挑选']];
@@ -1348,19 +1789,20 @@ function refreshFood(note=''){
  if(grp)tray.insertAdjacentHTML('beforeend','<h3>'+grp[1]+'<small>'+grp[2]+'</small></h3>');
  let b=document.createElement('button');b.className='food item'+(i<2?' big':'');
  b.innerHTML='<span>'+name+'<br><span class="tag">'+tag.split(' · ')[1]+'</span></span>';b.prepend(dish('food',i));
+ b.onpointerenter=b.onfocus=()=>previewFood('food',i);
  b.onclick=()=>{
  let msg='';
- if(chosen.has(i)){chosen.delete(i)}
+ if(chosen.has(i)){chosen.delete(i);Sound.clink()}
  else if(chosen.size>=MAX_ITEMS){msg='九品配菜已选满（9/9），先轻点已选食材取下一味，即可换选「'+name+'」。'}
- else{chosen.add(i)}
- focusKind='food';focusIdx=i;refreshFood(msg);restart()
+ else{chosen.add(i);Sound.clink()}
+ focusKind='food';focusIdx=i;refreshFood(msg);if(!msg)restart()
  };
  tray.append(b)
  });
 })();
-$('#fill').onclick=()=>{chosenSoup=0;chosen=new Set(CLASSIC_NINE);focusKind='food';focusIdx=0;refreshFood('已切换为传统蒙自经典九品。');buildRitualTable();restart()};
-$('#fillWild').onclick=()=>{chosenSoup=1;chosen=new Set(WILD_NINE);focusKind='food';focusIdx=6;refreshFood('已切换为黑鱼片 + 野生菌山珍九品。');buildRitualTable();restart()};
-$('#clear').onclick=()=>{chosen.clear();focusKind='food';focusIdx=0;refreshFood();restart()};
+$('#fill').onclick=()=>{Sound.clink();chosenSoup=0;chosen=new Set(CLASSIC_NINE);focusKind='food';focusIdx=0;refreshFood('已切换为传统蒙自经典九品。');buildRitualTable();restart()};
+$('#fillWild').onclick=()=>{Sound.clink();chosenSoup=1;chosen=new Set(WILD_NINE);focusKind='food';focusIdx=6;refreshFood('已切换为黑鱼片 + 野生菌山珍九品。');buildRitualTable();restart()};
+$('#clear').onclick=()=>{Sound.clink();chosen.clear();focusKind='food';focusIdx=0;refreshFood();restart()};
 refreshFood();
 
 // Ritual: Yunnan dining table with zero overlap, proper 2.5D bamboo-bridge occlusion, tilted-plate pouring, & submerged buoyant broth physics.
@@ -1434,9 +1876,8 @@ function buildRitualTable(){
  // Giant Jianshui Purple Pottery Bowl (shifted cleanly right of left noodle bowl -> zero overlap!)
  at(BOWL_X,BOWL_Y,BOWL_S,0,()=>{
  oval(0,222,205,36,'#090503a8');
- bowl();
+ bowl(false, chosenSoup === 1);
  if(chosenSoup===1){
- broth(seeded(99),true);
  for(let [j,x,y,a] of [[1,-154,-31,-.92],[4,-120,-43,.42],[0,166,-30,.66],[6,138,-41,.83]])at(x,y,1.1,a,()=>{if(j<4)enoki(j);else chanterelle(j);arc(0,0,18,13,.76,2.4,'#ffe999c9',1.25)},.83)
  }
  });
@@ -1468,18 +1909,25 @@ function buildRitualTable(){
 }
 buildRitualTable();
 
-const tips=['从第一步开始，轻点「滚油封汤」或竹桥①金盏，倾斜浇油封汤。','油膜已铺开。轻点竹桥②瓷碟，倾碟让所选生荤逐一滑入滚汤。','生荤正在热汤中舒展烫熟，再倾斜竹桥③瓷碟，让时蔬依次滑入汤中。','百味入汤微荡。最后点击左侧④白瓷米线碗，让白练过桥。','一碗成礼，还可点击左下红油辣子或鲜翠葱花自由点缀。'];
+const tips=['从第一步开始，轻点「滚油封汤」或竹桥①金盏，倾斜浇油封汤。','鸡油渐渐铺开。轻点竹桥②瓷碟，倾碟让所选生荤逐一滑入滚汤。','生荤正在热汤中舒展烫熟，再倾斜竹桥③瓷碟，让时蔬依次滑入汤中。','百味入汤微荡。最后点击左侧④白瓷米线碗，让白练过桥。','一碗成礼，还可点击左下红油辣子或鲜翠葱花自由点缀。'];
 const stageLabels=['待启封汤 · 备齐九品','滚油封汤 · 锁温待烫','生荤入汤 · 翻卷微沸','时蔬绽彩 · 随汤荡漾','过桥成礼 · 味通古今'];
-const lore=['油星在九十余度的高汤表面铺成一层薄被，压住水汽蒸发。看似平静无烟，实则滚烫锁鲜。','倾盏注入滚油隔绝散热，预热的建水紫陶厚壁同步蓄热，为后续“无火烫熟”留出充足温区。','端碟滑入薄肉与鲜蛋：肉片遇热微卷转白并冒起微泡，黑鱼秒卷如玉，火腿释放琥珀油晕。','时蔬与山珍入汤各具神态：豌豆尖汆烫转翠，草芽半浸浮沉，菊花瓣则轻盈漂浮于顶层油膜。','白瓷碗微倾，细白米线沿鎏金拱桥滑入热汤。漆筷从金汤中挑起一束白练，过桥成礼。'];
-let phase=0,scenePhase=0,digital=false,started=[],completeTimer,shownTemp=temps[0],lastPot=-1;
+const lore=['紫陶碗里，金黄的高汤正腾起热气。倾入一盏鸡油，看看汤面的水汽会怎样变化。','倾盏注入滚油隔绝散热，预热的建水紫陶厚壁同步蓄热，为后续“无火烫熟”留出充足温区。','端碟滑入薄肉与鲜蛋：肉片遇热微卷转白并冒起微泡，黑鱼秒卷如玉，火腿释放琥珀油晕。','时蔬与山珍入汤各具神态：豌豆尖汆烫转翠，草芽半浸浮沉，菊花瓣则轻盈漂浮于顶层油膜。','白瓷碗微倾，细白米线沿鎏金拱桥滑入热汤。漆筷从金汤中挑起一束白练，过桥成礼。'];
+let phase=0,scenePhase=0,digital=false,started=[],shownTemp=temps[0],lastPot=-1;
 let chiliOn=false,scallionOn=false,chiliStart=0,scallionStart=0,hoverDish=-1,hoverSpice=-1;
+let visibleStage=false,ambientUntil=0;
+function stirPot(){
+ ambientUntil=performance.now()+12000;
+ wake()
+}
+function invalidatePot(){lastPot=-1;stirPot()}
+pot.addEventListener('pointermove',stirPot,{passive:true});
 function readHeat(phase=scenePhase){
  let svg='<svg viewBox="0 0 330 78" role="img" aria-label="投料模拟温度曲线"><path d="M4 15H326M4 44H326M4 73H326" stroke="#91765455"/>';
  let points=temps.map((t,i)=>[25+i*70,21+(96.2-t)*2.1]);
  for(let j of [4,phase])svg+='<polyline points="'+points.slice(0,j+1).join(' ')+'" fill="none" stroke="'+(j===phase?'#ffcf79':'#a6835c77')+'" stroke-width="2.2"/>';
  points.forEach(([x,y],i)=>{if(i<=phase)svg+='<circle cx="'+x+'" cy="'+y+'" r="3.5" fill="#ffdb97"/><text text-anchor="middle" x="'+x+'" y="'+(y-8)+'" fill="#ffdeb1" font-size="12">'+temps[i]+'°</text>'});
  let oilT=(temps[phase]+(phase?0.6:0)).toFixed(1),wallT=(temps[phase]-7.4).toFixed(1);
- let layers='<div class="heat-layers"><div>浮油锁温层<b>'+oilT+' °C</b></div><div>高汤核心区<b>'+temps[phase].toFixed(1)+' °C</b></div><div>紫陶蓄热壁<b>'+wallT+' °C</b></div></div>';
+ let layers='<div class="heat-layers"><div>'+(phase?'浮油锁温层':'未封油汤面')+'<b>'+oilT+' °C</b></div><div>高汤核心区<b>'+temps[phase].toFixed(1)+' °C</b></div><div>紫陶蓄热壁<b>'+wallT+' °C</b></div></div>';
  $('#readout').innerHTML=digital?svg+'</svg><small>模拟热传感轨迹 · 初温 / 封汤 / 生荤 / 时蔬 / 米线</small>'+layers:lore[phase]
 }
 pick('#modes',i=>{digital=!!i;readHeat()});
@@ -1490,14 +1938,13 @@ function syncSeasonBtns(){
 function toggleSeason(kind){
  if(kind==='chili'){chiliOn=!chiliOn;if(chiliOn)chiliStart=performance.now()}
  else{scallionOn=!scallionOn;if(scallionOn)scallionStart=performance.now()}
- syncSeasonBtns();lastPot=-1;paintPot(performance.now())
+ Sound.season();syncSeasonBtns();drawCard();invalidatePot()
 }
 $('#chiliBtn').onclick=()=>toggleSeason('chili');
 $('#scallionBtn').onclick=()=>toggleSeason('scallion');
 $$('[data-season]').forEach(b=>b.onclick=()=>toggleSeason(b.dataset.season));
 function syncSteps(){
- $$('.step').forEach((b,i)=>{b.classList.toggle('done',i<phase);if(i===phase)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
- $$('#ritualRail span').forEach((s,i)=>{s.className=i<phase?'done':i===phase?'on':''});
+ $$('.step').forEach((b,i)=>{if(i===phase)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
  syncScene(playingAt(performance.now()))
 }
 function playingAt(t){
@@ -1507,9 +1954,14 @@ function playingAt(t){
 }
 // The buttons accept the next choice immediately. Captions and temperature follow the visible course.
 function syncScene(n){
+ if(n!==scenePhase){
+  if(n===1)Sound.oilPour();
+  if(n===2||n===3)Sound.splash(n===2?.92:1.16);
+  if(n===4)Sound.guzhengBridge()
+ }
  scenePhase=n;
  let crossing=n===4&&$('#finish').hidden;
- $('#stageStatus').textContent=crossing?'玉带过桥 · 入汤挑面':stageLabels[n];
+ $('#stageStatus').textContent=crossing?'玉带过桥 · 入汤挑面':n===0&&chosen.size!==9?'待启封汤 · 已选'+chosen.size+'品':stageLabels[n];
  let next=n<3?'轻点竹桥「'+dishSpots[n].label+'」或右侧步骤端盘入汤':n===3?'轻点左侧白瓷米线碗「④ 玉带米线」完成过桥':'已成礼 · 点击左下红油/葱花碟可自由点缀';
  if(n<phase)next='随后自动演绎「'+dishSpots[n].label+'」';
  $('#sceneHint').textContent=crossing?'米线沿桥入汤，漆筷挑起白练':next;
@@ -1517,8 +1969,8 @@ function syncScene(n){
  readHeat()
 }
 function restart(){
- clearTimeout(completeTimer);phase=0;started=[];chiliOn=false;scallionOn=false;syncSeasonBtns();
- shownTemp=temps[0];$('#finish').hidden=true;$('#cooking').hidden=false;syncSteps();lastPot=-1;paintPot(performance.now())
+ phase=0;started=[];chiliOn=false;scallionOn=false;syncSeasonBtns();
+ shownTemp=temps[0];$('#finish').hidden=true;$('#cooking').hidden=false;syncSteps();cycleBadges([0,0,0,0]);drawCard();invalidatePot()
 }
 $('#reset').onclick=restart;
 function triggerStep(i){
@@ -1526,7 +1978,7 @@ function triggerStep(i){
  $('#tip').textContent=i<phase?'这一味已入碗。'+tips[phase]:['先端起滚油金盏封汤，留住鲜汤的热意。','非遗口诀 · 先生后熟。趁汤热先倾碟下生荤，米线留到最后。','先倾碟滑入时蔬与山珍，再让玉带过桥。'][phase];return
  }
  if(!phase){
- if(!chosen.size){chosen=new Set(CLASSIC_NINE);refreshFood()}
+ if(!chosen.size){chosen=new Set(CLASSIC_NINE);refreshFood();drawCard()}
  let hasNoodle=chosen.has(0)||chosen.has(1),hasMeat=[2,3,4,5,6,7].some(k=>chosen.has(k)),hasVeg=[8,9,10,11,12,13].some(k=>chosen.has(k));
  if(!hasNoodle||!hasMeat||!hasVeg){
  $('#tip').innerHTML='至少需选 1 样米线、1 样荤配与 1 样时蔬。<button class="link" id="topUp">一键补齐经典九品并封汤 →</button>';
@@ -1535,8 +1987,7 @@ function triggerStep(i){
  // Preserve the full choreography even if consecutive choices arrive during a pour.
  let now=performance.now();
  started[phase+1]=phase&&!reduce?max(now,started[phase]+ritualMs[phase]):now;
- phase++;syncSteps();lastPot=-1;
- if(phase===4)completeTimer=setTimeout(()=>{$('#finish').hidden=false;$('#cooking').hidden=true;syncScene(4);if($('#steps').contains(document.activeElement))$('#finish a').focus({preventScroll:true})},reduce?80:started[4]-now+ritualMs[4])
+ phase++;syncSteps();invalidatePot()
 }
 bind('#steps',triggerStep);
 function canvasPt(e){let r=pot.getBoundingClientRect();return [(e.clientX-r.left)/r.width*660,(e.clientY-r.top)/r.height*510]}
@@ -1544,9 +1995,9 @@ pot.onpointermove=e=>{
  let [x,y]=canvasPt(e);
  let hd=dishSpots.findIndex(d=>(x-d.x)**2+(y-d.y)**2<d.r*d.r);
  let hs=spiceSpots.findIndex(s=>(x-s.x)**2+(y-s.y)**2<s.r*s.r);
- if(hd!==hoverDish||hs!==hoverSpice){hoverDish=hd;hoverSpice=hs;pot.style.cursor=(hd>=0||hs>=0)?'pointer':'default';lastPot=-1}
+ if(hd!==hoverDish||hs!==hoverSpice){hoverDish=hd;hoverSpice=hs;pot.style.cursor=(hd>=0||hs>=0)?'pointer':'default';invalidatePot()}
 };
-pot.onpointerleave=()=>{if(hoverDish!==-1||hoverSpice!==-1){hoverDish=-1;hoverSpice=-1;pot.style.cursor='default';lastPot=-1}};
+pot.onpointerleave=()=>{if(hoverDish!==-1||hoverSpice!==-1){hoverDish=-1;hoverSpice=-1;pot.style.cursor='default';invalidatePot()}};
 pot.onclick=e=>{
  let [x,y]=canvasPt(e);
  let hd=dishSpots.findIndex(d=>(x-d.x)**2+(y-d.y)**2<d.r*d.r);
@@ -1583,6 +2034,396 @@ function drawSplash(x,y,age,size,rim=0){
  })
 }
 const oilX=12,oilY=9;
+// Deterministic precomputed descriptors for coalescing fat lenses & bare-broth convection cells.
+const OIL_LENSES = (() => {
+  const r = seeded(409), list = [];
+  for (let i = 0; i < 84; i++) {
+    const major = i < 28;
+    const a = r() * TAU, rad = sqrt(r()) * 0.94;
+    const bx = 246 * rad * cos(a), by = 83 * rad * sin(a);
+    const baseR = major ? 6.5 + r() * 11.5 : 1.6 + r() * 3.1;
+    // Avoid overlapping major lenses
+    if (major && list.some(o => o.major && (bx - o.bx) ** 2 + 4.2 * (by - o.by) ** 2 < (baseR + o.baseR + 3) ** 2)) continue;
+    const dist = clamp(Math.hypot((bx - oilX) / 262, (by - oilY) / 92), 0.03, 0.98);
+    list.push({
+      bx, by, dist, baseR, major,
+      phase: r() * TAU,
+      freq: 0.75 + r() * 0.95,
+      amp: major ? 2.6 + r() * 3.4 : 3.5 + r() * 4.5
+    });
+  }
+  // Slightly staggered larger drops cling to the cooler clay at the perimeter.
+  for (let i = 0; i < 31; i++) {
+    const a = TAU * (i + r() * 0.48) / 31, d = 0.92 + r() * 0.055;
+    list.push({bx: 249 * d * cos(a), by: 84 * d * sin(a), dist: d,
+      baseR: 4 + 4 * r(), major: true, phase: TAU * r(), freq: 0.65 + r(), amp: 1 + r()});
+  }
+  return list;
+})();
+
+const CONVECTION_CELLS = (() => {
+  const r = seeded(613), cells = [];
+  for (let i = 0; i < 28; i++) {
+    const a = r() * TAU, rad = sqrt(r()) * 0.88;
+    cells.push({
+      x: 232 * rad * cos(a), y: 78 * rad * sin(a),
+      r: 5 + r() * 11, phase: r() * TAU,
+      freq: 0.85 + r() * 1.1, amp: 3.2 + r() * 4.2, span: 1.1 + r() * 1.3
+    });
+  }
+  return cells;
+})();
+
+function organicDrift(x0, y0, amp, freq, phase, t, motion) {
+  if (!motion) return [x0, y0];
+  const ct = t * 0.00055;
+  const dx = amp * (sin(ct * freq + phase) + 0.42 * cos(ct * 1.65 + y0 * 0.045));
+  const dy = amp * 0.42 * (cos(ct * freq * 0.88 + phase * 1.37) + 0.42 * sin(ct * 1.48 + x0 * 0.025));
+  return [x0 + dx, y0 + dy];
+}
+
+function drawDynamicOilFilm(film, t, wild = false, motion = 1) {
+  // 1. Gentle organic thermal convection shimmers (NO rigid turntable rotation!)
+  const bareBoost = 1 - 0.52 * film;
+  for (let i = 0; i < CONVECTION_CELLS.length; i++) {
+    const c = CONVECTION_CELLS[i];
+    const [cx, cy] = organicDrift(c.x, c.y, c.amp, c.freq, c.phase, t, motion);
+    const shimmer = 0.55 + 0.45 * sin(t * 0.0017 * motion + c.phase);
+    const a0 = c.phase + 0.45 * sin(t * 0.0009 * motion + i);
+    const alpha = (0.28 * bareBoost + 0.22 * film) * shimmer;
+    arc(
+      cx, cy, c.r, c.r * 0.44, a0, a0 + c.span,
+      `rgba(255,244,174,${alpha.toFixed(3)})`,
+      1.15 + 0.35 * film
+    );
+  }
+  if (film <= 0.001) return;
+
+  // 2. Expanding organic Marangoni oil front radiating from (oilX, oilY)
+  const spread = film ** 0.72;
+  const ox = oilX * (1 - 0.42 * film), oy = oilY * (1 - 0.42 * film);
+  const frx = 294 * spread, fry = 109 * spread;
+  const front = new Path2D();
+  const steps = 36;
+  for (let i = 0; i <= steps; i++) {
+    const a = (i / steps) * TAU;
+    const wobble = 1 + (1 - film) * (
+      0.065 * sin(5 * a + 0.8 + t * 0.0016 * motion) +
+      0.038 * cos(8 * a - 1.3 - t * 0.0012 * motion)
+    );
+    const px = ox + frx * wobble * cos(a);
+    const py = oy + fry * wobble * sin(a);
+    if (i === 0) front.moveTo(px, py);
+    else front.lineTo(px, py);
+  }
+  front.closePath();
+
+  g.save();
+  g.clip(front);
+
+  // Refractive golden chicken-oil sheet + glossy skylight sheen (higher IOR than bare stock)
+  oval(
+    ox, oy, frx * 1.06, fry * 1.06,
+    wild
+      ? radial(ox - 28, oy - 20, max(24, frx), '#f9d77878', '#dc91225c', '#984a0c38')
+      : radial(ox - 28, oy - 20, max(24, frx), '#ffea8282', '#f4ab2460', '#be600d3c')
+  );
+  path(
+    'M-232-35Q-170-82-16-82L-110 26Q-218 16-232-35Z',
+    grad(-145, -80, -108, 26, `rgba(255,250,206,${(0.36 * film).toFixed(3)})`, '#fff4c400')
+  );
+
+  // 3. Coalescing refractive amber fat lenses drifting on organic thermal currents
+  for (let i = 0; i < OIL_LENSES.length; i++) {
+    const o = OIL_LENSES[i];
+    const vis = easeBetween(o.dist * 0.74, min(1, o.dist * 0.74 + 0.25), film);
+    if (vis <= 0.01) continue;
+    const [lx, ly] = organicDrift(o.bx, o.by, o.amp, o.freq, o.phase, t, motion);
+    const breathe = 1 + 0.04 * motion * sin(t * 0.0012 + o.phase);
+    const r = o.baseR * (0.42 + 0.58 * vis) * breathe;
+    if (o.major) {
+      oilLens(lx, ly, r, wild, vis * 0.94);
+    } else {
+      g.save();
+      g.globalAlpha *= vis * 0.86;
+      oval(lx, ly, r, r * 0.5, wild ? '#e07c1066' : '#f79a0e68', '#fffbc6a8', 0.85);
+      oval(lx - r * 0.32, ly - r * 0.22, r * 0.24, r * 0.14, '#fffff2d9');
+      g.restore();
+    }
+  }
+  g.restore();
+
+  // Advancing refractive leading-edge meniscus gleam while spreading
+  if (film < 0.98) {
+    path(front, null, `rgba(255,244,186,${(0.54 * sin(film * PI)).toFixed(3)})`, 2.2);
+  }
+
+  // 4. Capillary rim sheen hugging the inner Jianshui clay wall (rx=255, ry=87)
+  const rimSeal = easeBetween(0.56, 0.99, film);
+  if (rimSeal > 0.01) {
+    oval(0, 0, 255, 87, null, `rgba(255,216,112,${(0.28 * rimSeal).toFixed(3)})`, 3.2);
+    for (let k = 0; k < 5; k++) {
+      const a0 = k * 1.24 + 0.25 + 0.08 * motion * sin(t * 0.0009 + k * 1.7);
+      const gleam = 0.55 + 0.45 * sin(t * 0.0014 * motion + k * 2.1);
+      arc(0, 0, 254.5, 86.5, a0, a0 + 0.44, `rgba(255,249,198,${(0.58 * rimSeal * gleam).toFixed(3)})`, 1.85);
+    }
+  }
+}
+// Precomputed volumetric plume columns spanning the bowl mouth in table space (660x510).
+const STEAM_PLUMES = (() => {
+  const r = seeded(887), plumes = [];
+  for (let c = 0; c < 7; c++) {
+    const u = (c - 3) / 3; // [-1, 1] across bowl mouth
+    const baseX = BOWL_X + u * 124 + (r() - 0.5) * 18;
+    const baseY = BOWL_Y + 6 - abs(u) * 10 + (r() - 0.5) * 14;
+    const puffs = [];
+    for (let p = 0; p < 11; p++) {
+      puffs.push({
+        offset: (p / 11) + r() * 0.08,
+        r0: 14 + r() * 11,
+        curlFreq: 4.2 + r() * 2.6,
+        curlAmp: 12 + r() * 16,
+        phase: r() * TAU,
+        rise: 157 + r() * 43
+      });
+    }
+    plumes.push({ baseX, baseY, speed: 0.00017 + r() * 0.00008, puffs });
+  }
+  return plumes;
+})();
+
+// Computes transient steam escape boost + localized surface break points when food/noodles land.
+function computeSplashSteamBoost(plates, k4, chiliOn, chiliStart, scallionOn, scallionStart, t, isReduce) {
+  if (isReduce) return { boost: 0, bursts: [] };
+  let boost = 0;
+  const bursts = [];
+  for (const items of plates) {
+    for (const item of items) {
+      if (item.landAge > 0 && item.landAge < 0.95) {
+        const u = item.landAge / 0.95;
+        const w = (item.id === 10 ? 0.10 : 0.24) * sin(PI * u) * (1 - 0.25 * u);
+        boost += w;
+        bursts.push({
+          x: BOWL_X + item.tx * BOWL_S,
+          y: BOWL_Y + item.ty * BOWL_S,
+          u, strength: w
+        });
+      }
+    }
+  }
+  if (k4 > 0.42 && k4 < 0.96) {
+    const u = (k4 - 0.42) / 0.54;
+    const w = 0.36 * sin(PI * u);
+    boost += w;
+    bursts.push({ x: crossingEndX, y: crossingEndY, u, strength: w });
+  }
+  if (chiliOn && t - chiliStart < 750) {
+    boost += 0.11 * sin(PI * clamp((t - chiliStart) / 750));
+  }
+  if (scallionOn && t - scallionStart < 650) {
+    boost += 0.09 * sin(PI * clamp((t - scallionStart) / 650));
+  }
+  return { boost: clamp(boost, 0, 0.58), bursts };
+}
+
+// Soft layered volumetric radial puffs with sinusoidal curl turbulence (ZERO parallel harp-wire lines).
+function drawVolumetricSteam(t, film, splashSteamBoost = 0, bursts = [], motion = 1) {
+  const baseAlpha = 0.155;
+  const steamScale = clamp((1 - 0.78 * film) + splashSteamBoost, 0.14, 1.35);
+  const riseClamp = 1 - 0.24 * film * clamp(1 - splashSteamBoost * 1.6);
+
+  g.save();
+  for (const col of STEAM_PLUMES) {
+    for (const pf of col.puffs) {
+      const life = (pf.offset + t * col.speed * motion) % 1;
+      const env = sin(life * PI) ** 1.3 * (1 - 0.28 * life);
+      const alpha = baseAlpha * env * steamScale;
+      if (alpha < 0.004) continue;
+
+      const curlX =
+        sin(life * pf.curlFreq + pf.phase + t * 0.00105 * motion) * (8 + pf.curlAmp * life) +
+        cos(life * (pf.curlFreq * 1.65) - pf.phase + t * 0.00068 * motion) * (4 + 8 * life);
+      const x = col.baseX + curlX * .68 + 14 * sin(life * 6 + col.baseX + t * .0011 * motion);
+      const y = col.baseY - life * pf.rise * riseClamp;
+      const rx = pf.r0 * (0.72 + 1.95 * life);
+      const ry = rx * 1.25;
+
+      at(x, y, rx, 0, () => {
+        oval(
+          0, 0, 1, 1,
+          radial(
+            -0.12, 0.15, 1,
+            `rgba(255,248,226,${alpha.toFixed(3)})`,
+            `rgba(255,240,204,${(alpha * 0.44).toFixed(3)})`,
+            'rgba(255,235,192,0)'
+          )
+        );
+      }, ry);
+    }
+  }
+
+  // Localized vapor wisps escaping directly where ingredients/noodles pierce the oil film
+  for (const b of bursts) {
+    for (let k = 0; k < 3; k++) {
+      const life = clamp(b.u * 1.15 - k * 0.12);
+      if (life <= 0 || life >= 1) continue;
+      const alpha = 0.5 * b.strength * sin(life * PI);
+      const bx = b.x + sin(life * 5.2 + k * 2.1) * (10 + 14 * life);
+      const by = b.y - life * (52 + k * 18);
+      const r = 12 + life * 24;
+      at(bx, by, r, 0, () => {
+        oval(0, 0, 1, 1, radial(0, 0, 1, `rgba(255,250,232,${alpha.toFixed(3)})`, 'rgba(255,242,210,0)'));
+      }, r * 0.85);
+    }
+  }
+  g.restore();
+}
+// Irregular feathered crimson-amber chili oil slick with crushed dark chili flakes & toasted sesame seeds.
+function chiliOilPool(ctx, x, y, r, seed = 1) {
+  if (r <= 0.6) return;
+  const rand = seeded(919 + round(seed * 97));
+  const aspect = 0.45 + rand() * 0.08;
+  const p1 = rand() * TAU, p2 = rand() * TAU, p3 = rand() * TAU;
+
+  // Build smooth organic 18-point quadratic spline blob
+  const pts = [];
+  const N = 18;
+  for (let i = 0; i < N; i++) {
+    const a = (i / N) * TAU;
+    const wob = 1 + 0.16 * sin(2 * a + p1) + 0.11 * cos(3 * a + p2) + 0.065 * sin(5 * a + p3);
+    pts.push([cos(a) * r * wob, sin(a) * r * aspect * wob]);
+  }
+  const blob = new Path2D();
+  for (let i = 0; i < N; i++) {
+    const p = pts[i], q = pts[(i + 1) % N];
+    const mx = (p[0] + q[0]) * 0.5, my = (p[1] + q[1]) * 0.5;
+    if (i === 0) blob.moveTo((pts[N - 1][0] + p[0]) * 0.5, (pts[N - 1][1] + p[1]) * 0.5);
+    blob.quadraticCurveTo(p[0], p[1], mx, my);
+  }
+  blob.closePath();
+
+  ctx.save();
+  ctx.translate(x, y);
+
+  // 1. Feathered crimson-amber diffusion halo into surrounding golden oil
+  ctx.save();
+  ctx.scale(1, aspect);
+  const halo = ctx.createRadialGradient(0, 0, r * 0.45, 0, 0, r * 1.42);
+  halo.addColorStop(0, 'rgba(214,40,17,0.34)');
+  halo.addColorStop(0.65, 'rgba(214,56,18,0.14)');
+  halo.addColorStop(1, 'rgba(214,56,18,0)');
+  ctx.fillStyle = halo;
+  ctx.beginPath();
+  ctx.arc(0, 0, r * 1.42, 0, TAU);
+  ctx.fill();
+  ctx.restore();
+
+  // 2. Glossy crimson-amber chili oil body
+  const fill = ctx.createRadialGradient(-r * 0.2, -r * aspect * 0.2, r * 0.1, 0, 0, r * 1.15);
+  fill.addColorStop(0, 'rgba(232,54,20,0.86)');
+  fill.addColorStop(0.58, 'rgba(182,26,11,0.82)');
+  fill.addColorStop(1, 'rgba(128,16,7,0.68)');
+  ctx.fillStyle = fill;
+  ctx.fill(blob);
+  ctx.strokeStyle = 'rgba(246,114,44,0.42)';
+  ctx.lineWidth = 0.85;
+  ctx.stroke(blob);
+
+  // 3. Crushed dark chili flakes & toasted white sesame seeds suspended inside the oil
+  ctx.save();
+  ctx.clip(blob);
+  const flakes = max(3, round(r * 0.48));
+  for (let i = 0; i < flakes; i++) {
+    const a = rand() * TAU, d = sqrt(rand()) * r * 0.72;
+    const fx = cos(a) * d, fy = sin(a) * d * aspect, fs = 0.9 + rand() * 1.5;
+    ctx.save();
+    ctx.translate(fx, fy);
+    ctx.rotate(rand() * TAU);
+    ctx.fillStyle = i % 3 ? '#3e0704' : '#631108';
+    ctx.beginPath();
+    ctx.moveTo(-fs, -fs * 0.4); ctx.lineTo(fs * 0.8, -fs * 0.7);
+    ctx.lineTo(fs * 1.1, fs * 0.5); ctx.lineTo(-fs * 0.6, fs * 0.8);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+  const seeds = max(2, round(r * 0.34));
+  for (let i = 0; i < seeds; i++) {
+    const a = rand() * TAU, d = sqrt(rand()) * r * 0.68;
+    ctx.save();
+    ctx.translate(cos(a) * d, sin(a) * d * aspect);
+    ctx.rotate(rand() * TAU);
+    ctx.fillStyle = i % 2 ? '#fff2cc' : '#e6c684';
+    ctx.strokeStyle = '#9c6e2f';
+    ctx.lineWidth = 0.4;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 1.45, 0.78, 0, 0, TAU);
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+  }
+  ctx.restore();
+
+  // 4. Glossy top-left meniscus glint
+  ctx.strokeStyle = 'rgba(255,214,176,0.68)';
+  ctx.lineWidth = max(0.8, r * 0.085);
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.ellipse(-r * 0.12, -r * aspect * 0.14, r * 0.52, r * aspect * 0.46, -0.18, 3.35, 4.75);
+  ctx.stroke();
+  ctx.restore();
+}
+
+// True hollow tubular emerald scallion ring (broth shows through the hollow core via 'evenodd').
+function scallionRing(ctx, x, y, s = 1, rot = 0) {
+  const rx = 5.4, ry = 3.5, irx = 2.65, iry = 1.45;
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(rot);
+  ctx.scale(s, s);
+
+  // Subtle 3D cylindrical side wall thickness
+  ctx.fillStyle = '#204f1d';
+  ctx.beginPath();
+  ctx.ellipse(0, 1.05, rx, ry, 0, 0, PI);
+  ctx.ellipse(0, 0, rx, ry, 0, PI, 0, true);
+  ctx.closePath();
+  ctx.fill();
+
+  // Hollow cut ring face: outer emerald skin -> crisp pale-lime inner pith
+  const ring = new Path2D();
+  ring.ellipse(0, 0, rx, ry, 0, 0, TAU);
+  ring.ellipse(0, 0, irx, iry, 0, 0, TAU);
+
+  const flesh = ctx.createRadialGradient(0, 0, irx * 0.85, 0, 0, rx);
+  flesh.addColorStop(0, '#e6f7a8');
+  flesh.addColorStop(0.55, '#7bc44f');
+  flesh.addColorStop(1, '#2f7a28');
+  ctx.fillStyle = flesh;
+  ctx.fill(ring, 'evenodd');
+
+  // Outer emerald epidermal rim + recessed inner cavity shadow
+  ctx.strokeStyle = '#22591e';
+  ctx.lineWidth = 0.95;
+  ctx.beginPath();
+  ctx.ellipse(0, 0, rx, ry, 0, 0, TAU);
+  ctx.stroke();
+
+  ctx.strokeStyle = 'rgba(26,64,22,0.68)';
+  ctx.lineWidth = 0.75;
+  ctx.beginPath();
+  ctx.ellipse(0, 0, irx, iry, 0, PI * 1.08, PI * 1.92);
+  ctx.stroke();
+
+  // Glossy wet-broth crescent glint on front lip
+  ctx.strokeStyle = 'rgba(244,255,212,0.72)';
+  ctx.lineWidth = 0.8;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.ellipse(0, 0, rx * 0.82, ry * 0.8, 0, 0.35, 1.45);
+  ctx.stroke();
+  ctx.restore();
+}
 function pourOil(k){
  let enter=easeBetween(0,.14,k),retreat=easeBetween(.86,1,k),drain=easeBetween(.15,.85,k);
  let tilt=(.52*enter+.39*drain)*(1-retreat);
@@ -1907,7 +2748,7 @@ function noodlePose(k){
  return {x:NOODLE_X+12*tip,y:NOODLE_Y-5*tip,angle:.18*tip}
 }
 const crossingEndX=BOWL_X+20,crossingEndY=BOWL_Y+15;
-function drawCrossing(k,thick){
+function drawCrossing(k,thick,mixed){
  let bowl=noodlePose(k);
  let x0=bowl.x+32*cos(bowl.angle)+11*sin(bowl.angle),y0=bowl.y+32*sin(bowl.angle)-11*cos(bowl.angle);
  let x1=BOWL_X-48,y1=BOWL_Y-18,span=x1-x0,rise=76;
@@ -1987,11 +2828,12 @@ function drawCrossing(k,thick){
  drawCrossingBridge(easeBetween(0,.16,k)*(1-easeBetween(.59,.78,k)));
  if(k<.065||k>.75)return;
  // Advance the head, then the tail of each strand. The lead-in and cascade match deck tangents.
- let count=thick?4:6,sw=thick?3.7:2.65;
+ let count=mixed?6:thick?4:6;
  for(let j=0;j<count;j++){
+ const sw=mixed?(j%3===1?4.65:1.8):thick?3.7:2.65;
  let f=j/(count-1),lag=f*.035,head=easeBetween(.065+lag,.425+lag,k),tail=easeBetween(.46+lag,.70+lag,k);
  if(head<=tail)continue;
- let curve=new Path2D(),offset=-10.2+f*10;
+ let curve=new Path2D(),offset=mixed?-14+f*14:-10.2+f*10;
  let joinY=y0+crest(0)+offset,endY=y1+crest(1)+offset;
  let slope0=(y1-y0-4*rise)/span,slope1=(y1-y0+4*rise)/span;
  let bez=(a,b,c,d,u)=>a*(1-u)**3+3*b*u*(1-u)**2+3*c*u*u*(1-u)+d*u**3;
@@ -2015,19 +2857,20 @@ function drawCrossing(k,thick){
  }
 }
 // Lift the pinch point, keeping each wet lower end anchored to the new coil.
-function drawRitualLift(k,thick){
+function drawRitualLift(k,thick,mixed){
  let up=easeBetween(.68,.995,k);
  if(!up)return;
  let alpha=easeBetween(.675,.745,k);
  at(crossingEndX+6,crossingEndY-11,.56,0,()=>{
  g.globalAlpha*=alpha;
- lift(thick,up)
+ lift(thick,up,mixed)
  })
 }
 
-function drawBridgeDish(i,d,empty,active,hovered,t){
+function drawBridgeDish(i,d,progress,active,hovered,t){
  // Station 3 (index 3) is the left noodle bowl, drawn separately. Only draw i=0,1,2 on bridge deck!
  if(i>2)return;
+ const empty=progress>0,done=progress>=.85;
  at(d.x,d.y,1,0,()=>{
  if(active||hovered){
  let pulse=active?(.45+.35*sin(t*.006)):.8;
@@ -2045,32 +2888,66 @@ function drawBridgeDish(i,d,empty,active,hovered,t){
  rimFlowers(34,13.5,10);
  if(!empty){plateShade(0,2,30,11);drawPlateContents(i)}
  }
- oval(-29,-11,9,9,empty?'#45665D':active?'#A33627':'#2a1e18','#f2cf94',1.2);
- ink(empty?'✓':String(i+1),-29,-7.5,10,'#fff6e3','center','Georgia,serif')
+ stepBadge(i,-31,-13,done,active)
  })
 }
-function drawBridgeLabel(i,d,active,hovered){
- if(i>2||!(active||hovered))return;
- at(d.x,d.y+30,1,0,()=>{
- box(-37,-9,74,17,'#17100ce6');g.strokeStyle='#dfb57288';g.lineWidth=1;g.strokeRect(-37,-9,74,17);
- ink(d.label,0,3,9.5,'#f9ddb0','center',getComputedStyle(document.documentElement).getPropertyValue('--sans'))
+let labelSize=13;
+function sizeLabels(){labelSize=max(13,Math.ceil(12*660/max(1,pot.clientWidth)))}
+function stepBadge(i,x,y,done,active,scale=1){
+ const size=labelSize/scale,r=size*.73;
+ oval(x,y,r,r,done?'#45665D':active?'#A33627':'#2a1e18','#f2cf94',1.25/scale);
+ g.save();g.textBaseline='middle';
+ ink(done?'✓':String(i+1),x,y+size*.04,size,'#fff6e3','center','Georgia,serif');
+ g.restore()
+}
+function dishLabel(text,x,y){
+ const size=labelSize;
+ g.save();g.font=size+'px "Microsoft YaHei",sans-serif';
+ const w=g.measureText(text).width+size*.95,h=size*1.52;
+ x=clamp(x,w/2+5,655-w/2);
+ g.beginPath();g.roundRect(x-w/2,y-h/2,w,h,5);
+ g.fillStyle='#17100cf2';g.fill();g.strokeStyle='#dfb572aa';g.lineWidth=1;g.stroke();
+ g.textAlign='center';g.textBaseline='middle';g.fillStyle='#f9ddb0';g.fillText(text,x,y+1);g.restore()
+}
+let completedMask=-1;
+function cycleBadges(progress){
+ const mask=progress.reduce((bits,u,i)=>u>=.85?bits|(1<<i):bits,0);
+ if(mask===completedMask)return;
+ completedMask=mask;
+ const buttons=$$('.step');
+ $$('#ritualRail span').forEach((s,i)=>{
+  const done=!!(mask&(1<<i));
+  buttons[i].classList.toggle('done',done);
+  s.className=done?'done':mask===(1<<i)-1?'on':''
  })
 }
 function paintPot(t){
  if(reduce)t=0;
- setup(pot.getContext('2d'));g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,pot.width,pot.height);g.drawImage(base,0,0);g.scale(2,2);
+
  rng=seeded(87);
  let playing=playingAt(t);
  if(playing!==scenePhase)syncScene(playing);
  let elapsed=n=>n>playing?0:reduce||!n?2:max(0,(t-started[n])/ritualMs[n]);
  let p=n=>clamp(elapsed(n));
- let q=p(playing),k1=p(1),k4=p(4),motion=reduce?0:1,thickNoodle=chosen.has(1)&&!chosen.has(0);
+ let q=p(playing),k1=p(1),k4=p(4),motion=reduce?0:1,mixed=chosen.has(0)&&chosen.has(1),thickNoodle=chosen.has(1)&&!mixed;
+ const film=easeBetween(.215,.985,k1);
+ const progress=[k1,p(2),p(3),k4];
+ cycleBadges(progress);
+ const next=progress.findIndex(u=>u<.85);
+ const label=hoverSpice>=0?-1:hoverDish>=0?hoverDish:next;
+ if(k4===1&&$('#finish').hidden){
+  const transfer=$('#steps').contains(document.activeElement);
+  $('#finish').hidden=false;$('#cooking').hidden=true;syncScene(4);
+  if(transfer)$('#finish a').focus({preventScroll:true})
+ }
  shownTemp=temps[playing]+(temps[max(0,playing-1)]-temps[playing])*(1-q)**3;
  $('#temp').textContent=shownTemp.toFixed(1);
+ if(!visiblePot)return;
+ setup(pot.getContext('2d'));g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,pot.width,pot.height);g.drawImage(base,0,0);g.scale(2,2);
  let noodle=noodlePose(k4);
  at(noodle.x,noodle.y,.76,noodle.angle,()=>{
- if(phase===3||hoverDish===3){
- let pulse=phase===3?(.5+.35*sin(t*.006)):.85;
+ if(next===3||hoverDish===3){
+ let pulse=next===3?(.5+.35*sin(t*.006)):.85;
  oval(0,12,72,36,null,'rgba(248,205,121,'+pulse+')',hoverDish===3?2.8:2)
  }
  oval(2,36,68,20,'#07040378');
@@ -2080,21 +2957,17 @@ function paintPot(t){
  g.save();let rim=new Path2D();rim.ellipse(0,-1,55,22,0,0,TAU);g.clip(rim);
  let rem=1-easeBetween(.24,.53,k4);
  g.translate(14*(1-rem),0);
- if(rem>0)coil(0,3,.66*sqrt(rem),thickNoodle);g.restore();
+ if(rem>0&&(chosen.has(0)||chosen.has(1)))coil(0,3,.66*sqrt(rem),thickNoodle,false,mixed);g.restore();
  // Step ④ badge on left noodle bowl
- oval(-46,-16,11,11,phase>=4?'#45665D':phase===3?'#A33627':'#2a1e18','#f2cf94',1.3);
- ink(phase>=4?'✓':'4',-46,-12,11,'#fff6e3','center','Georgia,serif');
- if(phase===3||hoverDish===3){
- box(-40,56,80,19,'#17100ce6');g.strokeStyle='#dfb57288';g.lineWidth=1;g.strokeRect(-40,56,80,19);
- ink('④ 玉带米线',0,69,10.5,'#f9ddb0','center',getComputedStyle(document.documentElement).getPropertyValue('--sans'))
- }
+ stepBadge(3,-50,-20,k4>=.85,next===3,.76);
  });
+ if(label===3)dishLabel(dishSpots[3].label,noodle.x,noodle.y+49+labelSize*.75);
  // Highlight hovered condiment dishes
  spiceSpots.forEach((s,idx)=>{
  let on=s.key==='chili'?chiliOn:scallionOn;
  if(hoverSpice===idx||on){
  oval(s.x,s.y,s.r+3,s.r*.46,null,on?'#e8b86d':'#f4cf8e88',on?2.2:1.5);
- if(hoverSpice===idx){box(s.x-30,s.y+20,60,16,'#17100ce6');ink(s.label,s.x,s.y+31,9.5,'#f7d8a4','center','sans-serif')}
+ if(hoverSpice===idx)dishLabel(s.label,s.x,s.y+20+labelSize*.78)
  }
  });
  let plates=[servings(0,elapsed(2)),servings(1,elapsed(3))];
@@ -2102,12 +2975,7 @@ function paintPot(t){
  at(BOWL_X,BOWL_Y,BOWL_S,0,()=>{
  // Pass 1. Only the liquid, landed food and surface disturbances are clipped to the bowl.
  g.save();let soupClip=new Path2D();soupClip.ellipse(0,0,256,88,0,0,TAU);g.clip(soupClip);
- let film=easeBetween(.215,.985,k1);
- if(film)oval(oilX,oilY,275*film,101*film,chosenSoup===1?radial(-30,-25,256,'#f7d47868','#d68a2055','#8f460b33'):radial(-30,-25,256,'#ffe67a75','#f2a72458','#b95d0d38'));
- for(let i=0;i<50;i++){
- let a=rng()*TAU+t*.00009*motion,d=sqrt(rng()),x=232*d*cos(a),y=78*d*sin(a),r=4+rng()*11;
- arc(x,y,r,r*.45,t*.002*motion+i,t*.002*motion+i+2.4,'#fff2a3a0',1.35)
- }
+ drawDynamicOilFilm(film, t, chosenSoup === 1, motion);
  oilImpact(k1);
  let petals;
  for(let items of plates)for(let item of items){
@@ -2120,7 +2988,7 @@ function paintPot(t){
  let tx=(crossingEndX-BOWL_X)/BOWL_S,ty=(crossingEndY-BOWL_Y)/BOWL_S;
  at(tx,ty,1,0,()=>{
  g.globalAlpha*=amount;
- inBroth({id:0,tx:0,ty:0,rx:70,ry:30,depth:.49,landAge:1},t,()=>coil(0,0,.99*sqrt(amount),thickNoodle,true))
+ inBroth({id:0,tx:0,ty:0,rx:70,ry:30,depth:.49,landAge:1},t,()=>coil(0,0,.99*sqrt(amount),thickNoodle,true,mixed))
  });
  for(let start of [.425,.494,.57,.67,.77])drawSplash(tx,ty,(k4-start)/.16,1.12)
  }
@@ -2128,10 +2996,9 @@ function paintPot(t){
  if(chiliOn){
  let ck=reduce?1:clamp((t-chiliStart)/650);
  g.save();g.globalAlpha=.9*ck;
- for(let [idx,x,y,rx,ry] of [[0,-76,22,14,6],[1,-34,34,11,5],[2,14,28,16,7],[3,-114,8,9,4],[4,46,12,13,5],[5,98,26,10,4],[6,-16,46,8,3.5],[7,128,8,11,4.5]]){
+ for(let [idx,x,y,rx] of [[0,-76,22,14,6],[1,-34,34,11,5],[2,14,28,16,7],[3,-114,8,9,4],[4,46,12,13,5],[5,98,26,10,4],[6,-16,46,8,3.5],[7,128,8,11,4.5]]){
  let dx=motion*sin(t*.0018+idx)*2.2,dy=motion*cos(t*.002+idx)*1.1;
- oval(x+dx,y+dy,rx*ck,ry*ck,radial(-2,-1,rx,'#e53714','#a81609','#6b0904'));
- oval(x+dx-rx*.25,y+dy-ry*.25,rx*.25,ry*.25,'#ffbf8e88')
+ chiliOilPool(g,x+dx,y+dy,rx*ck,idx+1)
  }
  g.restore()
  }
@@ -2140,7 +3007,7 @@ function paintPot(t){
  g.save();g.globalAlpha=.95*sk;
  for(let i=0;i<32;i++){
  let a=i*2.1,rad=16+(i*31)%145,x=cos(a)*rad+motion*sin(t*.002+i)*2,y=sin(a)*rad*.34+motion*cos(t*.0022+i)*1;
- oval(x,y,4.6,2.8,i%2?'#68af45':'#3b7f2d','#1d4618',.7,a)
+ scallionRing(g,x,y,.82+(i%3)*.16,a)
  }
  g.restore()
  }
@@ -2151,19 +3018,19 @@ function paintPot(t){
  if((playing===2||playing===3)&&q<1)drawFallingPlate(plates[playing-2],q)
  });
  if(k4>0){
- if(k4<.78)drawCrossing(k4,thickNoodle);
- drawRitualLift(k4,thickNoodle)
+ if(k4<.78)drawCrossing(k4,thickNoodle,mixed);
+ drawRitualLift(k4,thickNoodle,mixed)
  }
  // 1. Draw the 3 spacious porcelain dishes cleanly seated INSIDE the bamboo bridge deck
- dishSpots.forEach((d,i)=>drawBridgeDish(i,d,i<playing,i===phase,hoverDish===i,t));
+ dishSpots.forEach((d,i)=>drawBridgeDish(i,d,progress[i],i===next,hoverDish===i,t));
  // 2. Draw FRONT bamboo handrail & posts AFTER the dishes -> proper 2.5D depth occlusion!
  drawFrontBambooRail();
  // 3. Draw floating label pill cleanly on top of the front rail only for active/hovered dish
- dishSpots.forEach((d,i)=>drawBridgeLabel(i,d,i===phase,hoverDish===i));
- // Rising silky warm steam wisps
- for(let j=0;j<26;j++){let a=(j*.213+t*.00024*motion)%1,x=218+(j*127%320)+sin(a*7+j)*18,y=188-a*172,r=10+28*a;
- oval(x,y,r,r*1.65,radial(x,y,r,'rgba(255,248,218,'+(.075*sin(a*PI))+')','#fff4ce00'))}
- for(let j=0;j<6;j++){let x=j*54+245,w=sin(t*.001*motion+j)*24;for(let m=0;m<8;m++)path('M'+(x+m)+' 172c'+(w-28)+'-42 '+(20+m)+' -64 '+w+' -104s-18 -50 8 -82',null,grad(0,18,0,172,'#fff5dc00','#ffefd82c','#fff5dc00'),1.25)}
+ dishSpots.forEach((d,i)=>{
+  if(i<3&&i===label)dishLabel(d.label,d.x,d.y+24+labelSize*.82)
+ });
+ const {boost,bursts}=computeSplashSteamBoost(plates,k4,chiliOn,chiliStart,scallionOn,scallionStart,t,reduce);
+ drawVolumetricSteam(t,film,boost,bursts,motion);
 }
 // Mesh laboratory. World coordinates are Y-up. Faces, lights and annotations share one projection.
 const artifacts=[
@@ -2348,6 +3215,32 @@ function buildModel(id){
  return computeNormals(m)
 }
 let selectedModel=0,angleY=-.22,tilt=.37,zoom=1,auto=!reduce,wires=false,dirty=true,current,point=0,drag;
+let velY=0,velX=0,focusMove=null;
+function invalidateModel(){dirty=true;wake()}
+function stopOrbit(){velY=velX=0;focusMove=null}
+function orbiting(){return !!(focusMove||velY||velX)}
+function focusHotspot(i){
+ stopOrbit();spinState(false);annotate(i);Sound.chime(i);
+ const [x,y,z]=artifacts[selectedModel][3+i][0];
+ const yaw=-Math.atan2(x,z)-angleY;
+ const pitch=clamp(Math.atan2(y,Math.hypot(x,z)),.12,1.15);
+ // Use the shorter arc even after multiple full revolutions.
+ focusMove={time:performance.now(),yaw:angleY,delta:Math.atan2(sin(yaw),cos(yaw)),pitch:tilt,to:pitch,zoom};
+}
+function updateOrbit(t,ms){
+ if(focusMove){
+  const f=focusMove,u=reduce?1:clamp((t-f.time)/450);
+  const k=u<.5?4*u**3:1-4*(1-u)**3;
+  angleY=f.yaw+f.delta*k;tilt=f.pitch+(f.to-f.pitch)*k;
+  zoom=f.zoom+(1.1-f.zoom)*k;
+  if(u===1)focusMove=null
+ }else if(!drag&&(velY||velX)){
+  const decay=.90**(ms/16.67),travel=(1-decay)/.10;
+  angleY+=velY*travel;tilt=clamp(tilt+velX*travel,-1.25,1.5);
+  velY*=decay;velX*=decay;
+  if(abs(velX)+abs(velY)<.0008)stopOrbit()
+ }else if(auto)angleY+=ms*.00029
+}
 let buffers=[];
 // Camera-space key, softbox half-vector, key tint, celadon fill and grazing light.
 const lamps=[
@@ -2356,13 +3249,13 @@ const lamps=[
  {key:[-.78,.49,.39],half:[-.64,.04,.767],tint:[1,.71,.39],fill:[.42,.58,.72],rim:[1,.67,.26],base:.245,power:1.09}
 ];
 let lamp=0;
-pick('#lighting',i=>{lamp=i;$('.viewer').dataset.light=i;dirty=true});
+pick('#lighting',i=>{lamp=i;$('.viewer').dataset.light=i;invalidateModel()});
 
 // 寒假素材 2 · 海碗、摆件、印章。仅填入 GLB 的 Base64 内容。
 const EMBEDDED_GLB=['','',''];
 const imports=[],built=[],model=$('#model'),view=model.getContext('2d'),hotspots=$$('.hot');
-function spinState(on){auto=on;$('#spin').setAttribute('aria-pressed',auto);dirty=true}
-function resetView(){angleY=selectedModel===2?-.12:-.22;tilt=[.38,.32,.89][selectedModel];zoom=1;dirty=true}
+function spinState(on){if(on)stopOrbit();auto=on;$('#spin').setAttribute('aria-pressed',auto);invalidateModel()}
+function resetView(){stopOrbit();angleY=selectedModel===2?-.12:-.22;tilt=[.38,.32,.89][selectedModel];zoom=1;invalidateModel()}
 // Keep lettering and controls at full resolution. Reuse depth buffers during
 // motion and supersample the still image when the pointer is released.
 function sizeModel(){
@@ -2370,8 +3263,7 @@ function sizeModel(){
  if(!w||!h)return;
  let d=min(1.72,1320/w,920/h);
  model.width=round(w*d);model.height=round(h*d);
- buffers=[];dirty=true;
- if(current)renderModel()
+ buffers=[];invalidateModel()
 }
 function surface(level){
  if(buffers[level])return buffers[level];
@@ -2385,9 +3277,9 @@ function annotate(i){
  $('#annotation').innerHTML='<strong>0'+(i+1)+'　'+a[1]+'</strong><p>'+a[2]+'</p>';
  hotspots.forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
 }
-hotspots.forEach((b,i)=>b.onclick=()=>{annotate(i);spinState(false)});
+hotspots.forEach((b,i)=>b.onclick=()=>focusHotspot(i));
 function switchModel(i){
- selectedModel=i;let a=artifacts[i],loaded=imports[i];current=loaded||(built[i]??=buildModel(i));
+ Sound.chime(i);selectedModel=i;let a=artifacts[i],loaded=imports[i];current=loaded||(built[i]??=buildModel(i));
  $('#edition').textContent='藏品 0'+(i+1)+(loaded?'　/　本地模型':'　/　概念设计');
  $('#objectName').textContent=a[0];$('#objectDesc').textContent=a[1];
  $('#faces').textContent=current.f.length.toLocaleString('zh-CN')+' 面';$('#material').textContent=loaded?'GLB 基础色':a[2];
@@ -2402,7 +3294,7 @@ EMBEDDED_GLB.forEach((b,i)=>{
 sizeModel();pick('#models',switchModel);
 function renderModel(){
  if(!model.width||!model.height)return;
- let level=auto||drag?(zoom>1.5?3:zoom>1.12?2:1):0;
+ let level=auto||drag||orbiting()?(zoom>1.5?3:zoom>1.12?2:1):0;
  let {w,h,raster,layer,rgba,zbuf}=surface(level);
  // Fit the entire orbit between the light selector and the zoom controls.
  let pitch=abs(sin(tilt)),up=abs(cos(tilt)),ceiling=.388;
@@ -2494,20 +3386,39 @@ function renderModel(){
  g.save();g.transform(cos(a),-sin(a)*st,-sin(a)*.34,ct-.34*cos(a)*st,x,y);ink(l.c,0,r*.066,r*.175,'#f0c281');g.restore()
  }
  hotspots.forEach((b,i)=>{
- let [x,y]=project(artifacts[selectedModel][3+i][0]);
+ let [x,y,D]=project(artifacts[selectedModel][3+i][0]);
+ b.classList.toggle('back',D<0);
  b.style.left=clamp(x/w*model.clientWidth,23,model.clientWidth-23)+'px';b.style.top=clamp(y/h*model.clientHeight,70,model.clientHeight-82)+'px'
  });
  dirty=false
 }
 function rotate(dx,dy){angleY+=dx;tilt=clamp(tilt+dy,-1.25,1.5);spinState(false)}
-function magnify(k){zoom=clamp(zoom*k,.55,1.85);dirty=true}
+function magnify(k){stopOrbit();zoom=clamp(zoom*k,.55,1.85);invalidateModel()}
 $('#spin').onclick=()=>spinState(!auto);spinState(auto);
-$('#wire').onclick=()=>{$('#wire').setAttribute('aria-pressed',wires=!wires);dirty=true};
+$('#wire').onclick=()=>{$('#wire').setAttribute('aria-pressed',wires=!wires);invalidateModel()};
 $('#out').onclick=()=>magnify(1/1.15);$('#in').onclick=()=>magnify(1.15);$('#home').onclick=resetView;
-model.onpointerdown=e=>{model.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY];spinState(false)};
-model.onpointermove=e=>{if(drag&&model.hasPointerCapture(e.pointerId)){rotate((e.clientX-drag[0])*.012,(e.clientY-drag[1])*.009);drag=[e.clientX,e.clientY]}};
-model.onlostpointercapture=()=>{drag=null;dirty=true};
-model.onkeydown=e=>{let k=e.key;if(k.startsWith('Arrow')){e.preventDefault();rotate((k==='ArrowLeft'?-.13:k==='ArrowRight'?.13:0),(k==='ArrowUp'?-.1:k==='ArrowDown'?.1:0))}if(k==='+'||k==='=')magnify(1.15);if(k==='-')magnify(1/1.15)};
+model.onpointerdown=e=>{
+ if(!e.isPrimary)return;
+ stopOrbit();model.setPointerCapture(e.pointerId);
+ drag={id:e.pointerId,x:e.clientX,y:e.clientY,time:e.timeStamp};spinState(false)
+};
+model.onpointermove=e=>{
+ if(drag?.id!==e.pointerId)return;
+ const dx=(e.clientX-drag.x)*.012,dy=(e.clientY-drag.y)*.009;
+ const dt=16.67/max(8,e.timeStamp-drag.time);
+ rotate(dx,dy);
+ if(!reduce){
+  velY=clamp(dx*dt,-.13,.13);velX=clamp(dy*dt,-.085,.085)
+ }
+ drag.x=e.clientX;drag.y=e.clientY;drag.time=e.timeStamp
+};
+model.onlostpointercapture=e=>{
+ if(drag?.id!==e.pointerId)return;
+ if(e.timeStamp-drag.time>95)stopOrbit();
+ drag=null;invalidateModel()
+};
+model.onpointercancel=stopOrbit;
+model.onkeydown=e=>{let k=e.key;if(k.startsWith('Arrow')){e.preventDefault();stopOrbit();rotate((k==='ArrowLeft'?-.13:k==='ArrowRight'?.13:0),(k==='ArrowUp'?-.1:k==='ArrowDown'?.1:0))}if(k==='+'||k==='=')magnify(1.15);if(k==='-')magnify(1/1.15)};
 $('#restore').onclick=()=>{imports[selectedModel]=null;switchModel(selectedModel)};
 // Static, self-contained Blender GLB 2.0. Traverse the scene and bake node transforms.
 function decodeGLB(data){
@@ -2662,20 +3573,21 @@ const ERA_META=[
 pick('#years',i=>{
  let [tag,title,body,stamp,meta]=historyItems[i];
  let [alt,credit,isPhoto]=ERA_META[i];
- $('#story').innerHTML='<div class="story-art"><canvas id="eraArt" width="760" height="480" role="img" aria-label="'+title+'"></canvas><span class="story-stamp">'+stamp+'</span><span class="story-credit">'+credit+'</span></div><div class="story-body"><div class="kicker">'+tag+'</div><h3>'+title+'</h3><p>'+body+'</p><div class="story-meta">'+meta.map(([k,v])=>'<span><b>'+k+'</b>'+v+'</span>').join('')+'</div></div>';
- drawEraArt(i);
- let src=ERA_ARTS[i];
- if(src){
- let fallback=$('#eraArt'),art=new Image();
- art.alt=alt;
- art.onload=()=>{
- if(!fallback.isConnected)return;
- fallback.parentElement.classList.add('framed');
- if(isPhoto)fallback.parentElement.classList.add('photo');
- fallback.replaceWith(art)
- };
- art.src=src
+ $('#story').innerHTML='<div class="story-art"><span class="story-stamp">'+stamp+'</span><span class="story-credit">'+credit+'</span></div><div class="story-body"><div class="kicker">'+tag+'</div><h3>'+title+'</h3><p>'+body+'</p><div class="story-meta">'+meta.map(([k,v])=>'<span><b>'+k+'</b>'+v+'</span>').join('')+'</div></div>';
+ Sound.chime(i);
+ const frame=$('.story-art'),src=ERA_ARTS[i];
+ function fallback(){
+  if(!frame.isConnected)return;
+  frame.classList.remove('framed','photo');
+  const art=canvas(760,480);art.id='eraArt';art.setAttribute('role','img');art.setAttribute('aria-label',title);
+  frame.prepend(art);drawEraArt(i)
  }
+ if(!src){fallback();return}
+ const art=new Image();
+ art.alt=alt;art.decoding='sync';
+ art.onerror=()=>{art.remove();fallback()};
+ frame.classList.add('framed');frame.classList.toggle('photo',isPhoto);
+ art.src=src;frame.prepend(art)
 });
 // 寒假素材 1 · 口述、溯源、后厨。可在下面的三个空字符串中依次填入影片地址。
 const FILMS=['','',''],movie=$('#video');let chapter=0;
@@ -2877,11 +3789,96 @@ function oilStill(){
  }
  steam(314,403,127,294,1.13);steam(909,418,174,243,4.3);
 }
+const poster=$('#poster');
+// Captions describe the illustrated scenes. They are not interview transcripts.
+const STORY_SUBS=[
+ ['晨光照进作坊，篾筛里摊着浸好的米。','舀一勺米浆，师傅凭手感分辨稀稠。','榨线、熬汤、配菜，手艺在案头传下去。'],
+ ['蒙自的清晨，水田里冒出鲜嫩的草芽。','从田埂走到古井，清水浸透了白米。','一碗米线，尝得到滇南的水土和时令。'],
+ ['鸡油沿盏口落下，汤面的白汽渐渐变淡。','薄片舒展，时蔬随后滑进金色的汤里。','漆筷挑起米线，白练在两碗之间架起一座桥。']
+];
+const storyboardPlayer = (() => {
+  const still = canvas(1280, 720), pad = n => String(n).padStart(2, '0');
+  const kb = [[0.11, -34, -18], [0.10, 26, -28], [0.13, -18, -22]];
+  let state = 'idle', ch = 0, pos = 0, last = 0, raf = 0;
+  function draw() {
+    const ctx = poster.getContext('2d'), u = clamp(pos / 10), m = reduce ? 0 : u * u * (3 - 2 * u);
+    const [dz, dx, dy] = kb[ch], sc = 1 + dz * m;
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, 1280, 720);
+    ctx.save(); ctx.translate(640 + dx * m, 360 + dy * m); ctx.scale(sc, sc); ctx.drawImage(still, -640, -360); ctx.restore();
+    ctx.fillStyle = 'rgba(28,16,10,0.22)'; ctx.fillRect(0, 0, 1280, 720);
+    ctx.strokeStyle = 'rgba(245,217,164,0.58)'; ctx.lineWidth = 2.5;
+    for (const [x, y, wx, wy] of [[42,42,36,36],[1238,42,-36,36],[42,678,36,-36],[1238,678,-36,-36]]) {
+      ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + wx, y); ctx.moveTo(x, y); ctx.lineTo(x, y + wy); ctx.stroke();
+    }
+    const tc = `00:00:${pad(Math.floor(pos))}:${pad(Math.floor((pos % 1) * 24))}`;
+    const ui=clamp(1280/max(1,poster.clientWidth)*.56,1,2.32);
+    const hint={idle:'分镜动态试映 · 轻点播放',playing:'分镜动态试映 · 轻点暂停',paused:'已暂停 · 轻点继续',ended:'试映结束 · 轻点重播'}[state];
+    ctx.save();ctx.translate(58,52);ctx.scale(ui,ui);
+    ctx.font='500 20px "Microsoft YaHei",sans-serif';ctx.textAlign='left';
+    ctx.fillStyle='rgba(24,16,12,.81)';ctx.beginPath();ctx.roundRect(0,0,ctx.measureText(hint).width+36,40,20);ctx.fill();
+    ctx.fillStyle='#ffe0a0';ctx.fillText(hint,18,27);ctx.restore();
+    ctx.save();ctx.translate(1222,52);ctx.scale(ui,ui);
+    ctx.fillStyle='rgba(24,16,12,.81)';ctx.beginPath();ctx.roundRect(-194,0,194,40,5);ctx.fill();
+    ctx.fillStyle=state==='playing'?'#e34832':'#d9b574';ctx.beginPath();ctx.arc(-174,20,5,0,TAU);ctx.fill();
+    ctx.fillStyle='#f8e2b6';ctx.font='600 21px monospace';ctx.textAlign='left';ctx.fillText(tc,-156,27);ctx.restore();
+    if (state !== 'idle') {
+      const part=u*3,idx=min(2,Math.floor(part)),loc=part-idx;
+      ctx.save();ctx.globalAlpha=state==='ended'||reduce?1:clamp(min(loc*7,(1-loc)*7));
+      const size=round(26*ui);
+      ctx.font='500 '+size+'px "Songti SC","SimSun",serif';ctx.textAlign='center';
+      const width=min(1152,ctx.measureText(STORY_SUBS[ch][idx]).width+size*2);
+      ctx.fillStyle='rgba(18,12,9,.77)';ctx.fillRect(640-width/2,655-size*1.85,width,size*1.85);
+      ctx.fillStyle='#fff5dc';ctx.fillText(STORY_SUBS[ch][idx],640,655-size*.56,width-size);ctx.restore();
+      ctx.fillStyle = 'rgba(255,244,216,0.22)'; ctx.fillRect(0, 712, 1280, 8);
+      ctx.fillStyle = '#e5b35e'; ctx.fillRect(0, 712, 1280 * u, 8);
+    }
+    if (state !== 'playing') {
+      const scale=min(1.44,sqrt(ui));
+      ctx.save();ctx.translate(640,350);ctx.scale(scale,scale);ctx.translate(-640,-350);
+      ctx.fillStyle = 'rgba(29,20,15,0.74)'; ctx.strokeStyle = 'rgba(243,210,151,0.85)'; ctx.lineWidth = 2.4;
+      ctx.beginPath(); ctx.arc(640, 350, 48, 0, TAU); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#fff3d6';
+      if (state === 'ended') { ctx.font = '600 22px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('↺ 重播', 640, 358); }
+      else { ctx.beginPath(); ctx.moveTo(628, 328); ctx.lineTo(662, 350); ctx.lineTo(628, 372); ctx.closePath(); ctx.fill(); }
+      ctx.restore();
+    }
+  }
+  function change(next){
+    state=next;
+    $('#caption').style.opacity=state==='idle'?'':'0';
+    poster.setAttribute('aria-label',({idle:'播放十秒分镜',playing:'暂停分镜',paused:'继续播放',ended:'重播分镜'})[state]);
+  }
+  function tick(now){
+    if(state!=='playing')return;
+    pos=min(10,pos+max(0,now-last)/1000);last=now;
+    if(pos>=10){change('ended');draw();return}
+    draw();raf=requestAnimationFrame(tick)
+  }
+  function pause(){
+    if(state==='playing'){cancelAnimationFrame(raf);change('paused');draw()}
+  }
+  function stop(){cancelAnimationFrame(raf);pos=0;change('idle')}
+  return {
+    get state(){return state},stop,pause,draw,
+    load(i){
+      stop();ch=i;setup(still.getContext('2d'));g.setTransform(1,0,0,1,0,0);
+      renderFilmStill(i);draw()
+    },
+    toggle(){
+      if(!movie.hidden)return;
+      if(state==='playing'){pause();return}
+      if(state==='ended')pos=0;
+      change('playing');last=performance.now();draw();raf=requestAnimationFrame(tick)
+    }
+  };
+})();
+poster.onclick=()=>{storyboardPlayer.toggle();Sound.chime(chapter)};
+poster.onkeydown=e=>{
+ if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat)poster.click()}
+};
 const workshop=new Image();
-workshop.onload=()=>{if(chapter===0&&!$('#poster').hidden)paintStill(0)};
+workshop.onload=()=>{if(chapter===0&&!poster.hidden&&storyboardPlayer.state==='idle')storyboardPlayer.load(0)};
 if(ERA_ARTS[2])workshop.src=ERA_ARTS[2];
-function paintStill(i){
- setup($('#poster').getContext('2d'));g.setTransform(1,0,0,1,0,0);
+function renderFilmStill(i){
  rng=seeded(60+i);
  if(i===0){
  if(workshop.naturalWidth){
@@ -2907,14 +3904,12 @@ function paintStill(i){
  box(0,0,1280,720,grad(0,0,0,720,'#ffdda780','#f8ad5326','#1132438c'));g.restore();
  box(0,0,1280,720,radial(645,330,770,'#33160300','#28140808','#1a0f0b75'));
  g.save();g.globalAlpha=.18;box(0,0,1280,720,g.createPattern(texture,'repeat'));g.restore();
- for(let x of [30,1250])for(let y of [30,690]){
- line(x,y,x+(x<640?42:-42),y,'#fff2c3df',3);
- line(x,y,x,y+(y<360?38:-38),'#fff2c3df',3)
- }
 }
 function filmPreview(i){
  movie.pause();movie.removeAttribute('src');movie.load();movie.hidden=true;$('#caption').hidden=false;$('#poster').hidden=false;
- paintStill(i);
+ storyboardPlayer.load(i);
+}
+function describeFilm(i){
  let m=filmMeta[i];
  $('#shot').textContent=$$('#chapters strong')[i].textContent;
  $('#filmLoc').textContent='取景地：'+m[0];
@@ -2922,8 +3917,9 @@ function filmPreview(i){
  $('#shootNote').innerHTML='<strong>寒假拍摄分镜要点</strong>'+m[4]+'<span class="film-extra">取景地：'+m[0]+'<br>'+m[2]+'<br>'+m[3]+'</span>'
 }
 function showFilm(i){
- chapter=i;movie.onerror=null;$('#videoStatus').textContent='';filmPreview(i);
- if(!FILMS[i])return;
+ chapter=i;movie.onerror=null;$('#videoStatus').textContent='';describeFilm(i);Sound.chime(i);
+ if(!FILMS[i]){filmPreview(i);return}
+ storyboardPlayer.stop();
  $('#caption').hidden=true;$('#poster').hidden=true;movie.hidden=false;
  movie.onerror=()=>{movie.onerror=null;filmPreview(i);$('#videoStatus').textContent='无法播放，已恢复分镜。请尝试 H.264 / AAC 影片。'};
  movie.src=FILMS[i]
@@ -2943,23 +3939,47 @@ function chart(data,example){
  $('#kpis').innerHTML=[
  ['有效调研样本','n = '+n,example?'寒假计划跨省市青年回收':'已载入本地汇总样本'],
  ['技艺深度认知',pct(aware),'仅听过名称者占 '+pct(heard)+'（存在转译空间）'],
- ['首选触达渠道',channels[topIdx]+' '+pct(rates[topIdx]),'线上新媒体显著高于线下展陈'],
+ ['首选触达渠道',channels[topIdx]+' '+pct(rates[topIdx]),'触达比例最高 · 渠道可多选'],
  ['数智转化目标','3 维联动','交互网页 + 3D 紫陶 + 滇南文旅']
  ].map(([k,v,sub])=>'<div class="kpi"><small>'+k+'</small><strong>'+v+'</strong><em>'+sub+'</em></div>').join('');
- let html='<text x="88" y="92" text-anchor="middle" font-size="28" fill="#30241f">'+pct(aware)+'</text><text x="88" y="116" font-size="13" text-anchor="middle" fill="#756557">了解技艺</text>';
+ const donut=$('#donut'),bars=$('#bars');
+ let html='<circle cx="88" cy="90" r="49" fill="none" stroke="#8A6024" stroke-dasharray="1 5" stroke-linecap="round"/>'+
+  '<text id="sharePct" x="88" y="91" text-anchor="middle" font-size="25" fill="#30241f"></text>'+
+  '<text id="shareName" x="88" y="112" text-anchor="middle" font-size="12" fill="#8A6024"></text>';
  vals.forEach((v,i)=>{
- html+='<circle cx="88" cy="90" r="66" stroke="'+fill[i]+'" fill="none" stroke-width="21" pathLength="100" stroke-dasharray="'+v+' '+(100-v)+'" stroke-dashoffset="'+(-offset)+'" transform="rotate(-90 88 90)"/><rect x="191" y="'+(40+i*39)+'" height="11" width="11" fill="'+fill[i]+'"/><text x="212" y="'+(51+i*39)+'" font-size="14" fill="#493827">'+labels[i]+'</text><text x="364" y="'+(51+i*39)+'" font-size="14" text-anchor="end" fill="#30241f">'+pct(v)+'</text>';
- offset+=v
+  const gap=min(.55,v*.28),y=51+i*39;
+  html+='<g tabindex="0" role="img" aria-label="'+labels[i]+' '+pct(v)+'">'+
+   '<circle cx="88" cy="90" r="66" stroke="'+fill[i]+'" fill="none" stroke-width="21" pathLength="100" stroke-dasharray="'+(v-gap)+' '+(100-v+gap)+'" stroke-dashoffset="'+(-offset-gap/2)+'" transform="rotate(-90 88 90)"/>'+
+   '<rect class="hit" x="182" y="'+(y-22)+'" width="186" height="34" rx="3" fill="transparent"/>'+
+   '<rect x="191" y="'+(y-11)+'" height="11" width="11" rx="2" fill="'+fill[i]+'"/>'+
+   '<text x="212" y="'+y+'" font-size="14" fill="#493827">'+labels[i]+'</text>'+
+   '<text x="364" y="'+y+'" font-size="14" text-anchor="end" fill="#30241f">'+pct(v)+'</text></g>';
+  offset+=v
  });
- $('#donut').innerHTML=html;$('#donut').setAttribute('aria-label',labels.map((l,i)=>l+pct(vals[i])).join('，'));
- $('#bars').innerHTML=rates.map((v,i)=>'<g transform="translate(0 '+(14+i*43)+')"><text y="14" font-size="15" fill="#493827">'+channels[i]+'</text><rect x="109" y="2" width="251" height="14" rx="2" fill="#ece2d1"/><rect x="109" y="2" width="'+(v*2.51)+'" height="14" rx="2" fill="'+(i?'#45665D':'#A33627')+'"/><text x="418" text-anchor="end" y="15" fill="#493827" font-size="15">'+pct(v)+'</text></g>').join('');
- $('#bars').setAttribute('aria-label',channels.map((k,i)=>k+pct(rates[i])).join('，'));
+ donut.innerHTML=html;donut.setAttribute('aria-label','青年对制作技艺的认知');
+ bars.innerHTML=rates.map((v,i)=>'<g tabindex="0" role="img" aria-label="'+channels[i]+' '+pct(v)+'" transform="translate(0 '+(18+i*43)+')">'+
+  '<rect class="hit" x="1" y="-10" width="418" height="38" rx="4" fill="transparent"/>'+
+  '<text x="4" y="14" font-size="15" fill="#493827">'+channels[i]+'</text>'+
+  '<rect x="122" y="2" width="232" height="14" rx="7" fill="#e8decb"/>'+
+  '<rect class="value" x="122" y="2" width="'+(v*2.32)+'" height="14" rx="7" fill="'+(i===topIdx?'#A33627':'#45665D')+'"/>'+
+  '<text x="415" text-anchor="end" y="15" fill="#493827" font-size="15">'+pct(v)+'</text></g>').join('');
+ bars.setAttribute('aria-label','青年接触过桥米线的渠道');
+ const groups=$$('.analytics g[tabindex]'),names=labels.concat(channels),values=vals.concat(rates);
+ function show(i){
+  $('#sharePct').textContent=pct(values[i]);$('#shareName').textContent=names[i]
+ }
+ groups.forEach((el,i)=>{
+  el.onpointerenter=el.onfocus=el.onclick=()=>show(i);
+  el.onpointerleave=()=>show(max(0,groups.indexOf(document.activeElement)));
+  el.onblur=()=>show(0)
+ });
+ show(0);
  $('#dataLabel').textContent=(example?'调研框架示意数据 · 寒假回填实测样本':'本地导入 · 汇总数据')+'　/　n = '+n+'　·　渠道可多选';
  $('#surveyStatus').textContent=''
 }
 function parseSurvey(t){
  t=t.replace(/^\uFEFF/,'').trim();if(t[0]==='{')return JSON.parse(t);
- let rows=t.split(/\r?\n/).map(row=>row.split(',').map(v=>v.trim().replace(/^"|"$/g,'')));
+ let rows=t.split(/\r?\n/).map(row=>row.split(',').map(v=>v.trim().replace(/^"|"$/g,'').trim().replace(/%$/, '').trim()));
  if(rows.length!==2||rows[0].length!==rows[1].length||rows[1].includes(''))throw Error('CSV 仅需表头和一行数字。');
  return Object.fromEntries(rows[0].map((k,i)=>[k,Number(rows[1][i])]))
 }
@@ -3000,13 +4020,13 @@ function stationery(){
  box(0,0,1080,1620,dark?grad(0,0,0,1620,'#1a120f','#2c1d16','#160f0c'):'#f7f3e8');
  if(!dark){
  g.save();g.beginPath();g.rect(42,310,996,888);g.clip();g.drawImage(panorama(),1200,0,1800,1600,42,310,996,851);g.restore();
- box(0,0,1080,1620,grad(0,1090,0,1162,'#f7f3e800','#f7f3e8'));
+ box(0,0,1080,1620,grad(0,995,0,1090,'#f7f3e800','#f7f3e8'));
  }else{
  nightBanquet();
- box(0,0,1080,1620,grad(0,1040,0,1180,'#1a120f00','#1a120f'));
+ box(0,0,1080,1620,grad(0,1010,0,1090,'#1a120f00','#1a120f'));
  }
  for(let z of [29,39]){g.lineWidth=z===29?4:1;g.strokeStyle=dark?'#d9aa5f':'#ae8141';g.strokeRect(z,z,1080-z*2,1620-z*2)}
- g.save();if(dark)g.globalAlpha=.55;for(let x=76;x<1004;x+=116)g.drawImage(band,x,78);g.restore();
+ for(let x=76;x<1004;x+=116)g.drawImage(dark?nightBand:band,x,78);
  ink('桥 渡 滇 味',540,236,113,dark?'#f6ddb0':'#30241f','center','"STXingkai","KaiTi",serif');
  at(911,140,.94,.04,()=>{box(0,0,72,168,'#a33627');g.strokeStyle='#fff0d0';g.lineWidth=2;g.strokeRect(5,5,62,158);Array.from('丁未新春').forEach((c,i)=>ink(c,36,39+37*i,32,'#fff0dc'))});
  ink('云南蒙自 · 过桥米线制作技艺',540,308,31,dark?'#e8b873':'#8c3426');
@@ -3025,41 +4045,89 @@ function socialCopy(){
 function drawCard(){
  let dark=cardTheme===1;
  setup(card.getContext('2d'));g.drawImage(paper,0,0);
- ink($('#quote').value,540,1162,53,dark?'#f5cb82':'#923222');
+ ink($('#quote').value,540,1152,53,dark?'#f5cb82':'#923222');
+ const count='零一二三四五六七八九'[chosen.size];
+ const seasoning=[chiliOn&&'滇味红油',scallionOn&&'翠绿葱花'].filter(Boolean).join(' · ')||'原汤本味';
+ const colophon='私享汤底 · '+soups[chosenSoup][0]+' ｜ '+(chosen.size?count+'品入碗':'尚未选配')+' ｜ '+seasoning;
+ const accent=dark?'#e3bc7a':'#8A6024';
+ ink(colophon,105,1390,23,accent,'left');
+ line(105,1414,801,1414,dark?'#e0b06899':'#95703a88',1.5);
+ card.setAttribute('aria-label','新春味觉明信片 · '+colophon);
  let text=Array.from($('#wish').value.trim()||'岁岁安康，家家团圆。');
  let rows=[],row='';g.font='38px "STKaiti","KaiTi",serif';
  for(let ch of text){if(g.measureText(row+ch).width>842){rows.push(row);row=''}row+=ch}rows.push(row);
  rows.forEach((l,i)=>ink(l,540,1292+(i-(rows.length-1)/2)*60,38,dark?'#ece0cc':'#403127'));
- ink(($('#signature').value.trim()||'一位旅人')+'　敬贺',816,1390,32,dark?'#d9bf97':'#49362a','right');
- if(qr)g.drawImage(qr,854,1402,138,138);socialCopy()
+ ink(($('#signature').value.trim()||'一位旅人')+'　敬贺',796,1477,$('#signature').value.trim().length>9?23:28,dark?'#d9bf97':'#49362a','right');
+ if(qr){box(848,1396,150,150,'#ffffff');g.drawImage(qr,854,1402,138,138)}
+ $('#removeQR').hidden=!qr;socialCopy()
 }
 pick('#cardThemes',i=>{cardTheme=i;stationery();drawCard()});
 pick('#platform',i=>{network=i;socialCopy()});drawCard();
-if(QR_IMAGE.startsWith('data:image/')){let im=new Image();im.onload=()=>{qr=im;drawCard()};im.src=QR_IMAGE}
-for(let e of $$('.form input,.form select'))e.oninput=drawCard;
+let qrVersion=0;
+async function loadQR(src){
+ const version=++qrVersion,img=new Image();
+ try{
+  img.src=src;await img.decode();
+  if(version!==qrVersion)return;
+  qr=img;$('#qrStatus').textContent='';drawCard()
+ }catch{
+  if(version===qrVersion)$('#qrStatus').textContent='图片无法读取，请选择有效的二维码 PNG。'
+ }finally{if(src.startsWith('blob:'))URL.revokeObjectURL(src)}
+}
+if(QR_IMAGE.startsWith('data:image/'))loadQR(QR_IMAGE);
+$('#qrFile').onchange=e=>{
+ const file=e.target.files[0];if(!file)return;e.target.value='';
+ if(file.type!=='image/png'){$('#qrStatus').textContent='请选择 PNG 文件。';return}
+ loadQR(URL.createObjectURL(file))
+};
+$('#removeQR').onclick=()=>{qrVersion++;qr=null;$('#qrStatus').textContent='';drawCard()};
+for(let e of $$('.form input:not([type=file]),.form select'))e.oninput=drawCard;
 $('#download').onclick=()=>{drawCard();let a=document.createElement('a');a.href=card.toDataURL('image/png');a.download='桥渡滇味_新春中餐非遗味觉明信片.png';document.body.append(a);a.click();a.remove()};
-// Draw only when a stage is visible. Reduced motion renders a single frame at each state.
-let visiblePot=false,visibleModel=false,lastView=0;
-const watch=new IntersectionObserver(entries=>{for(let e of entries){if(e.target===pot)visiblePot=e.isIntersecting;else visibleModel=e.isIntersecting}});
-watch.observe(pot);watch.observe(model);
-let lastPhase=-1;
+// Wake only for a visible animated surface, a requested redraw or a navigation update.
+const watch=new IntersectionObserver(entries=>{
+ for(const e of entries){
+  if(e.target===pot){visiblePot=e.isIntersecting;if(visiblePot)invalidatePot()}
+  if(e.target===stage)visibleStage=e.isIntersecting;
+  if(e.target===model){visibleModel=e.isIntersecting;lastView=0}
+  if(e.target===poster&&!e.isIntersecting)storyboardPlayer.pause()
+ }
+ wake()
+});
+const stage=$('#ritual .stage');
+watch.observe(stage);watch.observe(pot);watch.observe(model);watch.observe(poster);
+function resumeView(){
+ if(document.hidden||drawer.open){
+  cancelAnimationFrame(frameId);frameId=0;storyboardPlayer.pause();return
+ }
+ lastView=0;mark();invalidatePot()
+}
+document.addEventListener('visibilitychange',resumeView);
+drawer.addEventListener('close',resumeView);
 if(FIELD_DATA){
  try{chart(FIELD_DATA,false)}
  catch{$('#surveyStatus').textContent='内嵌数据格式有误，已回退至示意数据。'}
 }
-paintPot(0);renderModel();
+sizeLabels();
 function frame(t){
- if(!drawer.open){
- if(visiblePot&&((!reduce&&t-lastPot>33)||lastPot<0||phase!==lastPhase)){paintPot(t);lastPot=t;lastPhase=phase}
- if(visibleModel&&(dirty||auto&&t-lastView>=16)){
- if(auto&&!dirty)angleY+=min(t-lastView,60)*.00029;
- renderModel();lastView=t
- }}
- requestAnimationFrame(frame)
+ frameId=0;
+ if(document.hidden||drawer.open)return;
+ // The controls can still be visible below the canvas on narrow screens.
+ const active=phase>0&&lastPot<started[phase]+ritualMs[phase];
+ const animating=!reduce&&((visiblePot&&t<ambientUntil)||(visibleStage&&active));
+ if((visiblePot||visibleStage)&&(lastPot<0||(animating&&t-lastPot>=32))){
+  paintPot(t);lastPot=t
+ }
+ if(visibleModel&&(dirty||(!drag&&(auto||orbiting())&&t-lastView>=15))){
+  updateOrbit(t,lastView?clamp(t-lastView,0,60):16.67);
+  renderModel();lastView=t
+ }
+ if(animating||(visibleModel&&!drag&&(auto||orbiting())))wake()
 }
 let resizeID;
-addEventListener('resize',()=>{cancelAnimationFrame(resizeID);resizeID=requestAnimationFrame(()=>{renderHero();sizeModel();mark()})});
-requestAnimationFrame(frame);
+addEventListener('resize',()=>{
+ cancelAnimationFrame(resizeID);
+ resizeID=requestAnimationFrame(()=>{renderHero();sizeModel();sizeLabels();invalidatePot();if(!poster.hidden)storyboardPlayer.draw();mark()})
+});
 </script>
 </body>
 </html>
