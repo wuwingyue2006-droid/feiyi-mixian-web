@@ -162,7 +162,7 @@ section:not(#intro){padding:clamp(42px,4vw,66px) 0 54px}
 .scene:before,.scene:after{content:"";position:absolute;width:16px;height:16px;border:2px solid #dfba7a88;pointer-events:none;z-index:1}
 .scene:before{top:8px;left:8px;border-right:0;border-bottom:0}
 .scene:after{bottom:8px;right:8px;border-left:0;border-top:0}
-.scene canvas{width:100%;display:block;touch-action:manipulation}
+.scene canvas{width:100%;aspect-ratio:660/510;display:block;touch-action:manipulation}
 .hud-bar{position:absolute;top:20px;left:26px;right:26px;display:flex;align-items:flex-start;justify-content:space-between;pointer-events:none;z-index:2;gap:12px}
 .temperature{font:38px Georgia;color:#f5cd89;line-height:1.02;background:#19110de8;border:1px solid #d4a65e4a;padding:9px 15px 10px;border-radius:4px}
 .temperature small{display:block;font:11px var(--sans);letter-spacing:.14em;color:#cfb693;margin-bottom:4px}
@@ -397,7 +397,7 @@ dialog ul{padding-left:18px}
 .ritual-seal{display:inline-grid;grid-template-columns:1fr 1fr;place-items:center;width:58px;height:58px;padding:4px;margin-bottom:14px;border:2px solid #D24136;border-radius:4px;color:#E34F42;background:rgba(186,40,32,.14);font:700 19px/1 var(--kai);box-shadow:inset 0 0 0 1px rgba(210,65,54,.48),0 0 0 1.5px rgba(210,65,54,.2),0 2px 10px rgba(176,34,26,.28);background-image:radial-gradient(rgba(18,13,11,.34) .75px,transparent .75px);background-size:4px 4px;transform:rotate(-6deg);opacity:.94;user-select:none}
 .ritual-seal.is-stamped{animation:sealDrop 280ms cubic-bezier(.22,.9,.28,1) forwards}
 @keyframes sealDrop{0%{opacity:0;transform:rotate(-11deg) scale(1.65) translateY(-9px);filter:blur(1.2px)}42%{opacity:.97;transform:rotate(-6deg) scale(.96) translateY(0);filter:blur(0)}100%{opacity:.94;transform:rotate(-6deg) scale(1) translateY(0)}}
-.lantern-motes{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;-webkit-mask-image:radial-gradient(ellipse 68% 64% at 50% 48%,#000 35%,transparent 100%);mask-image:radial-gradient(ellipse 68% 64% at 50% 48%,#000 35%,transparent 100%)}
+.lantern-motes{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
 .lantern-mote{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle,rgba(248,220,164,.95) 0%,rgba(212,158,76,.22) 60%,transparent 100%);opacity:0;animation:lanternDrift var(--dur) ease-in-out var(--del) infinite paused}
 .lantern-motes.is-active .lantern-mote{animation-play-state:running}
 @keyframes lanternDrift{0%{opacity:0;transform:translate3d(0,16px,0) scale(.75)}22%,78%{opacity:var(--op)}100%{opacity:0;transform:translate3d(var(--dx),-34px,0) scale(1.05)}}
@@ -863,7 +863,7 @@ html.printing #share .curation h3{margin-bottom:4px}
 <section class="page" data-page="3" data-name="过桥演艺" id="ritual" tabindex="-1" aria-labelledby="heading2"><div class="paper"></div><div class="band top"></div><div class="wrap">
 <div class="section-head"><div><div class="kicker" data-folio="03 / 08">第二展厅 &nbsp; / &nbsp; 过桥演艺</div><h2 id="heading2">过桥 · 无火烹饪</h2></div><p class="lead">滇南食案已摆好：紫陶海碗盛滚烫鸡汤，竹桥小碟依序陈列。按“先生后熟、先荤后素”的次序，亲手把白练般的米线渡入汤中。</p></div>
 <div class="stage">
-<div class="scene"><canvas id="pot" width="1320" height="1020" role="img" aria-label="滇南食案上油封金汤的建水紫陶海碗、竹编食桥小碟与红油葱花佐料，随投料呈现烫煮变化"></canvas>
+<div class="scene"><canvas id="pot" width="792" height="612" role="img" aria-label="滇南食案上油封金汤的建水紫陶海碗、竹编食桥小碟与红油葱花佐料，随投料呈现烫煮变化"></canvas>
 <div class="hud-bar"><div class="temperature"><small>模拟汤温</small><span id="temp">96.2</span><sup> °C</sup></div><div class="stage-pill"><i></i><span id="stageStatus">待启封汤 · 备齐九品</span></div></div>
 <div class="scene-hint" id="sceneHint">轻点前方竹桥小碟 或 右侧步骤按序投料</div>
 </div>
@@ -1722,7 +1722,7 @@ function garnish(){
  }
  function piece(id,j,x,y,s,a){
  let [rx,ry,depth]=id===8?[29,4.6,.62]:id===9?[19,9,.24]:id===11?[34,7,.52]:[10,4,.14];
- steep(x,y,s,a,rx,ry,depth,()=>drawPiece(id,j,id===9 ? .82 : 1,1,0))
+ steep(x,y,s,a,rx,ry,depth,()=>drawPiece(id,j,id===9 ? .82 : 1,0))
  }
  // Crisp cut ends of caoya peek out from behind the pea tendrils and folded bean curd.
  for(let [x,y,s,a] of [[55,-52,1.16,.17],[89,-49,1.1,.29],[68,-38,1.25,-.06],[97,-31,1.07,.24],[61,-24,1.05,.12],[85,-16,1.13,-.14]])piece(8,0,x,y,s,a);
@@ -1800,7 +1800,9 @@ function lift(thick=false,tableRise=null,mixed=false){
  const slope=Math.tan(angle);
  const length=table ? .91 : .956;
  if(!table)at(-12,-55,1,0,()=>oval(0,0,164,164,radial(0,0,164,'#ffe49865','#ffdf7a2b','#ffd37c00')),.77);
- chop(-102,tip,angle,length);
+ const moving=table&&up<.995;
+ if(moving)drawTableChop(0,-102,tip,angle,length);
+ else chop(-102,tip,angle,length);
  // Each group follows the same descending S, with a different turn at the waterline.
  function strand(i,layer){
  const w=mixed?(i%3===0?13.8:6.1):thick?12.6:9.3;
@@ -1884,10 +1886,15 @@ function lift(thick=false,tableRise=null,mixed=false){
  }
  }
  for(let i=0;i<n;i++)strand(i,0);
- chop(-91,tip+11,angle+.043,length);
+ if(moving)drawTableChop(1,-91,tip+11,angle+.043,length);
+ else chop(-91,tip+11,angle+.043,length);
  for(let i=1;i<n;i+=3)strand(i,1);
  for(let i=0;i<n;i+=3)strand(i,2);
  for(let i=2;i<n;i+=3)strand(i,2);
+ if(moving)blit(liftWaveSprite);
+ else drawLiftWave()
+}
+function drawLiftWave(){
  // Broken highlights trace a small bow wave where the last turns slip under the oil.
  at(-6,24,1,0,()=>{
  at(0,0,1,0,()=>oval(0,0,87,87,radial(0,0,87,'#ffc45436','#ffc75d25','#ffca5400')),.31);
@@ -2181,7 +2188,7 @@ function refreshFood(note=''){
  let b=document.createElement('button');b.className='food big soup';
  b.innerHTML='<span>'+name+'<br><span class="tag">'+tag+'</span></span>';b.prepend(dish('soup',i));
  b.onpointerenter=b.onfocus=()=>previewFood('soup',i);
- b.onclick=()=>{Sound.clink();chosenSoup=i;focusKind='soup';focusIdx=i;refreshFood();buildRitualTable();restart()};
+ b.onclick=()=>{Sound.clink();chosenSoup=i;focusKind='soup';focusIdx=i;refreshFood();restart()};
  tray.append(b)
  });
  const groups=[[0,'02　主食米线','任选 1–2 品'],[2,'03　鲜嫩荤配','6 味自由挑选'],[8,'04　滇南时蔬与山珍','6 味自由挑选']];
@@ -2201,13 +2208,13 @@ function refreshFood(note=''){
  tray.append(b)
  });
 })();
-$('#fill').onclick=()=>{Sound.clink();chosenSoup=0;chosen=new Set(CLASSIC_NINE);focusKind='food';focusIdx=0;refreshFood('已切换为传统蒙自经典九品。');buildRitualTable();restart()};
-$('#fillWild').onclick=()=>{Sound.clink();chosenSoup=1;chosen=new Set(WILD_NINE);focusKind='food';focusIdx=6;refreshFood('已切换为黑鱼片 + 野生菌山珍九品。');buildRitualTable();restart()};
+$('#fill').onclick=()=>{Sound.clink();chosenSoup=0;chosen=new Set(CLASSIC_NINE);focusKind='food';focusIdx=0;refreshFood('已切换为传统蒙自经典九品。');restart()};
+$('#fillWild').onclick=()=>{Sound.clink();chosenSoup=1;chosen=new Set(WILD_NINE);focusKind='food';focusIdx=6;refreshFood('已切换为黑鱼片 + 野生菌山珍九品。');restart()};
 $('#clear').onclick=()=>{Sound.clink();chosen.clear();focusKind='food';focusIdx=0;refreshFood();restart()};
 refreshFood();
 
 // Ritual: Yunnan dining table with zero overlap, proper 2.5D bamboo-bridge occlusion, tilted-plate pouring, & submerged buoyant broth physics.
-const pot=$('#pot'),base=canvas(1320,1020),temps=[96.2,95.4,89.6,85.1,78.3];
+const pot=$('#pot'),base=canvas(1,1),temps=[96.2,95.4,89.6,85.1,78.3];
 const BOWL_X=384,BOWL_Y=198,BOWL_S=.73;
 const NOODLE_X=84,NOODLE_Y=250;
 // 3 spacious stations on the bamboo bridge + 4th station is the left ceramic rice-noodle bowl itself!
@@ -2237,8 +2244,22 @@ function drawFrontBambooRail(){
  oval(x,y-22,3,1.8,'#e5eba8')
  }
 }
+let tableSoup=-1;
+function sizePot(){
+ const printing=document.documentElement.classList.contains('printing');
+ const cssW=pot.clientWidth;
+ if(!cssW&&!printing)return; // A hidden hall will be sized on entry.
+ const dpr=min(window.devicePixelRatio||1,1.5);
+ const w=printing?1320:clamp(round(cssW*dpr),window.innerWidth<=760?528:792,1188);
+ const h=round(w*510/660);
+ if(pot.width!==w||pot.height!==h){pot.width=w;pot.height=h}
+ if(base.width===w&&base.height===h&&tableSoup===chosenSoup)return;
+ if(base.width!==w||base.height!==h){base.width=w;base.height=h}
+ buildRitualTable();
+ tableSoup=chosenSoup
+}
 function buildRitualTable(){
- setup(base.getContext('2d'));g.setTransform(1,0,0,1,0,0);g.scale(2,2);rng=seeded(319);
+ setup(base.getContext('2d'));g.setTransform(base.width/660,0,0,base.height/510,0,0);rng=seeded(319);
  // Dark warm walnut dining table & studio lantern vignette
  box(0,0,660,510,radial(370,210,440,'#452a1b','#241610','#140d0a'));
  for(let i=0;i<90;i++){let y=i*6+rng()*3;line(0,y,660,y+sin(i*.3)*4,i%2?'#633d271c':'#0c060430',1.4+rng()*2)}
@@ -2308,7 +2329,7 @@ function buildRitualTable(){
  for(let k=0;k<22;k++){let t=k/21,x1=188+t*414,y1=398-t*80;line(x1,y1,x1+19,y1+58,'#49321678',1.6);line(x1+3,y1,x1+22,y1+58,'#e5cb834a',1)}
  g.restore()
 }
-buildRitualTable();
+sizePot();
 
 const tips=['从第一步开始，轻点「滚油封汤」或竹桥①金盏，倾斜浇油封汤。','鸡油渐渐铺开。轻点竹桥②瓷碟，倾碟让所选生荤逐一滑入滚汤。','生荤正在热汤中舒展烫熟，再倾斜竹桥③瓷碟，让时蔬依次滑入汤中。','百味入汤微荡。最后点击左侧④白瓷米线碗，让白练过桥。','一碗成礼，还可点击左下红油辣子或鲜翠葱花自由点缀。'];
 const stageLabels=['待启封汤 · 备齐九品','滚油封汤 · 锁温待烫','生荤入汤 · 翻卷微沸','时蔬绽彩 · 随汤荡漾','过桥成礼 · 味通古今'];
@@ -2317,7 +2338,9 @@ let phase=0,scenePhase=0,digital=false,started=[],shownTemp=temps[0],lastPot=-1;
 let chiliOn=false,scallionOn=false,chiliStart=0,scallionStart=0,hoverDish=-1,hoverSpice=-1;
 let visibleStage=false,ambientUntil=0;
 function stirPot(){
- ambientUntil=performance.now()+12000;
+ const now=performance.now();
+ if(now>=ambientUntil||!frameId)ritualMotes?.classList.add('is-active');
+ ambientUntil=now+8000;
  wake()
 }
 function invalidatePot(){lastPot=-1;stirPot()}
@@ -2379,7 +2402,7 @@ function restart(){
  phase=0;started=[];chiliOn=false;scallionOn=false;syncSeasonBtns();
  shownTemp=temps[0];$('#temp').textContent=shownTemp.toFixed(1);
  $('#ritualSeal')?.classList.remove('is-stamped');
- $('#finish').hidden=true;$('#cooking').hidden=false;syncSteps();cycleBadges([0,0,0,0]);if(currentPage===2){paintPot(0,true);invalidatePot()}
+ $('#finish').hidden=true;$('#cooking').hidden=false;syncSteps();cycleBadges([0,0,0,0]);if(currentPage===2){sizePot();paintPot(0,true);invalidatePot()}
 }
 $('#reset').onclick=restart;
 function triggerStep(i){
@@ -2396,7 +2419,15 @@ function triggerStep(i){
  // Preserve the full choreography even if consecutive choices arrive during a pour.
  let now=performance.now();
  started[phase+1]=phase&&!reduce?max(now,started[phase]+ritualMs[phase]):now;
- phase++;syncSteps();invalidatePot()
+ phase++;syncSteps();invalidatePot();
+ // Warm the most detailed end pose before the strands rise. Browsers without
+ // idle callbacks use the same lazy caches when the pose becomes visible.
+ if(phase===1&&!reduce)window.requestIdleCallback?.(()=>{
+  if(currentPage!==2||!phase||document.hidden)return;
+  const mixed=chosen.has(0)&&chosen.has(1);
+  liftedPose(chosen.has(1)&&!mixed,mixed);
+  ensureSpiceSprites()
+ })
 }
 bind('#steps',triggerStep);
 function canvasPt(e){let r=pot.getBoundingClientRect();return [(e.clientX-r.left)/r.width*660,(e.clientY-r.top)/r.height*510]}
@@ -2423,12 +2454,13 @@ function pouringPose(cx,cy,sc,ang,radius,alpha){
  // Exactly the same rotation and scale as at(): the left lip is (-radius, 0).
  return {cx,cy,sc,ang,alpha,lipX:cx-radius*sc*cos(ang),lipY:cy-radius*sc*sin(ang)}
 }
+const splashGlow=bakeArt(-31,-14,62,28,()=>oval(0,0,29,12,radial(0,0,28,'#fff5ac94','#ffc13b00')));
 function drawSplash(x,y,age,size,rim=0){
  if(age<=0||age>=1)return;
  at(x,y,size,0,()=>{
  let r=1-(1-age)**2;
  g.globalAlpha*=1-age;
- oval(0,0,29,12,radial(0,0,28,'#fff5ac94','#ffc13b00'));
+ blit(splashGlow);
  for(let i=0;i<2;i++){
  let w=rim+6+39*r-i*9;if(w<1)continue;
  oval(0,0,w,w*.37,null,'#ffcd54',2.6);
@@ -2436,9 +2468,15 @@ function drawSplash(x,y,age,size,rim=0){
  arc(0,0,w,w*.37,3.38,5.32,'#fffde6',1.3)
  }
  let h=clamp(age*1.6);
- for(let i=0;i<7&&h<1;i++){
- let a=i*2.4,dx=cos(a)*(rim+7+26*h),dy=sin(a)*(.37*rim+3+8*h)-h*(1-h)*(66+13*(i%3));
- oval(dx,dy,1.1+.9*(1-h),1.7+2*(1-h),'#ffda52','#fffaac',.9,cos(a)*.5)
+ if(h<1){
+  const drops=new Path2D(),rx=1.1+.9*(1-h),ry=1.7+2*(1-h);
+  for(let i=0;i<7;i++){
+   const a=i*2.4,dx=cos(a)*(rim+7+26*h),dy=sin(a)*(.37*rim+3+8*h)-h*(1-h)*(66+13*(i%3));
+   const tilt=cos(a)*.5;
+   drops.moveTo(dx+rx*cos(tilt),dy+rx*sin(tilt));
+   drops.ellipse(dx,dy,rx,ry,tilt,0,TAU)
+  }
+  path(drops,'#ffda52','#fffaac',.9)
  }
  })
 }
@@ -2446,7 +2484,7 @@ const oilX=12,oilY=9;
 // Deterministic precomputed descriptors for coalescing fat lenses & bare-broth convection cells.
 const OIL_LENSES = (() => {
   const r = seeded(409), list = [];
-  for (let i = 0; i < 84; i++) {
+  for (let i = 0; list.length < 49; i++) {
     const major = i < 28;
     const a = r() * TAU, rad = sqrt(r()) * 0.94;
     const bx = 246 * rad * cos(a), by = 83 * rad * sin(a);
@@ -2462,8 +2500,8 @@ const OIL_LENSES = (() => {
     });
   }
   // Slightly staggered larger drops cling to the cooler clay at the perimeter.
-  for (let i = 0; i < 31; i++) {
-    const a = TAU * (i + r() * 0.48) / 31, d = 0.92 + r() * 0.055;
+  for (let i = 0; i < 21; i++) {
+    const a = TAU * (i + r() * 0.48) / 21, d = 0.92 + r() * 0.055;
     list.push({bx: 249 * d * cos(a), by: 84 * d * sin(a), dist: d,
       baseR: 4 + 4 * r(), major: true, phase: TAU * r(), freq: 0.65 + r(), amp: 1 + r()});
   }
@@ -2472,7 +2510,7 @@ const OIL_LENSES = (() => {
 
 const CONVECTION_CELLS = (() => {
   const r = seeded(613), cells = [];
-  for (let i = 0; i < 28; i++) {
+  for (let i = 0; i < 18; i++) {
     const a = r() * TAU, rad = sqrt(r()) * 0.88;
     cells.push({
       x: 232 * rad * cos(a), y: 78 * rad * sin(a),
@@ -2491,57 +2529,73 @@ function organicDrift(x0, y0, amp, freq, phase, t, motion) {
   return [x0 + dx, y0 + dy];
 }
 
+const oilSheetSprites=[false,true].map(wild=>bakeArt(-280,-105,560,210,()=>{
+ const ox=oilX*.58,oy=oilY*.58;
+ oval(ox,oy,294*1.06,109*1.06,wild
+  ?radial(ox-28,oy-20,294,'#f9d77878','#dc91225c','#984a0c38')
+  :radial(ox-28,oy-20,294,'#ffea8282','#f4ab2460','#be600d3c'));
+ path('M-232-35Q-170-82-16-82L-110 26Q-218 16-232-35Z',
+  grad(-145,-80,-108,26,'rgba(255,250,206,.36)','#fff4c400'));
+ oval(0,0,255,87,null,'rgba(255,216,112,.28)',3.2)
+}));
+const minorOilSprite=[false,true].map(wild=>bakeSprite(24,16,()=>{
+ oval(12,8,10,5,wild?'#e07c1066':'#f79a0e68','#fffbc6a8',2.2);
+ oval(8.8,5.8,2.4,1.4,'#fffff2d9')
+}));
+
 function drawDynamicOilFilm(film, t, wild = false, motion = 1) {
-  // 1. Gentle organic thermal convection shimmers (NO rigid turntable rotation!)
-  const bareBoost = 1 - 0.52 * film;
+  // Group thermal arcs by brightness so each group needs just one stroke.
+  const glints = Array.from({length: 5}, () => new Path2D());
+  const alpha = g.globalAlpha;
+  const strength = 0.28 * (1 - 0.52 * film) + 0.22 * film;
   for (let i = 0; i < CONVECTION_CELLS.length; i++) {
     const c = CONVECTION_CELLS[i];
     const [cx, cy] = organicDrift(c.x, c.y, c.amp, c.freq, c.phase, t, motion);
     const shimmer = 0.55 + 0.45 * sin(t * 0.0017 * motion + c.phase);
     const a0 = c.phase + 0.45 * sin(t * 0.0009 * motion + i);
-    const alpha = (0.28 * bareBoost + 0.22 * film) * shimmer;
-    arc(
-      cx, cy, c.r, c.r * 0.44, a0, a0 + c.span,
-      `rgba(255,244,174,${alpha.toFixed(3)})`,
-      1.15 + 0.35 * film
-    );
+    const arcPath = glints[round((shimmer - .1) * 4 / .9)];
+    arcPath.moveTo(cx + c.r * cos(a0), cy + c.r * .44 * sin(a0));
+    arcPath.ellipse(cx, cy, c.r, c.r * .44, 0, a0, a0 + c.span);
   }
+  g.strokeStyle = '#fff4ae';
+  g.lineWidth = 1.15 + .35 * film;
+  for (let i = 0; i < glints.length; i++) {
+    g.globalAlpha = alpha * strength * (.1 + .225 * i);
+    g.stroke(glints[i]);
+  }
+  g.globalAlpha = alpha;
   if (film <= 0.001) return;
 
-  // 2. Expanding organic Marangoni oil front radiating from (oilX, oilY)
-  const spread = film ** 0.72;
-  const ox = oilX * (1 - 0.42 * film), oy = oilY * (1 - 0.42 * film);
-  const frx = 294 * spread, fry = 109 * spread;
-  const front = new Path2D();
-  const steps = 36;
-  for (let i = 0; i <= steps; i++) {
-    const a = (i / steps) * TAU;
-    const wobble = 1 + (1 - film) * (
-      0.065 * sin(5 * a + 0.8 + t * 0.0016 * motion) +
-      0.038 * cos(8 * a - 1.3 - t * 0.0012 * motion)
-    );
-    const px = ox + frx * wobble * cos(a);
-    const py = oy + fry * wobble * sin(a);
-    if (i === 0) front.moveTo(px, py);
-    else front.lineTo(px, py);
+  // Once the front has passed the rim the outer soup clip is sufficient.
+  let front;
+  if (film < .985) {
+    const spread = film ** 0.72;
+    const ox = oilX * (1 - 0.42 * film), oy = oilY * (1 - 0.42 * film);
+    const frx = 294 * spread, fry = 109 * spread;
+    front = new Path2D();
+    // Join the 24 samples at their midpoints for a continuous, rounded meniscus.
+    const steps = 24;
+    let lastX = 0, lastY = 0;
+    for (let i = -1; i <= steps; i++) {
+      const a = (i / steps) * TAU;
+      const wobble = 1 + (1 - film) * (
+        0.065 * sin(5 * a + 0.8 + t * 0.0016 * motion) +
+        0.038 * cos(8 * a - 1.3 - t * 0.0012 * motion)
+      );
+      const px = ox + frx * wobble * cos(a);
+      const py = oy + fry * wobble * sin(a);
+      const mx = (lastX + px) * .5, my = (lastY + py) * .5;
+      if (i === 0) front.moveTo(mx, my);
+      if (i > 0) front.quadraticCurveTo(lastX, lastY, mx, my);
+      lastX = px; lastY = py;
+    }
+    front.closePath();
+
+    g.save();
+    g.clip(front);
   }
-  front.closePath();
-
-  g.save();
-  g.clip(front);
-
-  // Refractive golden chicken-oil sheet + glossy skylight sheen (higher IOR than bare stock)
-  oval(
-    ox, oy, frx * 1.06, fry * 1.06,
-    wild
-      ? radial(ox - 28, oy - 20, max(24, frx), '#f9d77878', '#dc91225c', '#984a0c38')
-      : radial(ox - 28, oy - 20, max(24, frx), '#ffea8282', '#f4ab2460', '#be600d3c')
-  );
-  path(
-    'M-232-35Q-170-82-16-82L-110 26Q-218 16-232-35Z',
-    grad(-145, -80, -108, 26, `rgba(255,250,206,${(0.36 * film).toFixed(3)})`, '#fff4c400')
-  );
-
+  const index = wild ? 1 : 0;
+  blit(oilSheetSprites[index]);
   // 3. Coalescing refractive amber fat lenses drifting on organic thermal currents
   for (let i = 0; i < OIL_LENSES.length; i++) {
     const o = OIL_LENSES[i];
@@ -2550,27 +2604,19 @@ function drawDynamicOilFilm(film, t, wild = false, motion = 1) {
     const [lx, ly] = organicDrift(o.bx, o.by, o.amp, o.freq, o.phase, t, motion);
     const breathe = 1 + 0.04 * motion * sin(t * 0.0012 + o.phase);
     const r = o.baseR * (0.42 + 0.58 * vis) * breathe;
-    if (o.major) {
-      oilLens(lx, ly, r, wild, vis * 0.94);
-    } else {
-      g.save();
-      g.globalAlpha *= vis * 0.86;
-      oval(lx, ly, r, r * 0.5, wild ? '#e07c1066' : '#f79a0e68', '#fffbc6a8', 0.85);
-      oval(lx - r * 0.32, ly - r * 0.22, r * 0.24, r * 0.14, '#fffff2d9');
-      g.restore();
-    }
+    g.globalAlpha = alpha * vis * (o.major ? .94 : .86);
+    if (o.major) oilLens(lx, ly, r, wild);
+    else g.drawImage(minorOilSprite[index], lx - 1.2*r, ly - .8*r, 2.4*r, 1.6*r);
   }
-  g.restore();
-
-  // Advancing refractive leading-edge meniscus gleam while spreading
-  if (film < 0.98) {
+  g.globalAlpha = alpha;
+  if (front) {
+    g.restore();
     path(front, null, `rgba(255,244,186,${(0.54 * sin(film * PI)).toFixed(3)})`, 2.2);
   }
 
   // 4. Capillary rim sheen hugging the inner Jianshui clay wall (rx=255, ry=87)
   const rimSeal = easeBetween(0.56, 0.99, film);
   if (rimSeal > 0.01) {
-    oval(0, 0, 255, 87, null, `rgba(255,216,112,${(0.28 * rimSeal).toFixed(3)})`, 3.2);
     for (let k = 0; k < 5; k++) {
       const a0 = k * 1.24 + 0.25 + 0.08 * motion * sin(t * 0.0009 + k * 1.7);
       const gleam = 0.55 + 0.45 * sin(t * 0.0014 * motion + k * 2.1);
@@ -2581,15 +2627,15 @@ function drawDynamicOilFilm(film, t, wild = false, motion = 1) {
 // Precomputed volumetric plume columns spanning the bowl mouth in table space (660x510).
 const STEAM_PLUMES = (() => {
   const r = seeded(887), plumes = [];
-  for (let c = 0; c < 7; c++) {
-    const u = (c - 3) / 3; // [-1, 1] across bowl mouth
+  for (let c = 0; c < 6; c++) {
+    const u = (c - 2.5) / 2.5; // [-1, 1] across bowl mouth
     const baseX = BOWL_X + u * 124 + (r() - 0.5) * 18;
     const baseY = BOWL_Y + 6 - abs(u) * 10 + (r() - 0.5) * 14;
     const puffs = [];
-    for (let p = 0; p < 11; p++) {
+    for (let p = 0; p < 7; p++) {
       puffs.push({
-        offset: (p / 11) + r() * 0.08,
-        r0: 14 + r() * 11,
+        offset: (p / 7) + r() * 0.08,
+        r0: (14 + r() * 11) * 1.14,
         curlFreq: 4.2 + r() * 2.6,
         curlAmp: 12 + r() * 16,
         phase: r() * TAU,
@@ -2635,7 +2681,7 @@ function computeSplashSteamBoost(plates, k4, chiliOn, chiliStart, scallionOn, sc
   return { boost: clamp(boost, 0, 0.58), bursts };
 }
 
-// Pre-baked soft radial steam puff sprite (replaces 77+ per-frame createRadialGradient evaluations).
+// One soft radial texture for the six plume columns and localized steam bursts.
 const steamSprite = bakeSprite(96, 96, ctx => {
   const grd = ctx.createRadialGradient(42.2, 55.2, 0, 48, 48, 48);
   grd.addColorStop(0, 'rgba(255,248,226,1)');
@@ -2646,12 +2692,16 @@ const steamSprite = bakeSprite(96, 96, ctx => {
 });
 
 // Soft layered volumetric radial puffs with sinusoidal curl turbulence (ZERO parallel harp-wire lines).
+// Vapor is diffuse. Accumulate its overlapping puffs at half size, then blend once.
+const vaporLayer=canvas(272,132);
+const vapor=vaporLayer.getContext('2d');
+vapor.setTransform(.5,0,0,.5,-56,0);
 function drawVolumetricSteam(t, film, splashSteamBoost = 0, bursts = [], motion = 1) {
-  const baseAlpha = 0.155;
+  const baseAlpha = 0.17;
   const steamScale = clamp((1 - 0.78 * film) + splashSteamBoost, 0.14, 1.35);
   const riseClamp = 1 - 0.24 * film * clamp(1 - splashSteamBoost * 1.6);
 
-  g.save();
+  vapor.clearRect(112,0,544,264);
   for (const col of STEAM_PLUMES) {
     for (const pf of col.puffs) {
       const life = (pf.offset + t * col.speed * motion) % 1;
@@ -2667,8 +2717,8 @@ function drawVolumetricSteam(t, film, splashSteamBoost = 0, bursts = [], motion 
       const rx = pf.r0 * (0.72 + 1.95 * life);
       const ry = rx * 1.25;
 
-      g.globalAlpha = alpha;
-      g.drawImage(steamSprite, x - rx, y - ry, rx * 2, ry * 2);
+      vapor.globalAlpha = alpha;
+      vapor.drawImage(steamSprite, x - rx, y - ry, rx * 2, ry * 2);
     }
   }
 
@@ -2681,11 +2731,11 @@ function drawVolumetricSteam(t, film, splashSteamBoost = 0, bursts = [], motion 
       const bx = b.x + sin(life * 5.2 + k * 2.1) * (10 + 14 * life);
       const by = b.y - life * (52 + k * 18);
       const r = 12 + life * 24;
-      g.globalAlpha = alpha;
-      g.drawImage(steamSprite, bx - r, by - r * 0.85, r * 2, r * 1.7);
+      vapor.globalAlpha = alpha;
+      vapor.drawImage(steamSprite, bx - r, by - r * 0.85, r * 2, r * 1.7);
     }
   }
-  g.restore();
+  g.drawImage(vaporLayer,112,0,544,264);
 }
 // Irregular feathered crimson-amber chili oil slick with crushed dark chili flakes & toasted sesame seeds.
 function chiliOilPool(ctx, x, y, r, seed = 1) {
@@ -2948,17 +2998,13 @@ for(let [key,fan] of Object.entries(fans)){
  return {j,x,y,turn,dx,dy,angle,s,rx,ry,phase:r()*TAU,speed:1.1+r()*1.1,drag:1.02+r()*.2}
  })
 }
-function drawPiece(id,j,cook,age,wave){
+function drawPiece(id,j,cook,wave){
  switch(id){
  case 3:
  slice(0,0,1,0,1,cook);
  if(cook){
  g.globalAlpha*=cook;
  path('M-43 11Q-38-1-24 1Q-8 3-5 18Q-28 20-43 11',grad(-31,1,-31,18,'#fffae7','#f8d6ad','#e7ac7b'),'#e7b37c',.8);
- if(age<.7)for(let b=0;b<4;b++){
- let u=(age*4.6+b*.37+j*.32)%1,r=.7+(1-u)*2;
- oval(-32+b*21,13-u*29,r,r,'rgba(255,247,195,'+((1-u)*(1-easeBetween(.45,.7,age)))+')')
- }
  }
  break;
  case 6:
@@ -2988,30 +3034,97 @@ function drawPiece(id,j,cook,age,wave){
  case 13:woodEar(j);break
  }
 }
-function drawServing(id,cook=0){
- rng=seeded(740+id);
- if(bundles[id]){
- for(let p of bundles[id])at(p.x,p.y,p.s,p.turn,()=>drawPiece(id,p.j,0,0,0));
- return
+// Sprite coordinates always use logical units. Keep other canvases' brush and PRNG intact.
+function bakeArt(x,y,w,h,draw){
+ const random=rng;
+ const image=bakeSprite(w*2,h*2,ctx=>{
+  ctx.scale(2,2);ctx.translate(-x,-y);draw()
+ });
+ rng=random;
+ return {image,x,y,w,h}
+}
+function blit({image,x,y,w,h},scale=1){
+ g.drawImage(image,x*scale,y*scale,w*scale,h*scale)
+}
+const pieceSpriteCache={},servingSprites={};
+function pieceSprites(id,p){
+ const cache=pieceSpriteCache[id] ??= [];
+ if(cache[p.j])return cache[p.j];
+ // Margins include fine tendrils, curled edges, mushroom caps and petal tips.
+ const w=p.rx+9,h=p.ry+9;
+ const bake=cook=>bakeArt(-w,-h,2*w,2*h,()=>{
+  rng=seeded(740+id);
+  drawPiece(id,p.j,cook,0)
+ });
+ const changes=id===3||id===6||id===7||id===9||id===11;
+ return cache[p.j]={raw:bake(0),cooked:changes?bake(1):null}
+}
+function paintPiece(id,p,cook,age){
+ const {raw,cooked}=pieceSprites(id,p);
+ if(!cooked){
+  // The flower heart opens slightly after landing.
+  blit(raw,id===10&&p.j===12?1+(.11/.35)*cook:1);
+  return
  }
- switch(id){
- case 2:
- if(cook)at(0,0,1,0,()=>{
- g.globalAlpha*=cook;
- oval(0,0,64,28,radial(0,0,64,'#ef692e99','#ed592b77','#ff922000'))
- },.75);
- slice(0,0,.91,-.28,0);break;
- case 4:slice(0,0,.86,.14,2);break;
- case 5:
- oval(0,2,34+cook*9,22+cook*4,'rgba(255,251,229,'+(.31+.65*cook)+')','#ffedbbab',1.5);
- oval(2,0,19,15,radial(-4,-6,19,'#ffe869','#f9a811','#d65c09'),'#dd7f0e',1.2);
- oval(-4,-6,5.5,2.4,'#fffcc2',null,0,-.45);break
+ const alpha=g.globalAlpha;
+ if(cook<=.01)blit(raw);
+ else if(cook>=.99)blit(cooked);
+ else{
+  g.globalAlpha=alpha*(1-cook*.85);blit(raw);
+  g.globalAlpha=alpha*cook;blit(cooked);
+  g.globalAlpha=alpha
+ }
+ if(id===3&&cook>0&&age<.7){
+  const fade=alpha*cook*(1-easeBetween(.45,.7,age));
+  for(let b=0;b<4;b++){
+   const u=(age*4.6+b*.37+p.j*.32)%1,r=.7+(1-u)*2;
+   g.globalAlpha=fade*(1-u);
+   oval(-32+b*21,13-u*29,r,r,'#fff7c3')
+  }
+  g.globalAlpha=alpha
  }
 }
-function drawPlateContents(kind){
- at(0,0,.78,0,()=>{
- for(let {id,x,y,scale} of servings(kind-1,0))at(x,y,scale,0,()=>drawServing(id))
+const yolkSprite=bakeArt(-21,-18,46,36,()=>{
+ oval(2,0,19,15,radial(-4,-6,19,'#ffe869','#f9a811','#d65c09'),'#dd7f0e',1.2);
+ oval(-4,-6,5.5,2.4,'#fffcc2',null,0,-.45)
+});
+function drawEgg(cook){
+ oval(0,2,34+cook*9,22+cook*4,'rgba(255,251,229,'+(.31+.65*cook)+')','#ffedbbab',1.5);
+ blit(yolkSprite)
+}
+function servingSprite(id){
+ return servingSprites[id]??=bakeArt(-64,-40,128,80,()=>{
+  if(id===2)slice(0,0,.91,-.28,0);
+  else if(id===4)slice(0,0,.86,.14,2);
+  else if(id===5)drawEgg(0);
+  else for(const p of bundles[id])at(p.x,p.y,p.s,p.turn,()=>blit(pieceSprites(id,p).raw))
  })
+}
+function drawServing(id,cook=0){
+ if(id===5&&cook>0){drawEgg(cook);return}
+ if(id===2&&cook>0){
+  const alpha=g.globalAlpha;
+  g.globalAlpha=alpha*cook;
+  g.drawImage(immersedHaloAmber,-64,-21,128,42);
+  g.globalAlpha=alpha
+ }
+ blit(servingSprite(id))
+}
+// Keep just the current pair of plates, even if the visitor tries every custom menu.
+const bridgePlateFullCache=[];
+function fullBridgePlate(kind,items){
+ const key=items.map(item=>item.id).join(',');
+ const cached=bridgePlateFullCache[kind];
+ if(cached?.key===key)return cached.art;
+ const art=bakeArt(-44,-22,88,48,()=>{
+  g.drawImage(bridgePlateSprite,-44,-20,88,42);
+  plateShade(0,2,30,11);
+  at(0,0,.78,0,()=>{
+   for(const {id,x,y,scale} of items)at(x,y,scale,0,()=>drawServing(id))
+  })
+ });
+ bridgePlateFullCache[kind]={key,art};
+ return art
 }
 // Project the entire rotated footprint inward, leaving a margin for the meniscus.
 // Solve |k * centre + halfExtents|² = 1 in normalized ellipse coordinates.
@@ -3079,13 +3192,21 @@ function piecePose(item,p,t,cook){
  let sy=p.s*(1-dip*.11+(id===11||id===9 ? .08 : .035)*wave);
  let {w,h}=footprint(p,angle,sx,sy);
  let pos=insideSoup(x,y+dip*(light ? .6 : 2.8),w,h);
- return {...pos,angle,wave,dip,spread,sx,sy}
+ return {...pos,angle,dip,spread,sx,sy}
 }
 // Warm refraction and curved surface glints only. No cast shadows in the liquid.
 const immersedHaloNorm=bakeSprite(96,96,()=>{oval(48,48,48,48,radial(48,48,48,'#fff5a900','#ffe37820','#ffef992e','#fffac200'))});
 const immersedHaloAmber=bakeSprite(96,96,()=>{oval(48,48,48,48,radial(48,48,48,'#fff5a900','#e4771e63','#ffef992e','#fffac200'))});
 const immersedDipSprite=bakeSprite(96,96,()=>{oval(48,48,46,38,radial(48,51.6,43.6,'#ffc149cc','#ffbb3e85','#ffd46900'))});
-function immersed(rx,ry,depth,wet,draw,amber=false){
+function drawGlints(rx,ry){
+ let sw=min(1.45,rx*.07);
+ arc(0,1,rx,ry,.49,1.44,'#fff3bfad',sw);
+ arc(0,1,rx,ry,3.26,4.22,'#fff7c7ba',sw);
+ arc(0,1,rx,ry,4.32,4.69,'#fffde1ad',sw*.8);
+ arc(0,1,rx,ry,5.47,6.08,'#ffed9f9e',sw*.8);
+}
+const glintSprites=new Map();
+function immersed(rx,ry,depth,wet,draw,amber=false,cacheGlints=false){
  if(wet>.01){
  g.save();g.globalAlpha*=wet;
  const hr=rx*1.38,hry=ry*1.38;
@@ -3101,53 +3222,79 @@ function immersed(rx,ry,depth,wet,draw,amber=false){
  }
  if(wet>.01){
  g.save();g.globalAlpha*=wet;
- let sw=min(1.45,rx*.07);
- arc(0,1,rx,ry,.49,1.44,'#fff3bfad',sw);
- arc(0,1,rx,ry,3.26,4.22,'#fff7c7ba',sw);
- arc(0,1,rx,ry,4.32,4.69,'#fffde1ad',sw*.8);
- arc(0,1,rx,ry,5.47,6.08,'#ffed9f9e',sw*.8);
+ if(cacheGlints){
+  const key=rx+','+ry;
+  if(!glintSprites.has(key)){
+   const w=Math.ceil(rx)+3,h=Math.ceil(ry)+3;
+   glintSprites.set(key,bakeArt(-w,1-h,2*w,2*h,()=>drawGlints(rx,ry)))
+  }
+  blit(glintSprites.get(key))
+ }else drawGlints(rx,ry);
  g.restore()
  }
 }
+const settledServings={};
 function inBroth(item,t,draw){
  let {id,tx,ty,rx,ry,depth,landAge}=item;
  let pulse=t*(.0014+(id%5)*.00023)+id*1.71,buoy=reduce?0:easeBetween(0,.25,landAge);
  let amp=(1.8+(id%4)*.45)*buoy,settle=sin(clamp(landAge/.23)*PI);
  at(tx+amp*sin(pulse),ty+amp*.56*cos(pulse*1.19)+settle*3,1,buoy*.035*sin(pulse*.84),()=>{
- immersed(rx,ry,depth+settle*.2,easeBetween(0,.09,landAge),draw)
+ if(id&&landAge>=.59){
+  const w=Math.ceil(rx*1.38)+5,h=Math.ceil(ry*1.92)+4;
+  blit(settledServings[id]??=bakeArt(-w,-h,w*2,h*2,()=>immersed(rx,ry,depth,1,draw)))
+ }else immersed(rx,ry,depth+settle*.2,easeBetween(0,.09,landAge),draw)
  },1-.09*settle)
+}
+// Once fully wetted, the dip, meniscus and piece move together under piecePose.
+function settledPiece(id,p,depth){
+ const sprites=pieceSprites(id,p);
+ if(sprites.settled)return sprites.settled;
+ const rx=p.rx*.94,ry=p.ry*.92;
+ const w=Math.ceil(rx*1.38)+4,h=Math.ceil(ry*1.92)+5;
+ return sprites.settled=bakeArt(-w,-h,w*2,h*2,()=>{
+  immersed(rx,ry,depth,1,()=>paintPiece(id,p,1,1),id===12)
+ })
 }
 function drawLanded(item,t){
  let {id,tx,ty,rx,depth,landAge}=item;
  let cook=easeBetween(0,id===6 ? .23 : id===9 ? .32 : id===7||id===11 ? 1.1 : .59,landAge);
  if(!bundles[id])inBroth(item,t,()=>drawServing(id,cook));
  else{
- rng=seeded(740+id);
  for(let p of bundles[id]){
- let {x,y,angle,wave,dip,spread,sx,sy}=piecePose(item,p,t,cook);
+ let {x,y,angle,dip,spread,sx,sy}=piecePose(item,p,t,cook);
  at(x,y,sx,angle,()=>{
- immersed(p.rx*.94,p.ry*.92,depth+dip*.2,spread,()=>drawPiece(id,p.j,cook,landAge,wave),id===12)
+ if(spread>=.99&&cook>=.99&&(id!==3||landAge>=.7))blit(settledPiece(id,p,depth));
+ else immersed(p.rx*.94,p.ry*.92,depth+dip*.2,spread,()=>paintPiece(id,p,cook,landAge),id===12,true)
  },sy)
  }
  }
  if(landAge>0&&landAge<.4)drawSplash(tx,ty,landAge/.4,id===10 ? .64 : 1,rx*.85)
 }
+const bambooRailSprite=bakeArt(194,322,438,146,drawFrontBambooRail);
+const fallingPlateSprite=bakeArt(-50,-22,100,46,()=>{
+ path('M-46 0Q-36 19 0 20Q36 19 46 0Z',grad(-46,0,46,0,'#cab793','#fff7e3','#d6c6a8','#988363'),'#725e41',1.1);
+ oval(0,0,46,18,grad(-22,-14,5,18,'#fffefa','#f5ecd9','#fffdf3'),'#c29451',1.25);
+ oval(0,0,40,15,grad(0,-15,0,14,'#d2c2a4','#f5ecda','#fff9e9'),'#355b67',1.25);
+ oval(0,0,36,12,null,'#b68b4b8a',.7);
+ rimFlowers(43,16.5,12);
+});
+const plateShadeSprite=bakeSprite(80,36,()=>plateShade(40,18,40,18));
 function drawFallingPlate(items,k){
  if(!items.length)return;
  let last=items[items.length-1].t0;
  let {cx,cy,sc,ang,alpha}=platePose(k,last);
  if(alpha>0)at(cx,cy,sc,ang,()=>{
  g.globalAlpha*=alpha;
- path('M-46 0Q-36 19 0 20Q36 19 46 0Z',grad(-46,0,46,0,'#cab793','#fff7e3','#d6c6a8','#988363'),'#725e41',1.1);
- oval(0,0,46,18,grad(-22,-14,5,18,'#fffefa','#f5ecd9','#fffdf3'),'#c29451',1.25);
- oval(0,0,40,15,grad(0,-15,0,14,'#d2c2a4','#f5ecda','#fff9e9'),'#355b67',1.25);
- oval(0,0,36,12,null,'#b68b4b8a',.7);
- rimFlowers(43,16.5,12);
+ blit(fallingPlateSprite);
  for(let {id,x,y,t0,scale} of items){
  if(k>=t0)continue;
  let slide=easeBetween(t0-.14,t0,k);
  let creep=6*easeBetween(0,.58,k);
- at((x-creep)*(1-slide)-46*slide,y*(1-slide),scale,0,()=>{if(slide<.5)plateShade(0,2,39*(1-slide*2),17);drawServing(id)})
+ at((x-creep)*(1-slide)-46*slide,y*(1-slide),scale,0,()=>{
+  const radius=39*(1-slide*2);
+  if(radius>0)g.drawImage(plateShadeSprite,-radius,-15,2*radius,34);
+  drawServing(id)
+ })
  }
  });
  // Freeze launch coordinates at departure. The plate may move independently thereafter.
@@ -3166,17 +3313,26 @@ function noodlePose(k){
  return {x:NOODLE_X+12*tip,y:NOODLE_Y-5*tip,angle:.18*tip}
 }
 const crossingEndX=BOWL_X+20,crossingEndY=BOWL_Y+15;
-function drawCrossing(k,thick,mixed){
- let bowl=noodlePose(k);
- let x0=bowl.x+32*cos(bowl.angle)+11*sin(bowl.angle),y0=bowl.y+32*sin(bowl.angle)-11*cos(bowl.angle);
- let x1=BOWL_X-48,y1=BOWL_Y-18,span=x1-x0,rise=76;
- // Both the balustrades and noodles follow exactly this crown, including the rim-to-rim slope.
- let crest=u=>-9-4*rise*u*(1-u);
- let deck=(dy=0)=>'M0 '+(crest(0)+dy)+' Q105 '+(-9-2*rise+dy)+' 210 '+(crest(1)+dy);
- function drawCrossingBridge(alpha){
- if(alpha<=0)return;
- g.save();g.globalAlpha*=alpha;
- // A caustic on the broth and two wisps of porcelain-coloured mist at the springings.
+function bridgePose(k){
+ const bowl=noodlePose(k);
+ const x0=bowl.x+32*cos(bowl.angle)+11*sin(bowl.angle),y0=bowl.y+32*sin(bowl.angle)-11*cos(bowl.angle);
+ const x1=BOWL_X-48,y1=BOWL_Y-18;
+ return {bowl,x0,y0,x1,y1,span:x1-x0}
+}
+// Undo the full-tilt shear for the soft reflections so they lie level on the broth.
+function bridgeReflections(foreground){
+ const {x0,y0,x1,y1,span}=bridgePose(.3);
+ g.save();
+ g.transform(210/span,(y0-y1)/span,0,1,0,0);
+ g.translate(-x0,-y0);
+ if(foreground){
+  for(let [x,y] of [[x0,y0],[x1,y1]])at(x,y,.95,0,()=>{
+ oval(0,0,35,35,radial(0,0,35,'#ffefc7b8','#ffeccf52','#fff0ce00'));
+ arc(1,0,22,12,.2,2.25,'#fffdeaab',1.8);
+ arc(-3,3,31,18,.65,2.82,'#ffe99f94',1.25)
+ },.42);
+ }else{
+  // A caustic on the broth and two wisps of porcelain-coloured mist at the springings.
  at(x1-35,y1+16,1,0,()=>oval(0,0,105,105,radial(0,0,105,'#ffdf7e92','#ffd6643b','#ffe88c00')),.31);
  for(let [x,y] of [[x0,y0],[x1,y1]]){
  at(x,y-2,1,0,()=>{
@@ -3184,7 +3340,13 @@ function drawCrossing(k,thick,mixed){
  for(let j=0;j<3;j++)arc(0,1,15+9*j,5+3*j,.37,2.84,'#fff9ca82',.95)
  },.63)
  }
- g.transform(span/210,(y1-y0)/210,0,1,x0,y0);
+ }
+ g.restore()
+}
+const bridgeRise=76,crest=u=>-9-4*bridgeRise*u*(1-u);
+const crossingBridgeSprite=bakeArt(-48,-130,336,204,()=>{
+ bridgeReflections(false);
+ let deck=(dy=0)=>'M0 '+(crest(0)+dy)+' Q105 '+(-9-2*bridgeRise+dy)+' 210 '+(crest(1)+dy);
  let gold=grad(0,0,210,0,'#b77931','#ffed9d','#ce8d34','#fff5b5','#daa245','#fff0ad','#ac6c22');
  let arch='M30 0 C43 -81 167 -81 180 0';
  let wall=new Path2D(deck()+' L210 0H180 C167 -81 43 -81 30 0H0Z');
@@ -3234,17 +3396,19 @@ function drawCrossing(k,thick,mixed){
  line(x-1.45,y-29,x+1.45,y-29,'#ffdf76',1.25)
  }else oval(x,y-22,1.85,1.85,'#fff2b4','#cc8e2d',.65)
  }
- g.restore();
- g.save();g.globalAlpha*=alpha;
- for(let [x,y] of [[x0,y0],[x1,y1]])at(x,y,.95,0,()=>{
- oval(0,0,35,35,radial(0,0,35,'#ffefc7b8','#ffeccf52','#fff0ce00'));
- arc(1,0,22,12,.2,2.25,'#fffdeaab',1.8);
- arc(-3,3,31,18,.65,2.82,'#ffe99f94',1.25)
- },.42);
- g.restore()
+ bridgeReflections(true)
+});
+function drawCrossing(k,thick,mixed){
+ const {bowl,x0,y0,x1,y1,span}=bridgePose(k);
+ const alpha=easeBetween(0,.16,k)*(1-easeBetween(.59,.78,k));
+ if(alpha>0){
+  g.save();g.globalAlpha*=alpha;
+  g.transform(span/210,(y1-y0)/210,0,1,x0,y0);
+  blit(crossingBridgeSprite);
+  g.restore()
  }
- drawCrossingBridge(easeBetween(0,.16,k)*(1-easeBetween(.59,.78,k)));
  if(k<.065||k>.75)return;
+ const silk=grad(x0,y0,x1,y1,'#ffe9b9','#fffdf4','#fff9e9','#ffedc5');
  // Advance the head, then the tail of each strand. The lead-in and cascade match deck tangents.
  let count=mixed?6:thick?4:6;
  for(let j=0;j<count;j++){
@@ -3253,7 +3417,7 @@ function drawCrossing(k,thick,mixed){
  if(head<=tail)continue;
  let curve=new Path2D(),offset=mixed?-14+f*14:-10.2+f*10;
  let joinY=y0+crest(0)+offset,endY=y1+crest(1)+offset;
- let slope0=(y1-y0-4*rise)/span,slope1=(y1-y0+4*rise)/span;
+ let slope0=(y1-y0-4*bridgeRise)/span,slope1=(y1-y0+4*bridgeRise)/span;
  let bez=(a,b,c,d,u)=>a*(1-u)**3+3*b*u*(1-u)**2+3*c*u*u*(1-u)+d*u**3;
  function strandPoint(u){
  if(u<.12){
@@ -3268,11 +3432,23 @@ function drawCrossing(k,thick,mixed){
  return [bez(x1,x1+20,crossingEndX-15+12*f,crossingEndX-10+20*f,v),bez(endY,endY+20*slope1,crossingEndY-29,crossingEndY-4+6*f,v)]
  }
  curve.moveTo(...strandPoint(tail));
- for(let i=1;i<=94;i++)curve.lineTo(...strandPoint(tail+(head-tail)*i/94));
+ for(let i=1;i<=36;i++)curve.lineTo(...strandPoint(tail+(head-tail)*i/36));
  path(curve,null,'#a47336b0',sw+1.05);
- path(curve,null,grad(x0,y0,x1,y1,'#ffe9b9','#fffdf4','#fff9e9','#ffedc5'),sw);
+ path(curve,null,silk,sw);
  path(curve,null,'#fffffff0',sw*.36)
  }
+}
+// Only the strands and beads deform. Slide the two lacquered handles as rigid
+// bodies on opposite sides of the bundle and leave the bow wave at the surface.
+const liftWaveSprite=bakeArt(-100,-8,190,68,drawLiftWave);
+const tableChops=[];
+function drawTableChop(index,x,y,angle,length){
+ const art=tableChops[index]??=bakeArt(-10,-80,516,96,()=>chop(0,0,angle,length));
+ g.drawImage(art.image,x+art.x,y+art.y,art.w,art.h)
+}
+function liftedPose(thick,mixed){
+ const mode=noodleMode(thick,mixed);
+ return liftedChopsticksSprites[mode]??=bakeArt(-122,-274,548,348,()=>lift(thick,1,mixed))
 }
 // Lift the pinch point, keeping each wet lower end anchored to the new coil.
 function drawRitualLift(k,thick,mixed){
@@ -3281,7 +3457,8 @@ function drawRitualLift(k,thick,mixed){
  let alpha=easeBetween(.675,.745,k);
  at(crossingEndX+6,crossingEndY-11,.56,0,()=>{
  g.globalAlpha*=alpha;
- lift(thick,up,mixed)
+ if(up<.995)lift(thick,up,mixed);
+ else blit(liftedPose(thick,mixed))
  })
 }
 
@@ -3294,6 +3471,32 @@ const bridgePlateSprite=bakeSprite(176,84,()=>{
 });
 const soupClipPath=(()=>{const p=new Path2D();p.ellipse(0,0,256,88,0,0,TAU);return p})();
 const noodleRimPath=(()=>{const p=new Path2D();p.ellipse(0,-1,55,22,0,0,TAU);return p})();
+const noodleBowlBaseSprite=bakeArt(-72,-28,148,88,()=>{
+ oval(2,36,68,20,'#07040378');
+ path('M-64 0C-60 36-35 50 0 52C35 50 60 36 64 0Z',grad(-64,0,64,0,'#b9ae9a','#f5efe0','#d7cbb6','#948874'),'#574b3d',1.5);
+ oval(0,0,64,24,'#fcf7ea','#8d785e',1.6);oval(0,0,58,20,'#e9e0cc','#395c64',1.5);
+});
+const noodleCoilSprites={},inSoupCoilSprites={},liftedChopsticksSprites={};
+function noodleMode(thick,mixed){return mixed?'mixed':thick?'thick':'fine'}
+function drawNoodleBowl(rem,thick,mixed){
+ blit(noodleBowlBaseSprite);
+ if(rem<=0||!(chosen.has(0)||chosen.has(1)))return;
+ const mode=noodleMode(thick,mixed);
+ const mound=noodleCoilSprites[mode]??=bakeArt(-54,-28,108,56,()=>{
+  g.clip(noodleRimPath);
+  coil(0,3,.66,thick,false,mixed)
+ });
+ if(rem>=.999){blit(mound);return}
+ g.save();g.clip(noodleRimPath);
+ g.translate(14*(1-rem),3*(1-sqrt(rem)));
+ blit(mound,sqrt(rem));
+ g.restore()
+}
+function drawSoupCoil(amount,thick,mixed){
+ const mode=noodleMode(thick,mixed);
+ const coilArt=inSoupCoilSprites[mode]??=bakeArt(-80,-44,160,88,()=>coil(0,0,.99,thick,true,mixed));
+ blit(coilArt,sqrt(amount))
+}
 const CHILI_POOLS=[[0,-76,22,14],[1,-34,34,11],[2,14,28,16],[3,-114,8,9],[4,46,12,13],[5,98,26,10],[6,-16,46,8],[7,128,8,11]];
 let chiliSprites=null,scallionSprite=null,lastTempStr='';
 function ensureSpiceSprites(){
@@ -3304,7 +3507,7 @@ function ensureSpiceSprites(){
   scallionSprite=bakeSprite(48,36,ctx=>{ctx.scale(3,3);scallionRing(ctx,8,6,1,0)})
  }
 }
-function drawBridgeDish(i,d,progress,active,hovered,t){
+function drawBridgeDish(i,d,progress,active,hovered,t,items){
  // Station 3 (index 3) is the left noodle bowl, drawn separately. Only draw i=0,1,2 on bridge deck!
  if(i>2)return;
  const empty=progress>0,done=progress>=.85;
@@ -3320,8 +3523,8 @@ function drawBridgeDish(i,d,progress,active,hovered,t){
  if(!empty){oval(0,1,23,9,radial(-4,-3,22,'#fff09b','#f2ae29','#b3660f'));arc(-3,-1,16,5,3.3,5.5,'#fffad2aa',1.2)}
  else oval(0,2,22,8,'#5f3a15')
  }else{
- g.drawImage(bridgePlateSprite,-44,-20,88,42);
- if(!empty){plateShade(0,2,30,11);drawPlateContents(i)}
+ if(empty)g.drawImage(bridgePlateSprite,-44,-20,88,42);
+ else blit(fullBridgePlate(i,items))
  }
  stepBadge(i,-31,-13,done,active)
  })
@@ -3356,6 +3559,40 @@ function cycleBadges(progress){
   s.className=done?'done':mask===(1<<i)-1?'on':''
  })
 }
+// Only settled food and oil drift at the ambient cadence. New arrivals,
+// ripples, the advancing oil front and crossing noodles stay at full speed.
+const brothLayer=canvas(1,1);
+let brothTime=-Infinity,brothMenu='',brothWidth=0;
+function drawBroth(plates,film,t,motion){
+ const landed=plates.flat().filter(item=>item.landAge>=0&&item.id!==10);
+ let count=0;
+ while(count<landed.length&&landed[count].landAge>=1.2)count++;
+ if(!count){
+  drawDynamicOilFilm(film,t,chosenSoup===1,motion)
+ }else{
+  // Align the reusable crop to backing pixels to avoid an extra resampling pass.
+  const {a,d,e,f}=g.getTransform();
+  const x=Math.floor(e-a*256)-1,y=Math.floor(f-d*88)-1;
+  const key=chosenSoup+':'+layoutKey+':'+count;
+  if(brothWidth!==pot.width){
+   brothWidth=pot.width;
+   brothLayer.width=Math.ceil(512*a)+4;brothLayer.height=Math.ceil(176*d)+4;
+   brothTime=-Infinity
+  }
+  if(brothMenu!==key||t<brothTime||t-brothTime>=30){
+   const target=g;
+   setup(brothLayer.getContext('2d'));
+   g.resetTransform();g.clearRect(0,0,brothLayer.width,brothLayer.height);
+   g.setTransform(a,0,0,d,e-x,f-y);
+   drawDynamicOilFilm(film,t,chosenSoup===1,motion);
+   for(let i=0;i<count;i++)drawLanded(landed[i],t);
+   g=target;
+   brothMenu=key;brothTime=t
+  }
+  g.save();g.resetTransform();g.drawImage(brothLayer,x,y);g.restore()
+ }
+ for(let i=count;i<landed.length;i++)drawLanded(landed[i],t)
+}
 function paintPot(t,force=false){
  if(reduce)t=0;
 
@@ -3379,21 +3616,14 @@ function paintPot(t,force=false){
  const tempStr=shownTemp.toFixed(1);
  if(tempStr!==lastTempStr){lastTempStr=tempStr;$('#temp').textContent=tempStr}
  if(!visiblePot&&!force)return;
- setup(pot.getContext('2d'));g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,pot.width,pot.height);g.drawImage(base,0,0);g.scale(2,2);
+ setup(pot.getContext('2d'));g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,pot.width,pot.height);g.drawImage(base,0,0);g.scale(pot.width/660,pot.height/510);
  let noodle=noodlePose(k4);
  at(noodle.x,noodle.y,.76,noodle.angle,()=>{
  if(next===3||hoverDish===3){
  let pulse=next===3?(.5+.35*sin(t*.006)):.85;
  oval(0,12,72,36,null,'rgba(248,205,121,'+pulse+')',hoverDish===3?2.8:2)
  }
- oval(2,36,68,20,'#07040378');
- path('M-64 0C-60 36-35 50 0 52C35 50 60 36 64 0Z',grad(-64,0,64,0,'#b9ae9a','#f5efe0','#d7cbb6','#948874'),'#574b3d',1.5);
- oval(0,0,64,24,'#fcf7ea','#8d785e',1.6);oval(0,0,58,20,'#e9e0cc','#395c64',1.5);
- // Clip silky noodles cleanly INSIDE the bowl cavity so they never overflow awkwardly!
- g.save();g.clip(noodleRimPath);
- let rem=1-easeBetween(.24,.53,k4);
- g.translate(14*(1-rem),0);
- if(rem>0&&(chosen.has(0)||chosen.has(1)))coil(0,3,.66*sqrt(rem),thickNoodle,false,mixed);g.restore();
+ drawNoodleBowl(1-easeBetween(.24,.53,k4),thickNoodle,mixed);
  // Step ④ badge on left noodle bowl
  stepBadge(3,-50,-20,k4>=.85,next===3,.76);
  });
@@ -3411,20 +3641,15 @@ function paintPot(t,force=false){
  at(BOWL_X,BOWL_Y,BOWL_S,0,()=>{
  // Pass 1. Only the liquid, landed food and surface disturbances are clipped to the bowl.
  g.save();g.clip(soupClipPath);
- drawDynamicOilFilm(film, t, chosenSoup === 1, motion);
+ drawBroth(plates,film,t,motion);
  oilImpact(k1);
- let petals;
- for(let items of plates)for(let item of items){
- if(item.landAge<0)continue;
- if(item.id===10)petals=item;
- else drawLanded(item,t)
- }
+ const petals=plates[1].find(item=>item.id===10&&item.landAge>=0);
  if(k4>.425){
  let amount=easeBetween(.425,.736,k4);
  let tx=(crossingEndX-BOWL_X)/BOWL_S,ty=(crossingEndY-BOWL_Y)/BOWL_S;
  at(tx,ty,1,0,()=>{
  g.globalAlpha*=amount;
- inBroth({id:0,tx:0,ty:0,rx:70,ry:30,depth:.49,landAge:1},t,()=>coil(0,0,.99*sqrt(amount),thickNoodle,true,mixed))
+ inBroth({id:0,tx:0,ty:0,rx:70,ry:30,depth:.49,landAge:1},t,()=>drawSoupCoil(amount,thickNoodle,mixed))
  });
  for(let start of [.425,.494,.57,.67,.77])drawSplash(tx,ty,(k4-start)/.16,1.12)
  }
@@ -3462,9 +3687,9 @@ function paintPot(t,force=false){
  drawRitualLift(k4,thickNoodle,mixed)
  }
  // 1. Draw the 3 spacious porcelain dishes cleanly seated INSIDE the bamboo bridge deck
- dishSpots.forEach((d,i)=>drawBridgeDish(i,d,progress[i],i===next,hoverDish===i,t));
+ dishSpots.forEach((d,i)=>drawBridgeDish(i,d,progress[i],i===next,hoverDish===i,t,plates[i-1]));
  // 2. Draw FRONT bamboo handrail & posts AFTER the dishes -> proper 2.5D depth occlusion!
- drawFrontBambooRail();
+ blit(bambooRailSprite);
  // 3. Draw floating label pill cleanly on top of the front rail only for active/hovered dish
  dishSpots.forEach((d,i)=>{
   if(i<3&&i===label)dishLabel(d.label,d.x,d.y+24+labelSize*.82)
@@ -4628,7 +4853,7 @@ const watch=new IntersectionObserver(entries=>{
 [stage,pot,model,poster].forEach(el=>watch.observe(el));
 function resumeView(){
  const paused=document.hidden||drawer.open;
- $('.lantern-motes')?.classList.toggle('is-active',currentPage===2&&!paused);
+ ritualMotes?.classList.toggle('is-active',currentPage===2&&!paused);
  cancelAnimationFrame(frameId);frameId=0;lastView=0;
  if(paused){storyboardPlayer.pause();movie.pause();return}
  if(currentPage===2)invalidatePot();
@@ -4650,6 +4875,7 @@ if(FIELD_DATA){
  host.innerHTML=seeds.map(([x,y,s,dur,del,dx,op])=>'<i class="lantern-mote" style="--x:'+x+'%;--y:'+y+'%;--s:'+s+'px;--dur:'+dur+'s;--del:'+del+'s;--dx:'+dx+'px;--op:'+op+'"></i>').join('');
  sec.prepend(host);
 })();
+const ritualMotes=$('.lantern-motes');
 document.addEventListener('keydown',e=>{
  if(e.defaultPrevented||e.isComposing||e.repeat||e.ctrlKey||e.metaKey||e.altKey||drawer.open||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)||e.target.isContentEditable)return;
  const k=e.key.toLowerCase();
@@ -4677,9 +4903,11 @@ function frame(t){
  frameId=0;
  if(document.hidden||drawer.open||paintId)return;
  // The controls can still be visible below the canvas on narrow screens.
- const active=phase>0&&lastPot<started[phase]+ritualMs[phase];
- const animating=!reduce&&((visiblePot&&t<ambientUntil)||(visibleStage&&active));
- if((visiblePot||visibleStage)&&(lastPot<0||(animating&&t-lastPot>=14))){
+ const active=(phase>0&&lastPot<started[phase]+ritualMs[phase])||
+  (chiliOn&&lastPot<chiliStart+800)||(scallionOn&&lastPot<scallionStart+800);
+ const animating=!reduce&&((visiblePot&&t<ambientUntil)||((visiblePot||visibleStage)&&active));
+ if(!animating&&currentPage===2)ritualMotes?.classList.remove('is-active');
+ if((visiblePot||visibleStage)&&(lastPot<0||(animating&&t-lastPot>=(active?14:30)))){
   paintPot(t);lastPot=t
  }
  if(visibleModel&&(dirty||(!drag&&(auto||orbiting())&&t-lastView>=15))){
@@ -4695,7 +4923,7 @@ function schedulePaint(){
   paintId=0;
   switch(currentPage){
    case 0:renderHero();break;
-   case 2:sizeLabels();paintPot(performance.now(),true);invalidatePot();break;
+   case 2:sizePot();sizeLabels();paintPot(performance.now(),true);invalidatePot();break;
    case 3:sizeModel();renderModel(!auto);if(auto)wake();break;
    case 5:if(!poster.hidden)storyboardPlayer.draw();break;
    case 7:drawCard();break
@@ -4711,7 +4939,7 @@ function prepareCatalog(){
  pages.forEach(page=>page.style.zoom='1');
  const heights=pages.map(page=>page.offsetHeight);
  pages.forEach((page,i)=>page.style.zoom=String(min(.86,708/heights[i])));
- renderHero();sizeLabels();paintPot(performance.now(),true);sizeModel();renderModel(true);
+ renderHero();sizePot();sizeLabels();paintPot(performance.now(),true);sizeModel();renderModel(true);
  storyboardPlayer.draw();drawCard()
 }
 addEventListener('beforeprint',prepareCatalog);
