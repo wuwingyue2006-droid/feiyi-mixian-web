@@ -46,7 +46,7 @@ strong,b{font-weight:600}
 .seal{display:inline-grid;place-items:center;writing-mode:vertical-rl;letter-spacing:.16em;font:17px/1.1 var(--kai);color:#fff0d7;background:var(--red);border:2px solid var(--red);box-shadow:inset 0 0 0 1px #ffdfaf;border-radius:6px 3px 5px 3px;padding:7px 4px;transform:rotate(2deg);white-space:nowrap}
 .seal.outline{color:var(--red);background:none;box-shadow:inset 0 0 0 1px var(--red);border:1px solid var(--red);outline:1px solid var(--red);outline-offset:2px}
 
-header{height:var(--nav);display:flex;align-items:center;justify-content:space-between;padding:0 4.5vw;position:sticky;top:0;background:rgba(247,243,236,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid #89603835;z-index:20;gap:16px}
+header{height:var(--nav);display:flex;align-items:center;justify-content:space-between;padding:0 4.5vw;position:sticky;top:0;background:rgba(247,243,236,.96);border-bottom:1px solid #89603835;z-index:20;gap:16px}
 .logo{width:43px;height:43px;color:var(--red)}
 .brand{font:600 22px var(--serif);white-space:nowrap;letter-spacing:.06em;gap:10px}
 .brand span{font:15px var(--serif);letter-spacing:.06em}
@@ -62,15 +62,16 @@ header .btn{min-height:39px;font-size:13px;padding:8px 16px;gap:9px}
 #menu{display:none}
 
 #intro{position:relative;isolation:isolate;overflow:hidden;height:clamp(642px,51vw,860px);background:var(--paper)}
-.paper{position:absolute;inset:0;background-image:var(--grain);pointer-events:none;opacity:.13;mix-blend-mode:multiply;z-index:3}
+.paper{position:absolute;inset:0;background-image:var(--grain);pointer-events:none;opacity:.075;z-index:0}
 .vista{position:absolute;inset:0;z-index:-2;overflow:hidden}
 .vista canvas{position:absolute;max-width:none;right:0;top:50%;transform:translateY(-50%);height:100%;width:100%}
 .mist{position:absolute;inset:0;width:100%;height:100%;color:#b78b50;opacity:.58;z-index:-1;pointer-events:none}
 .steam{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-.steam path{stroke:#fff9e9;fill:none;stroke-linecap:round;animation:vapor 6.6s ease-in-out infinite;stroke-dasharray:109 420;filter:blur(5px);opacity:0}
+.steam path{stroke:rgba(255,249,233,.48);fill:none;stroke-linecap:round;animation:vapor 6.6s ease-in-out infinite;stroke-dasharray:109 420;opacity:0}
+#intro:not(.active) .steam path{animation-play-state:paused}
 .steam path:nth-child(even){animation-duration:5.4s}
 @keyframes vapor{0%{stroke-dashoffset:115;opacity:0}
-38%{opacity:.49}
+38%{opacity:.46}
 100%{opacity:0;stroke-dashoffset:-370}
 }
 
@@ -87,7 +88,7 @@ header .btn{min-height:39px;font-size:13px;padding:8px 16px;gap:9px}
 .actions{display:flex;gap:clamp(18px,2.1vw,34px);align-items:center}
 .actions .btn{padding:16px 24px;gap:20px;font-size:15px}
 .actions .link{border-bottom:1px solid #aa8e6c;min-height:38px;gap:8px}
-.folio{position:absolute;left:8.3%;right:6%;bottom:5.2%;font-size:13px;letter-spacing:.11em;color:#5e4f41}
+.folio{position:absolute;left:8.3%;right:6%;bottom:5.2%;z-index:2;font-size:13px;letter-spacing:.11em;color:#5e4f41}
 .folio .i{color:var(--red);width:25px;height:25px}
 .folio span{display:flex;align-items:center;gap:10px}
 .down{transition:color .22s;position:absolute;left:50%;transform:translateX(-50%);font-size:13px;letter-spacing:.12em;color:#614729;line-height:32px}
@@ -147,7 +148,7 @@ section:not(#intro){padding:clamp(42px,4vw,66px) 0 54px}
 .meter div{height:100%;width:0;background:var(--red);transition:width .35s}
 
 #ritual{background:radial-gradient(ellipse at 32% 46%,#4c2e20 0%,#261914 54%,#16100d 100%);color:#faefd9;position:relative;isolation:isolate;overflow:hidden}
-#ritual .paper{opacity:.09;mix-blend-mode:screen}
+#ritual .paper{opacity:.04}
 #ritual .band{opacity:.42;filter:brightness(1.75)}
 #ritual .band.top{top:0;bottom:auto}
 #ritual:before,#ritual:after{content:"";position:absolute;inset-inline:3%;height:5px;border-block:1px solid #c599583d;background:linear-gradient(90deg,transparent,#e4be7a,transparent) center/100% 1px no-repeat}
@@ -163,7 +164,7 @@ section:not(#intro){padding:clamp(42px,4vw,66px) 0 54px}
 .scene:after{bottom:8px;right:8px;border-left:0;border-top:0}
 .scene canvas{width:100%;display:block;touch-action:manipulation}
 .hud-bar{position:absolute;top:20px;left:26px;right:26px;display:flex;align-items:flex-start;justify-content:space-between;pointer-events:none;z-index:2;gap:12px}
-.temperature{font:38px Georgia;color:#f5cd89;line-height:1.02;background:#19110dc7;border:1px solid #d4a65e4a;padding:9px 15px 10px;border-radius:4px;backdrop-filter:blur(4px)}
+.temperature{font:38px Georgia;color:#f5cd89;line-height:1.02;background:#19110de8;border:1px solid #d4a65e4a;padding:9px 15px 10px;border-radius:4px}
 .temperature small{display:block;font:11px var(--sans);letter-spacing:.14em;color:#cfb693;margin-bottom:4px}
 .temperature sup{font:500 .51em Georgia,var(--serif);vertical-align:.64em;letter-spacing:.02em;color:#f4d7a5}
 .stage-pill{font-size:12px;letter-spacing:.1em;color:#f5d59c;background:#1c130fd4;border:1px solid #d4a65e55;padding:7px 13px;border-radius:99px;display:inline-flex;align-items:center;gap:8px}
@@ -226,7 +227,7 @@ section:not(#intro){padding:clamp(42px,4vw,66px) 0 54px}
 .tools{position:absolute;bottom:16px;left:0;width:100%;justify-content:center;gap:7px}
 .tools button,.hot{background:#fffcf4ed;box-shadow:0 2px 6px #44271115;border:1px solid #d1c0a8;min-width:40px;height:39px;border-radius:4px;font-size:13px;padding:0 11px}
 .tools button[aria-pressed=true],.tools button:hover{background:var(--blue);color:white}
-.hot{background:var(--red);color:white;border:2px solid #fff2d4;border-radius:50%;min-width:30px;height:30px;padding:0;position:absolute;transform:translate(-50%,-50%);font-family:Georgia;box-shadow:0 0 0 5px #b5402540}
+.hot{background:var(--red);color:white;border:2px solid #fff2d4;border-radius:50%;min-width:30px;height:30px;padding:0;position:absolute;left:0;top:0;transform:translate(-50%,-50%);font-family:Georgia;box-shadow:0 0 0 5px #b5402540;transition:background-color .22s,color .22s,border-color .22s,box-shadow .22s,opacity .22s}
 .hot[aria-pressed=true]{background:var(--jade);box-shadow:0 0 0 5px #40645640}
 .hot.back{opacity:.38;border-style:dashed;box-shadow:none}
 .hot:not(.back):after{content:"";pointer-events:none;position:absolute;inset:-6px;border-radius:50%;border:1.5px solid #d5a356;animation:beacon 2.2s ease-out infinite}
@@ -400,7 +401,7 @@ dialog ul{padding-left:18px}
 .lantern-mote{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle,rgba(248,220,164,.95) 0%,rgba(212,158,76,.22) 60%,transparent 100%);opacity:0;animation:lanternDrift var(--dur) ease-in-out var(--del) infinite paused}
 .lantern-motes.is-active .lantern-mote{animation-play-state:running}
 @keyframes lanternDrift{0%{opacity:0;transform:translate3d(0,16px,0) scale(.75)}22%,78%{opacity:var(--op)}100%{opacity:0;transform:translate3d(var(--dx),-34px,0) scale(1.05)}}
-#museumToast{position:fixed;left:50%;bottom:24px;z-index:900;pointer-events:none;padding:8px 16px;border-radius:999px;font-size:13px;letter-spacing:.06em;white-space:nowrap;color:#F6EFE2;background:rgba(24,19,16,.9);border:1px solid rgba(212,175,106,.42);box-shadow:0 8px 24px rgba(0,0,0,.38);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;transform:translate(-50%,8px);transition:opacity .2s ease,transform .22s ease}
+#museumToast{position:fixed;left:50%;bottom:24px;z-index:900;pointer-events:none;padding:8px 16px;border-radius:999px;font-size:13px;letter-spacing:.06em;white-space:nowrap;color:#F6EFE2;background:rgba(24,19,16,.95);border:1px solid rgba(212,175,106,.42);box-shadow:0 8px 24px rgba(0,0,0,.38);opacity:0;transform:translate(-50%,8px);transition:opacity .2s ease,transform .22s ease}
 #museumToast.is-show{opacity:1;transform:translate(-50%,0)}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.lantern-motes{display:none}#museumToast,#museumToast.is-show{transform:translateX(-50%)}}
 /* 展签、页码和逐厅导览 */
@@ -452,9 +453,10 @@ main.turning .page.active{animation:pageIn .38s cubic-bezier(.22,1,.36,1) both}
 .flip-grid.solutions{grid-template-columns:repeat(4,minmax(0,1fr));--accent:var(--jade);--wash:#dce5dc}
 .flip-grid+h3{margin-top:28px}
 .flip-card{display:grid;perspective:900px;min-width:0}
-.flip-inner{display:grid;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.22,1,.36,1)}
+.flip-inner{display:grid;transform-style:preserve-3d;transition:transform .52s cubic-bezier(.22,1,.36,1)}
+.flip-card:hover .flip-inner,.flip-card.flipped .flip-inner{will-change:transform}
 .flip-card.flipped .flip-inner{transform:rotateY(180deg)}
-.flip-face{grid-area:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;backface-visibility:hidden;border-radius:4px;min-height:166px;border:1px solid #d8c6a9;background:linear-gradient(145deg,#fffcf5,#f5eedf);padding:18px 16px}
+.flip-face{grid-area:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;-webkit-backface-visibility:hidden;backface-visibility:hidden;border-radius:4px;min-height:166px;border:1px solid #d8c6a9;background:linear-gradient(145deg,#fffcf5,#f5eedf);padding:18px 16px}
 .flip-front:before{content:attr(data-no);position:absolute;left:14px;top:11px;font:italic 15px/1 Georgia;color:#876130;border-bottom:1px solid #cfaf7e;padding-bottom:5px}
 .flip-face strong{font:600 17px/1.45 var(--serif);letter-spacing:.035em;text-wrap:balance}
 .flip-front svg{color:var(--accent);width:58px;height:58px}
@@ -1241,7 +1243,8 @@ function path(d,fill,stroke,width=1){
  if(fill){g.fillStyle=fill;g.fill(p)}
  if(stroke){g.strokeStyle=stroke;g.lineWidth=width;g.stroke(p)}
 }
-function oval(x,y,a,b,f,s,w=1,rot=0){let p=new Path2D();p.ellipse(x,y,a,b,rot,0,TAU);path(p,f,s,w)}
+function oval(x,y,a,b,f,s,w=1,rot=0){g.beginPath();g.ellipse(x,y,a,b,rot,0,TAU);if(f){g.fillStyle=f;g.fill()}if(s){g.strokeStyle=s;g.lineWidth=w;g.stroke()}}
+function bakeSprite(w,h,drawFn){const prev=g,c=canvas(w,h);setup(c.getContext('2d'));drawFn(g);g=prev;return c}
 function line(x,y,X,Y,s,w=1){g.beginPath();g.moveTo(x,y);g.lineTo(X,Y);g.strokeStyle=s;g.lineWidth=w;g.stroke()}
 function box(x,y,w,h,f){g.fillStyle=f;g.fillRect(x,y,w,h)}
 function stops(t,c){c.forEach((v,i)=>t.addColorStop(i/(c.length-1),v));return t}
@@ -1253,7 +1256,7 @@ function ink(text,x,y,size,c,align='center',font='"STKaiti","KaiTi","Songti SC",
 function setup(ctx){g=ctx;g.lineJoin='round';g.lineCap='round'}
 const texture=canvas(192,192);
 setup(texture.getContext('2d'));let pixels=g.createImageData(192,192);
-for(let i=0;i<pixels.data.length;i+=4){let n=rng()*205;pixels.data.set([n,n*.9,n*.8,rng()*100],i)}
+for(let d=pixels.data,i=0;i<d.length;i+=4){let n=rng()*205;d[i]=n;d[i+1]=n*.9;d[i+2]=n*.8;d[i+3]=rng()*100}
 g.putImageData(pixels,0,0);
 document.documentElement.style.setProperty('--grain','url('+texture.toDataURL()+')');
 function makeBand(main,accent){
@@ -1516,10 +1519,8 @@ function tofu(j,cook,wave){
  g.restore()
 }
 // Oil lenses use a dark inner meniscus, a reflected window and a warm caustic.
-function oilLens(x,y,r,wild=false,alpha=1){
- if(r<.8||alpha<=.01)return;
- at(x,y,r,0,()=>{
- g.globalAlpha*=alpha;
+const oilLensSprites=[false,true].map(wild=>bakeSprite(96,54,()=>{
+ at(48,27,42,0,()=>{
  oval(0,0,1,1,radial(.13,.17,1.21,...(wild?['#f8d26c8c','#e09a2672','#b5590c88','#6a2606b2']:['#ffdf6490','#ffe68372','#ffa60d8f','#ab4a08b8'])),'#ffed9588',.067);
  arc(0,0,.87,.86,3.04,5.44,'#9f480566',.105);
  arc(0,0,.78,.75,.28,1.68,'#ffe282',.18);
@@ -1527,7 +1528,13 @@ function oilLens(x,y,r,wild=false,alpha=1){
  oval(-.43,-.49,.26,.17,'#fffef1',null,0,-.62);
  oval(-.11,-.63,.077,.08,'#fff');
  oval(.42,.53,.17,.091,'#fff6b8')
- },r*.49)
+ },42*.49)
+}));
+function oilLens(x,y,r,wild=false,alpha=1){
+ if(r<.8||alpha<=.01)return;
+ const sp=oilLensSprites[wild?1:0],sc=r/42,dw=96*sc,dh=54*sc;
+ if(alpha<.999){g.save();g.globalAlpha*=alpha;g.drawImage(sp,x-dw*.5,y-dh*.5,dw,dh);g.restore()}
+ else g.drawImage(sp,x-dw*.5,y-dh*.5,dw,dh)
 }
 // Warm golden soup-to-wall bounce reflection on the exposed dark Jianshui clay wall (#391a11).
 function bowlInnerBounce(ctx, wild = false) {
@@ -2107,7 +2114,7 @@ function tureen(wild){
  })
 }
 function dish(kind,i){
- let c=canvas(576,392);setup(c.getContext('2d'));g.scale(4,4);g.translate(72,49);rng=seeded(794+i+(kind==='soup'?90:0));
+ let c=canvas(360,245);setup(c.getContext('2d'));g.scale(2.5,2.5);g.translate(72,49);rng=seeded(794+i+(kind==='soup'?90:0));
  if(kind==='soup'){tureen(i===1);return c}
  plateShade(3,13,67,34);
  oval(0,5,61,32,grad(-62,0,62,0,'#866943','#eed7ac','#bfa682','#867159'),'#957e59',.9);
@@ -2628,6 +2635,16 @@ function computeSplashSteamBoost(plates, k4, chiliOn, chiliStart, scallionOn, sc
   return { boost: clamp(boost, 0, 0.58), bursts };
 }
 
+// Pre-baked soft radial steam puff sprite (replaces 77+ per-frame createRadialGradient evaluations).
+const steamSprite = bakeSprite(96, 96, ctx => {
+  const grd = ctx.createRadialGradient(42.2, 55.2, 0, 48, 48, 48);
+  grd.addColorStop(0, 'rgba(255,248,226,1)');
+  grd.addColorStop(0.5, 'rgba(255,240,204,0.44)');
+  grd.addColorStop(1, 'rgba(255,235,192,0)');
+  ctx.fillStyle = grd;
+  ctx.fillRect(0, 0, 96, 96);
+});
+
 // Soft layered volumetric radial puffs with sinusoidal curl turbulence (ZERO parallel harp-wire lines).
 function drawVolumetricSteam(t, film, splashSteamBoost = 0, bursts = [], motion = 1) {
   const baseAlpha = 0.155;
@@ -2650,17 +2667,8 @@ function drawVolumetricSteam(t, film, splashSteamBoost = 0, bursts = [], motion 
       const rx = pf.r0 * (0.72 + 1.95 * life);
       const ry = rx * 1.25;
 
-      at(x, y, rx, 0, () => {
-        oval(
-          0, 0, 1, 1,
-          radial(
-            -0.12, 0.15, 1,
-            `rgba(255,248,226,${alpha.toFixed(3)})`,
-            `rgba(255,240,204,${(alpha * 0.44).toFixed(3)})`,
-            'rgba(255,235,192,0)'
-          )
-        );
-      }, ry);
+      g.globalAlpha = alpha;
+      g.drawImage(steamSprite, x - rx, y - ry, rx * 2, ry * 2);
     }
   }
 
@@ -2673,9 +2681,8 @@ function drawVolumetricSteam(t, film, splashSteamBoost = 0, bursts = [], motion 
       const bx = b.x + sin(life * 5.2 + k * 2.1) * (10 + 14 * life);
       const by = b.y - life * (52 + k * 18);
       const r = 12 + life * 24;
-      at(bx, by, r, 0, () => {
-        oval(0, 0, 1, 1, radial(0, 0, 1, `rgba(255,250,232,${alpha.toFixed(3)})`, 'rgba(255,242,210,0)'));
-      }, r * 0.85);
+      g.globalAlpha = alpha;
+      g.drawImage(steamSprite, bx - r, by - r * 0.85, r * 2, r * 1.7);
     }
   }
   g.restore();
@@ -3075,16 +3082,24 @@ function piecePose(item,p,t,cook){
  return {...pos,angle,wave,dip,spread,sx,sy}
 }
 // Warm refraction and curved surface glints only. No cast shadows in the liquid.
+const immersedHaloNorm=bakeSprite(96,96,()=>{oval(48,48,48,48,radial(48,48,48,'#fff5a900','#ffe37820','#ffef992e','#fffac200'))});
+const immersedHaloAmber=bakeSprite(96,96,()=>{oval(48,48,48,48,radial(48,48,48,'#fff5a900','#e4771e63','#ffef992e','#fffac200'))});
+const immersedDipSprite=bakeSprite(96,96,()=>{oval(48,48,46,38,radial(48,51.6,43.6,'#ffc149cc','#ffbb3e85','#ffd46900'))});
 function immersed(rx,ry,depth,wet,draw,amber=false){
- at(0,1,rx,0,()=>{
- g.globalAlpha*=wet;
- oval(0,0,1.38,1.38,radial(0,0,1.38,'#fff5a900',amber?'#e4771e63':'#ffe37820','#ffef992e','#fffac200'))
- },ry);
+ if(wet>.01){
+ g.save();g.globalAlpha*=wet;
+ const hr=rx*1.38,hry=ry*1.38;
+ g.drawImage(amber?immersedHaloAmber:immersedHaloNorm,-hr,1-hry,hr*2,hry*2);
+ g.restore()
+ }
  g.save();draw();g.restore();
- at(0,0,rx,0,()=>{
- g.globalAlpha*=depth*wet;
- oval(0,.74,1.16,.94,radial(0,.83,1.09,'#ffc149cc','#ffbb3e85','#ffd46900'))
- },ry);
+ if(wet>.01&&depth>.01){
+ g.save();g.globalAlpha*=depth*wet;
+ const drx=rx*1.21,dry=ry*1.18;
+ g.drawImage(immersedDipSprite,-drx,.74*ry-dry,drx*2,dry*2);
+ g.restore()
+ }
+ if(wet>.01){
  g.save();g.globalAlpha*=wet;
  let sw=min(1.45,rx*.07);
  arc(0,1,rx,ry,.49,1.44,'#fff3bfad',sw);
@@ -3092,6 +3107,7 @@ function immersed(rx,ry,depth,wet,draw,amber=false){
  arc(0,1,rx,ry,4.32,4.69,'#fffde1ad',sw*.8);
  arc(0,1,rx,ry,5.47,6.08,'#ffed9f9e',sw*.8);
  g.restore()
+ }
 }
 function inBroth(item,t,draw){
  let {id,tx,ty,rx,ry,depth,landAge}=item;
@@ -3269,6 +3285,25 @@ function drawRitualLift(k,thick,mixed){
  })
 }
 
+const bridgePlateSprite=bakeSprite(176,84,()=>{
+ g.scale(2,2);g.translate(44,20);
+ oval(1,7,35,15,'#0905035a');
+ path('M-37 0Q-29 14 0 15Q29 14 37 0Z','#cbbba0','#735d42',1.2);
+ oval(0,0,37,15,'#fbf6ea','#8f7759',1.3);oval(0,0,31,12,'#efe6d2','#3d5f68',1.2);
+ rimFlowers(34,13.5,10)
+});
+const soupClipPath=(()=>{const p=new Path2D();p.ellipse(0,0,256,88,0,0,TAU);return p})();
+const noodleRimPath=(()=>{const p=new Path2D();p.ellipse(0,-1,55,22,0,0,TAU);return p})();
+const CHILI_POOLS=[[0,-76,22,14],[1,-34,34,11],[2,14,28,16],[3,-114,8,9],[4,46,12,13],[5,98,26,10],[6,-16,46,8],[7,128,8,11]];
+let chiliSprites=null,scallionSprite=null,lastTempStr='';
+function ensureSpiceSprites(){
+ if(!chiliSprites){
+  chiliSprites=CHILI_POOLS.map(([idx,,,rx])=>bakeSprite(96,60,ctx=>{ctx.scale(2,2);chiliOilPool(ctx,24,15,rx,idx+1)}))
+ }
+ if(!scallionSprite){
+  scallionSprite=bakeSprite(48,36,ctx=>{ctx.scale(3,3);scallionRing(ctx,8,6,1,0)})
+ }
+}
 function drawBridgeDish(i,d,progress,active,hovered,t){
  // Station 3 (index 3) is the left noodle bowl, drawn separately. Only draw i=0,1,2 on bridge deck!
  if(i>2)return;
@@ -3278,16 +3313,14 @@ function drawBridgeDish(i,d,progress,active,hovered,t){
  let pulse=active?(.45+.35*sin(t*.006)):.8;
  oval(0,1,42,19,null,'rgba(248,205,121,'+pulse+')',hovered?2.5:1.7)
  }
- oval(1,7,35,15,'#0905035a');
  if(i===0){
+ oval(1,7,35,15,'#0905035a');
  path('M-28 0Q-22 15 0 16Q22 15 28 0Z',grad(-28,0,28,0,'#6e4319','#d9a653','#865320'),'#3c220a',1.3);
  oval(0,0,28,12,'#9e682a','#f3cf85',1.5);
  if(!empty){oval(0,1,23,9,radial(-4,-3,22,'#fff09b','#f2ae29','#b3660f'));arc(-3,-1,16,5,3.3,5.5,'#fffad2aa',1.2)}
  else oval(0,2,22,8,'#5f3a15')
  }else{
- path('M-37 0Q-29 14 0 15Q29 14 37 0Z','#cbbba0','#735d42',1.2);
- oval(0,0,37,15,'#fbf6ea','#8f7759',1.3);oval(0,0,31,12,'#efe6d2','#3d5f68',1.2);
- rimFlowers(34,13.5,10);
+ g.drawImage(bridgePlateSprite,-44,-20,88,42);
  if(!empty){plateShade(0,2,30,11);drawPlateContents(i)}
  }
  stepBadge(i,-31,-13,done,active)
@@ -3343,7 +3376,8 @@ function paintPot(t,force=false){
   if(transfer)$('#finish a').focus({preventScroll:true})
  }
  shownTemp=temps[playing]+(temps[max(0,playing-1)]-temps[playing])*(1-q)**3;
- $('#temp').textContent=shownTemp.toFixed(1);
+ const tempStr=shownTemp.toFixed(1);
+ if(tempStr!==lastTempStr){lastTempStr=tempStr;$('#temp').textContent=tempStr}
  if(!visiblePot&&!force)return;
  setup(pot.getContext('2d'));g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,pot.width,pot.height);g.drawImage(base,0,0);g.scale(2,2);
  let noodle=noodlePose(k4);
@@ -3356,7 +3390,7 @@ function paintPot(t,force=false){
  path('M-64 0C-60 36-35 50 0 52C35 50 60 36 64 0Z',grad(-64,0,64,0,'#b9ae9a','#f5efe0','#d7cbb6','#948874'),'#574b3d',1.5);
  oval(0,0,64,24,'#fcf7ea','#8d785e',1.6);oval(0,0,58,20,'#e9e0cc','#395c64',1.5);
  // Clip silky noodles cleanly INSIDE the bowl cavity so they never overflow awkwardly!
- g.save();let rim=new Path2D();rim.ellipse(0,-1,55,22,0,0,TAU);g.clip(rim);
+ g.save();g.clip(noodleRimPath);
  let rem=1-easeBetween(.24,.53,k4);
  g.translate(14*(1-rem),0);
  if(rem>0&&(chosen.has(0)||chosen.has(1)))coil(0,3,.66*sqrt(rem),thickNoodle,false,mixed);g.restore();
@@ -3376,7 +3410,7 @@ function paintPot(t,force=false){
  arrangeFood(plates);
  at(BOWL_X,BOWL_Y,BOWL_S,0,()=>{
  // Pass 1. Only the liquid, landed food and surface disturbances are clipped to the bowl.
- g.save();let soupClip=new Path2D();soupClip.ellipse(0,0,256,88,0,0,TAU);g.clip(soupClip);
+ g.save();g.clip(soupClipPath);
  drawDynamicOilFilm(film, t, chosenSoup === 1, motion);
  oilImpact(k1);
  let petals;
@@ -3394,13 +3428,16 @@ function paintPot(t,force=false){
  });
  for(let start of [.425,.494,.57,.67,.77])drawSplash(tx,ty,(k4-start)/.16,1.12)
  }
- // Optional Chili Oil & Scallions floating gently on top of the broth
+ // Optional Chili Oil & Scallions floating gently on top of the broth (cached GPU blits)
+ if(chiliOn||scallionOn)ensureSpiceSprites();
  if(chiliOn){
  let ck=reduce?1:clamp((t-chiliStart)/650);
  g.save();g.globalAlpha=.9*ck;
- for(let [idx,x,y,rx] of [[0,-76,22,14,6],[1,-34,34,11,5],[2,14,28,16,7],[3,-114,8,9,4],[4,46,12,13,5],[5,98,26,10,4],[6,-16,46,8,3.5],[7,128,8,11,4.5]]){
- let dx=motion*sin(t*.0018+idx)*2.2,dy=motion*cos(t*.002+idx)*1.1;
- chiliOilPool(g,x+dx,y+dy,rx*ck,idx+1)
+ const dw=48*ck,dh=30*ck;
+ for(let i=0;i<CHILI_POOLS.length;i++){
+  const [idx,x,y]=CHILI_POOLS[i];
+  const dx=motion*sin(t*.0018+idx)*2.2,dy=motion*cos(t*.002+idx)*1.1;
+  g.drawImage(chiliSprites[i],x+dx-dw*.5,y+dy-dh*.5,dw,dh)
  }
  g.restore()
  }
@@ -3408,8 +3445,9 @@ function paintPot(t,force=false){
  let sk=reduce?1:clamp((t-scallionStart)/550);
  g.save();g.globalAlpha=.95*sk;
  for(let i=0;i<32;i++){
- let a=i*2.1,rad=16+(i*31)%145,x=cos(a)*rad+motion*sin(t*.002+i)*2,y=sin(a)*rad*.34+motion*cos(t*.0022+i)*1;
- scallionRing(g,x,y,.82+(i%3)*.16,a)
+  const a=i*2.1,rad=16+(i*31)%145,x=cos(a)*rad+motion*sin(t*.002+i)*2,y=sin(a)*rad*.34+motion*cos(t*.0022+i)*1;
+  const sc=.82+(i%3)*.16;
+  g.save();g.translate(x,y);g.rotate(a);g.drawImage(scallionSprite,-8*sc,-6*sc,16*sc,12*sc);g.restore()
  }
  g.restore()
  }
@@ -3660,19 +3698,23 @@ function spinState(on){if(on)stopOrbit();auto=on;$('#spin').setAttribute('aria-p
 function resetView(){stopOrbit();angleY=selectedModel===2?-.12:-.22;tilt=[.38,.32,.89][selectedModel];zoom=1;invalidateModel()}
 // Keep lettering and controls at full resolution. Reuse depth buffers during
 // motion and supersample the still image when the pointer is released.
+const LITTLE_ENDIAN=new Uint8Array(new Uint32Array([1]).buffer)[0]===1;
+let modelCssW=0,modelCssH=0;
 function sizeModel(){
  let w=model.clientWidth,h=model.clientHeight;
  if(!w||!h)return;
- let d=min(1.72,1320/w,920/h);
- model.width=round(w*d);model.height=round(h*d);
+ modelCssW=w;modelCssH=h;
+ let d=min(1.38,1040/w,720/h),tw=round(w*d),th=round(h*d);
+ if(model.width===tw&&model.height===th)return;
+ model.width=tw;model.height=th;
  buffers=[];invalidateModel()
 }
 function surface(level){
  if(buffers[level])return buffers[level];
- let scale=min(1,[Infinity,674,506,394][level]/model.width,[Infinity,475,356,278][level]/model.height);
+ let scale=min(1,[Infinity,540,440,348][level]/model.width,[Infinity,380,310,246][level]/model.height);
  let w=round(model.width*scale),h=round(model.height*scale);
- let layer=canvas(w,h),raster=layer.getContext('2d');
- return buffers[level]={w,h,layer,raster,rgba:raster.createImageData(w,h),zbuf:new Float32Array(w*h)}
+ let layer=canvas(w,h),raster=layer.getContext('2d'),rgba=raster.createImageData(w,h);
+ return buffers[level]={w,h,layer,raster,rgba,pix32:new Uint32Array(rgba.data.buffer),zbuf:new Float32Array(w*h),bx0:0,by0:0,bx1:w-1,by1:h-1}
 }
 function annotate(i){
  point=i;let a=artifacts[selectedModel][i+3];
@@ -3697,7 +3739,7 @@ pick('#models',switchModel);
 function renderModel(still=false){
  if(!model.width||!model.height)return;
  let level=!still&&(auto||drag||orbiting())?(zoom>1.5?3:zoom>1.12?2:1):0;
- let {w,h,raster,layer,rgba,zbuf}=surface(level);
+ let buf=surface(level),{w,h,raster,layer,rgba,pix32,zbuf}=buf;
  // Fit the entire orbit between the light selector and the zoom controls.
  let pitch=abs(sin(tilt)),up=abs(cos(tilt)),ceiling=.388;
  if(!imports[selectedModel]){
@@ -3729,8 +3771,13 @@ function renderModel(still=false){
  }else shadow(cx,bottom-r*.035,r*(selectedModel===2?.94:.69),r*.12,'#1a0908a1');
  let light=lamps[lamp], [kx,ky,kz]=light.key,[hx,hy,hz]=light.half,[kr,kg,kb]=light.tint,
  [fr,fg,fb]=light.fill,[rr,rg,rb]=light.rim,ambient=light.base,power=light.power,side=lamp===1?-1:1;
- let pix=rgba.data;pix.fill(0);zbuf.fill(-Infinity);
- const twoSided=!!imports[selectedModel];
+ let pix=rgba.data;
+ for(let cy0=buf.by0;cy0<=buf.by1;cy0++){
+  const row=cy0*w,s0=row+buf.bx0,s1=row+buf.bx1+1;
+  pix32.fill(0,s0,s1);zbuf.fill(-Infinity,s0,s1)
+ }
+ let nx0=w,ny0=h,nx1=-1,ny1=-1;
+ const twoSided=!!imports[selectedModel],invR=1/r,wireCol=LITTLE_ENDIAN?0xFF7FC9F5:0;
  for(let count=0;count<faces.length;count++){
  let f=faces[count],i=3*f.idx[0],j=3*f.idx[1],k=3*f.idx[2];
  let ax=P[i],ay=P[i+1],az=P[i+2],bx=P[j]-ax,by=P[j+1]-ay,bz=P[j+2]-az,dx=P[k]-ax,dy=P[k+1]-ay,dz=P[k+2]-az;
@@ -3739,6 +3786,7 @@ function renderModel(still=false){
  let xmin=max(0,Math.ceil(min(ax,P[j],P[k]))),xmax=min(w-1,Math.floor(max(ax,P[j],P[k]))),
  ymin=max(0,Math.ceil(min(ay,P[j+1],P[k+1]))),ymax=min(h-1,Math.floor(max(ay,P[j+1],P[k+1])));
  if(xmin>xmax||ymin>ymax)continue;
+ if(xmin<nx0)nx0=xmin;if(xmax>nx1)nx1=xmax;if(ymin<ny0)ny0=ymin;if(ymax>ny1)ny1=ymax;
  let ux=dy/det,uy=-dx/det,vx=-by/det,vy=bx/det;
  let eu=wires?.58*sqrt(ux*ux+uy*uy):0,ev=wires?.58*sqrt(vx*vx+vy*vy):0,ew=wires?.58*sqrt((ux+vx)**2+(uy+vy)**2):0;
  let a=f.n[0],b=f.n[1],c=f.n[2],nx=T[a],ny=T[a+1],nz=T[a+2];
@@ -3748,38 +3796,53 @@ function renderModel(still=false){
  let attenuation=f.color===ivory?.82:f.color===porcelain?.88:gold?.91:1;
  let R=f.color[0]*attenuation,G=f.color[1]*attenuation,B=f.color[2]*attenuation;
  let F0=gold?.31:clayBody?.064:.035,gloss=gold?115:clayBody?65:31;
+ let rimK=gold?89:clayBody?81:39,coolK=gold?34:clayBody?44:21,side96=.96*side,doGrain=clayBody&&level===0;
  for(let y=ymin;y<=ymax;y++){
- let u=(xmin-ax)*ux+(y-ay)*uy,v=(xmin-ax)*vx+(y-ay)*vy;
- for(let x=xmin;x<=xmax;x++,u+=ux,v+=vx){
+ let u=(xmin-ax)*ux+(y-ay)*uy,v=(xmin-ax)*vx+(y-ay)*vy,rowOff=y*w;
+ let py=(cy-y)*invR,pyCt=py*ct,pySt=py*st,px=(xmin-cx)*invR;
+ for(let x=xmin;x<=xmax;x++,u+=ux,v+=vx,px+=invR){
  if(u<-.00001||v<-.00001||u+v>1.00001)continue;
- let q=y*w+x,z=az+bz*u+dz*v;if(z<zbuf[q])continue;zbuf[q]=z;
- let o=q*4;
- if(wires&&(u<eu||v<ev||1-u-v<ew)){pix[o]=245;pix[o+1]=201;pix[o+2]=127;pix[o+3]=255;continue}
+ let q=rowOff+x,z=az+bz*u+dz*v;if(z<zbuf[q])continue;zbuf[q]=z;
+ if(wires&&(u<eu||v<ev||1-u-v<ew)){
+  if(LITTLE_ENDIAN)pix32[q]=wireCol;
+  else{let o=q*4;pix[o]=245;pix[o+1]=201;pix[o+2]=127;pix[o+3]=255}
+  continue
+ }
  let X=nx+x1*u+x2*v,Y=ny+y1*u+y2*v,Z=nz+z1*u+z2*v;
  let inv=(Z<0?-1:1)/sqrt(X*X+Y*Y+Z*Z+1e-14);
  X*=inv;Y*=inv;Z*=inv;
- let shade=occ+o1*u+o2*v,key=power*max(0,kx*X+ky*Y+kz*Z),fill=max(0,.96*side*X+.14*Y-.035*Z);
+ let shade=occ+o1*u+o2*v,posY=Y>0?Y:0;
+ let kd=kx*X+ky*Y+kz*Z,key=kd>0?power*kd:0;
+ let fd=side96*X+.14*Y-.035*Z,fill=fd>0?fd:0;
  let grazing=1-Z;grazing*=grazing;
  let fresnel=F0+(1-F0)*grazing*grazing;
  // Narrow vertical softbox reflection over a broad satin lobe.
- let h=max(0,hx*X+hy*Y+hz*Z),t=h*h;t*=t;t*=t;t*=t;
- let band=max(0,1-3.6*(X-hx)*(X-hx)-.28*(Y+.29)*(Y+.29));
- band*=band;band*=band;
- let spec=gloss*(.36*t+.67*t*t*t+1.12*band*band*band*Z);
- let rim=(gold?89:clayBody?81:39)*fresnel*(.54+.46*max(0,Y)+.42*fill);
- let cool=fill*fill*(gold?34:clayBody?44:21),base=ambient+.12*max(0,Y);
- if(clayBody){
- // Reconstruct local coordinates so iron flecks rotate with the ceramic.
- let px=(x-cx)/r,py=(cy-y)/r,pz=z*ct-py*st;
- let hash=Math.imul(((ca*px-sa*pz)*158|0)^Math.imul((py*ct+z*st)*158|0,4099)^Math.imul((sa*px+ca*pz)*158|0,83257),0x45d9f3b);
- let grain=((hash^(hash>>>13))&255);
- base+=grain<5?-.092:grain>251?.085:(grain-128)*.00017
+ let hh=hx*X+hy*Y+hz*Z,spec=0;
+ if(hh>0){let t2=hh*hh;t2*=t2;t2*=t2;t2*=t2;spec=.36*t2+.67*t2*t2*t2}
+ let dxH=X-hx,dyH=Y+.29,band=1-3.6*dxH*dxH-.28*dyH*dyH;
+ if(band>0){band*=band;band*=band;spec+=1.12*band*band*band*Z}
+ spec*=gloss;
+ let rim=rimK*fresnel*(.54+.46*posY+.42*fill);
+ let cool=fill*fill*coolK,base=ambient+.12*posY;
+ if(doGrain){
+  let pz=z*ct-pySt;
+  let hash=Math.imul(((ca*px-sa*pz)*158|0)^Math.imul((pyCt+z*st)*158|0,4099)^Math.imul((sa*px+ca*pz)*158|0,83257),0x45d9f3b);
+  let grain=((hash^(hash>>>13))&255);
+  base+=grain<5?-.092:grain>251?.085:(grain-128)*.00017
  }
- pix[o]=shade*(R*(base+key*kr)+kr*spec+fr*cool+rr*rim);
- pix[o+1]=shade*(G*(base+key*kg)+kg*spec+fg*cool+rg*rim);
- pix[o+2]=shade*(B*(base+key*kb)+kb*spec+fb*cool+rb*rim);pix[o+3]=255
+ let pr=shade*(R*(base+key*kr)+kr*spec+fr*cool+rr*rim);
+ let pg=shade*(G*(base+key*kg)+kg*spec+fg*cool+rg*rim);
+ let pb=shade*(B*(base+key*kb)+kb*spec+fb*cool+rb*rim);
+ if(LITTLE_ENDIAN){
+  let ir=pr>255?255:pr<0?0:pr|0,ig=pg>255?255:pg<0?0:pg|0,ib=pb>255?255:pb<0?0:pb|0;
+  pix32[q]=0xFF000000|(ib<<16)|(ig<<8)|ir
+ }else{
+  let o=q*4;pix[o]=pr;pix[o+1]=pg;pix[o+2]=pb;pix[o+3]=255
+ }
  }}
  }
+ if(nx1>=nx0&&ny1>=ny0){buf.bx0=nx0;buf.by0=ny0;buf.bx1=nx1;buf.by1=ny1}
+ else{buf.bx0=0;buf.by0=0;buf.bx1=-1;buf.by1=-1}
  raster.putImageData(rgba,0,0);g.drawImage(layer,0,0);
  if(!wires)for(let l of current.letters){
  let a=l.a+angleY;
@@ -3787,10 +3850,12 @@ function renderModel(still=false){
  let [x,y]=project(l.p);
  g.save();g.transform(cos(a),-sin(a)*st,-sin(a)*.34,ct-.34*cos(a)*st,x,y);ink(l.c,0,r*.066,r*.175,'#f0c281');g.restore()
  }
+ const cw=modelCssW||model.clientWidth,ch=modelCssH||model.clientHeight;
  hotspots.forEach((b,i)=>{
  let [x,y,D]=project(artifacts[selectedModel][3+i][0]);
  b.classList.toggle('back',D<0);
- b.style.left=clamp(x/w*model.clientWidth,23,model.clientWidth-23)+'px';b.style.top=clamp(y/h*model.clientHeight,70,model.clientHeight-82)+'px'
+ const hx=clamp(x/w*cw,23,cw-23),hy=clamp(y/h*ch,70,ch-82);
+ b.style.transform='translate3d('+hx.toFixed(1)+'px,'+hy.toFixed(1)+'px,0) translate(-50%,-50%)'
  });
  dirty=false
 }
@@ -4440,8 +4505,8 @@ $('#finaleBtn').onclick=()=>{
 };
 // Postcard artwork at native export resolution.
 // 寒假素材 4 · QR_IMAGE 填写已验证的本地 PNG 数据网址。
-const card=$('#card'),paper=canvas(1080,1620),QR_IMAGE='';
-let cardTheme=0;
+const card=$('#card'),papers=[null,null],QR_IMAGE='';
+let cardTheme=0,lastCardKey='';
 function nightBanquet(){
  box(42,316,996,860,radial(512,766,559,'#8d4922','#402318','#1c120e','#291b15'));
  rng=seeded(354);
@@ -4467,9 +4532,11 @@ function nightBanquet(){
  at(498,816,1.07,0,()=>{bowl();garnish();lift()});
  steam(711,815,81,225,.36)
 }
-function stationery(){
- setup(paper.getContext('2d'));
- let dark=cardTheme===1;
+function stationery(theme=cardTheme){
+ if(papers[theme])return papers[theme];
+ const sheet=canvas(1080,1620),prev=g;
+ setup(sheet.getContext('2d'));
+ let dark=theme===1;
  box(0,0,1080,1620,dark?grad(0,0,0,1620,'#1a120f','#2c1d16','#160f0c'):'#f7f3e8');
  if(!dark){
  g.save();g.beginPath();g.rect(42,310,996,888);g.clip();g.drawImage(panorama(),1200,0,1800,1600,42,310,996,851);g.restore();
@@ -4488,17 +4555,22 @@ function stationery(){
  ink('东南大学 · 2027 寒假社会实践',105,1536,26,dark?'#bca689':'#594837','left');
  g.strokeStyle=dark?'#c9a26b':'#795e44';g.lineWidth=3;g.setLineDash([9,6]);g.strokeRect(860,1408,125,125);g.setLineDash([]);
  ink('二维码',922,1462,23,dark?'#dec293':'#634f3a');ink('待上线',922,1496,21,dark?'#dec293':'#634f3a');
- g.globalAlpha=dark?.07:.12;box(0,0,1080,1620,g.createPattern(texture,'repeat'));g.globalAlpha=1
+ g.globalAlpha=dark?.07:.12;box(0,0,1080,1620,g.createPattern(texture,'repeat'));g.globalAlpha=1;
+ g=prev;return papers[theme]=sheet
 }
 let network=0,qr=null;
 function socialCopy(){
  let words=$('#quote').value;
  $('#socialText').textContent=[words+'｜跟着东大青年走进蒙自，寻一碗米线的来处，从古城甜水读到南湖家书。',words+'。把草芽、菊花和细米线收进一张年味明信片。 #云南蒙自 #中餐非遗 #新春味道','镜头从南湖桥转向汤面，鸡油微动，白练入碗。画外音“'+words+'。”'][network]
 }
-function drawCard(){
+function drawCard(force=false){
+ const qVal=$('#quote').value,wVal=$('#wish').value,sVal=$('#signature').value;
+ const key=[cardTheme,qVal,wVal,sVal,chosenSoup,chosen.size,chiliOn?1:0,scallionOn?1:0,qr?qrVersion:0].join('|');
+ if(!force&&key===lastCardKey){socialCopy();return}
+ lastCardKey=key;
  let dark=cardTheme===1;
- setup(card.getContext('2d'));g.drawImage(paper,0,0);
- ink($('#quote').value,540,1152,53,dark?'#f5cb82':'#923222');
+ setup(card.getContext('2d'));g.drawImage(stationery(cardTheme),0,0);
+ ink(qVal,540,1152,53,dark?'#f5cb82':'#923222');
  const count='零一二三四五六七八九'[chosen.size];
  const seasoning=[chiliOn&&'滇味红油',scallionOn&&'翠绿葱花'].filter(Boolean).join(' · ')||'原汤本味';
  const colophon='私享汤底 · '+soups[chosenSoup][0]+' ｜ '+(chosen.size?count+'品入碗':'尚未选配')+' ｜ '+seasoning;
@@ -4506,11 +4578,11 @@ function drawCard(){
  g.fillStyle=accent;g.font='23px "STKaiti","KaiTi","Songti SC","SimSun",serif';g.textAlign='left';g.fillText(colophon,105,1390,696);
  line(105,1414,801,1414,dark?'#e0b06899':'#95703a88',1.5);
  card.setAttribute('aria-label','新春味觉明信片 · '+colophon);
- let text=Array.from($('#wish').value.trim()||'岁岁安康，家家团圆。');
+ let text=Array.from(wVal.trim()||'岁岁安康，家家团圆。');
  let rows=[],row='';g.font='38px "STKaiti","KaiTi",serif';
  for(let ch of text){if(g.measureText(row+ch).width>842){rows.push(row);row=''}row+=ch}rows.push(row);
  rows.forEach((l,i)=>ink(l,540,1292+(i-(rows.length-1)/2)*60,38,dark?'#ece0cc':'#403127'));
- ink(($('#signature').value.trim()||'一位旅人')+'　敬贺',796,1477,$('#signature').value.trim().length>9?23:28,dark?'#d9bf97':'#49362a','right');
+ ink((sVal.trim()||'一位旅人')+'　敬贺',796,1477,sVal.trim().length>9?23:28,dark?'#d9bf97':'#49362a','right');
  if(qr){
   g.save();g.imageSmoothingEnabled=false;
   box(846,1394,154,154,'#ffffff');
@@ -4520,8 +4592,8 @@ function drawCard(){
  }
  $('#removeQR').hidden=!qr;socialCopy()
 }
-pick('#cardThemes',i=>{cardTheme=i;stationery();drawCard()});
-pick('#platform',i=>{network=i;socialCopy()});drawCard();
+pick('#cardThemes',i=>{cardTheme=i;if(currentPage===7||papers[i])drawCard()});
+pick('#platform',i=>{network=i;socialCopy()});
 let qrVersion=0;
 async function loadQR(src){
  const version=++qrVersion,img=new Image();
@@ -4607,7 +4679,7 @@ function frame(t){
  // The controls can still be visible below the canvas on narrow screens.
  const active=phase>0&&lastPot<started[phase]+ritualMs[phase];
  const animating=!reduce&&((visiblePot&&t<ambientUntil)||(visibleStage&&active));
- if((visiblePot||visibleStage)&&(lastPot<0||(animating&&t-lastPot>=32))){
+ if((visiblePot||visibleStage)&&(lastPot<0||(animating&&t-lastPot>=14))){
   paintPot(t);lastPot=t
  }
  if(visibleModel&&(dirty||(!drag&&(auto||orbiting())&&t-lastView>=15))){
@@ -4624,7 +4696,7 @@ function schedulePaint(){
   switch(currentPage){
    case 0:renderHero();break;
    case 2:sizeLabels();paintPot(performance.now(),true);invalidatePot();break;
-   case 3:sizeModel();renderModel(true);invalidateModel();break;
+   case 3:sizeModel();renderModel(!auto);if(auto)wake();break;
    case 5:if(!poster.hidden)storyboardPlayer.draw();break;
    case 7:drawCard();break
   }
