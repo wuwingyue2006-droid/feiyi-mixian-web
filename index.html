@@ -17,6 +17,7 @@ html{min-height:100%;scroll-padding-top:var(--nav)}
 body{margin:0;min-height:100%;background:var(--paper);color:var(--ink);font:15px/1.8 var(--sans);-webkit-font-smoothing:antialiased}
 h1,h2,h3,h4,p,figure,dl,dd{margin:0}
 h1,h2,h3,h4{line-height:1.35;font-family:var(--serif);letter-spacing:.045em;text-wrap:balance}
+.phrase{display:inline-block;white-space:nowrap}
 a,button{color:inherit;text-decoration:none;touch-action:manipulation}
 button,input,select{font:inherit;color:inherit}
 button{background:none;padding:0;border:none;cursor:pointer}
@@ -171,7 +172,7 @@ section:not(#intro){padding:clamp(42px,4vw,66px) 0 54px}
 .stage-pill i{width:7px;height:7px;border-radius:50%;background:#e4a546;box-shadow:0 0 8px #f5b953}
 .scene-hint{position:absolute;bottom:18px;right:26px;white-space:nowrap;font-size:12px;letter-spacing:.08em;color:#e5cda8;background:#17100cd9;border:1px solid #caa16842;padding:5px 14px;border-radius:99px;pointer-events:none;z-index:2}
 .rail{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:16px}
-.rail span{font-size:12px;color:#a99278;padding-bottom:7px;border-bottom:2px solid #9174543d;text-align:center;letter-spacing:.04em;transition:color .25s,border-color .25s}
+.rail span{font-size:12px;color:#bba58b;padding-bottom:7px;border-bottom:2px solid #9174543d;text-align:center;letter-spacing:.04em;transition:color .25s,border-color .25s}
 .rail span.on{color:#f8d493;border-color:#e8b86d}
 .rail span.done{color:#d3b992;border-color:#a33627}
 .switch{display:inline-flex;padding:3px;border:1px solid #a28b6866;border-radius:5px;background:#1a120f88}
@@ -337,6 +338,8 @@ section:not(#intro){padding:clamp(42px,4vw,66px) 0 54px}
 .form{max-width:520px}
 .form label{display:block;font-size:14px;margin-top:15px}
 .form input:not([type=file]),.form select{display:block;width:100%;border:1px solid #c9bba4;background:#fcf8ef;padding:11px 14px;border-radius:3px;margin-top:6px;min-width:0}
+.form select{display:inline-block;vertical-align:top;appearance:none;-webkit-appearance:none;padding-right:36px;cursor:pointer;background:#fcf8ef url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%236e5742' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 12px center/12px 8px}
+.form select::picker-icon{display:none}
 .form .btn{width:100%;margin-top:22px}
 .card-themes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 .card-themes button{padding:9px 12px;border:1px solid #c9b89d;background:#faf5e9;border-radius:3px;font-size:13px;color:#4f3f31}
@@ -438,6 +441,7 @@ main.turning .page.active{animation:pageIn .38s cubic-bezier(.22,1,.36,1) both}
 #share .post{align-self:start;position:sticky;top:calc(var(--nav) + 20px)}
 #share .form>label:first-child{margin-top:0}
 #share .form input:not([type=file]),#share .form select{padding:8px 12px}
+#share .form select{padding-right:36px}
 #share .social{margin-top:18px}
 #share .social p{min-height:3.6em}
 #share .card-themes button{padding:9px 5px}
@@ -456,7 +460,7 @@ main.turning .page.active{animation:pageIn .38s cubic-bezier(.22,1,.36,1) both}
 .flip-inner{display:grid;transform-style:preserve-3d;transition:transform .52s cubic-bezier(.22,1,.36,1)}
 .flip-card:hover .flip-inner,.flip-card.flipped .flip-inner{will-change:transform}
 .flip-card.flipped .flip-inner{transform:rotateY(180deg)}
-.flip-face{grid-area:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;-webkit-backface-visibility:hidden;backface-visibility:hidden;border-radius:4px;min-height:166px;border:1px solid #d8c6a9;background:linear-gradient(145deg,#fffcf5,#f5eedf);padding:18px 16px}
+.flip-face{position:relative;grid-area:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;-webkit-backface-visibility:hidden;backface-visibility:hidden;border-radius:4px;min-height:166px;border:1px solid #d8c6a9;background:linear-gradient(145deg,#fffcf5,#f5eedf);padding:18px 16px}
 .flip-front:before{content:attr(data-no);position:absolute;left:14px;top:11px;font:italic 15px/1 Georgia;color:#876130;border-bottom:1px solid #cfaf7e;padding-bottom:5px}
 .flip-face strong{font:600 17px/1.45 var(--serif);letter-spacing:.035em;text-wrap:balance}
 .flip-front svg{color:var(--accent);width:58px;height:58px}
@@ -795,6 +799,7 @@ html.printing #share .post-badge,html.printing #share #cardThemes button[aria-pr
 html.printing #share .form{max-width:none}
 html.printing #share .form label{margin:6px 0;display:grid;grid-template-columns:130px 1fr;align-items:center}
 html.printing #share :is(input,select,.card-themes){margin:0;display:block}
+html.printing #share select{display:inline-block;background-image:none;padding-right:12px}
 html.printing #share .social{margin-top:12px;padding:12px 14px}
 html.printing #share .social p{min-height:0}
 html.printing #share .finale-card{padding-block:12px;grid-template-columns:1fr 510px}
@@ -850,7 +855,7 @@ html.printing #share .curation h3{margin-bottom:4px}
 <use href="#terrace" y="10"/><use href="#terrace" y="23"/><use href="#terrace" y="40"/><use href="#terrace" y="61"/>
 <path d="M223 310Q317 237 515 208T881 94M300 310Q400 242 563 220T887 118M445 310Q492 271 610 245T890 152" stroke-width="2"/>
 </svg><div class="wrap">
-<div class="section-head"><div><div class="kicker" data-folio="02 / 08">第一展厅 &nbsp; / &nbsp; 选料溯源</div><h2 id="heading1">溯源 · 寻味</h2></div><p class="lead">一碗米线，先寻水土。从两款高汤与十四味滇南物产中自由选配，最多选满九品入碗，在下一展厅体验各异的入汤风味。</p></div>
+<div class="section-head"><div><div class="kicker" data-folio="02 / 08">第一展厅 &nbsp; / &nbsp; 选料溯源</div><h2 id="heading1"><span class="phrase">溯源 ·</span> <span class="phrase">寻味</span></h2></div><p class="lead">一碗米线，先寻水土。从两款高汤与十四味滇南物产中自由选配，最多选满九品入碗，在下一展厅体验各异的入汤风味。</p></div>
 <div class="source-grid"><div class="tray" id="tray"></div>
 <aside class="info"><div id="origin" aria-live="polite"></div><div class="line"><div class="row"><h4>备料清单</h4><button class="link" id="clear">清空</button></div>
 <div class="meter"><div id="progress"></div></div><div class="row small"><span id="total"></span><span id="soupTag">老母鸡筒骨汤</span></div>
@@ -861,7 +866,7 @@ html.printing #share .curation h3{margin-bottom:4px}
 <aside class="curator-note"><b>策展按语</b><p>过桥米线讲究“一汤定乾坤、九品见时令”。选定汤底与配料，下一展厅将按你所选的组合逐碟入汤。</p></aside>
 </div></section>
 <section class="page" data-page="3" data-name="过桥演艺" id="ritual" tabindex="-1" aria-labelledby="heading2"><div class="paper"></div><div class="band top"></div><div class="wrap">
-<div class="section-head"><div><div class="kicker" data-folio="03 / 08">第二展厅 &nbsp; / &nbsp; 过桥演艺</div><h2 id="heading2">过桥 · 无火烹饪</h2></div><p class="lead">滇南食案已摆好：紫陶海碗盛滚烫鸡汤，竹桥小碟依序陈列。按“先生后熟、先荤后素”的次序，亲手把白练般的米线渡入汤中。</p></div>
+<div class="section-head"><div><div class="kicker" data-folio="03 / 08">第二展厅 &nbsp; / &nbsp; 过桥演艺</div><h2 id="heading2"><span class="phrase">过桥 ·</span> <span class="phrase">无火烹饪</span></h2></div><p class="lead">滇南食案已摆好：紫陶海碗盛滚烫鸡汤，竹桥小碟依序陈列。按“先生后熟、先荤后素”的次序，亲手把白练般的米线渡入汤中。</p></div>
 <div class="stage">
 <div class="scene"><canvas id="pot" width="792" height="612" role="img" aria-label="滇南食案上油封金汤的建水紫陶海碗、竹编食桥小碟与红油葱花佐料，随投料呈现烫煮变化"></canvas>
 <div class="hud-bar"><div class="temperature"><small>模拟汤温</small><span id="temp">96.2</span><sup> °C</sup></div><div class="stage-pill"><i></i><span id="stageStatus">待启封汤 · 备齐九品</span></div></div>
@@ -883,7 +888,7 @@ html.printing #share .curation h3{margin-bottom:4px}
 <aside class="curator-note"><b>策展按语</b><p>封汤后，水汽渐隐，汤里仍藏着热。切换到「数智热传感」，对照每次投料前后的汤温，体会“先生后熟”的讲究。</p></aside>
 </div><div class="band"></div></section>
 <section class="page" data-page="4" data-name="3D 文创展柜" id="objects" tabindex="-1" aria-labelledby="heading3"><div class="wrap">
-<div class="section-head"><div><div class="kicker" data-folio="04 / 08">第三展厅 &nbsp; / &nbsp; 3D 非遗文创数智展柜</div><h2 id="heading3">器物 · 掌中观物</h2></div><p class="lead">取建水紫陶的沉色，借南湖石桥的弧度。拖动旋转器物，轻点编号，细看造型里的滇南记忆。</p></div>
+<div class="section-head"><div><div class="kicker" data-folio="04 / 08">第三展厅 &nbsp; / &nbsp; 3D 非遗文创数智展柜</div><h2 id="heading3"><span class="phrase">器物 ·</span> <span class="phrase">掌中观物</span></h2></div><p class="lead">取建水紫陶的沉色，借南湖石桥的弧度。拖动旋转器物，轻点编号，细看造型里的滇南记忆。</p></div>
 <div id="models" class="tabs"><button>过桥蓄热海碗</button><button>玉带过桥摆件</button><button>滇南暖岁印章</button></div>
 <div class="display"><div class="viewer">
 <canvas id="model" tabindex="0" aria-label="器物三维视图，拖动或用方向键旋转，按加减键缩放"></canvas><span class="view-hint small">拖动旋转 360°　/　点按标记</span>
@@ -900,13 +905,13 @@ html.printing #share .curation h3{margin-bottom:4px}
 <svg class="ridge-bot" viewBox="0 0 1440 260" preserveAspectRatio="none"><path d="M0 260V128Q240 66 510 122T1030 88T1440 136V260Z" fill="#d5c6ac" opacity=".62"/><path d="M0 260V172Q310 118 650 166T1190 128T1440 174V260Z" fill="#9fb2a8" opacity=".32"/></svg>
 </div>
 <div class="wrap">
-<div class="section-head"><div><div class="kicker" data-folio="05 / 08">第四展厅 &nbsp; / &nbsp; 寻脉百年长卷</div><h2 id="heading4">寻脉 · 百年历史长卷</h2></div><p class="lead">从 1517 年新安所屯田与南湖送饭传说，循着铁路、书页和非遗名录，读到东南大学青年的 2027 年寒假实践计划。</p></div>
+<div class="section-head"><div><div class="kicker" data-folio="05 / 08">第四展厅 &nbsp; / &nbsp; 寻脉百年长卷</div><h2 id="heading4"><span class="phrase">寻脉 ·</span> <span class="phrase">百年历史长卷</span></h2></div><p class="lead">从 1517 年新安所屯田与南湖送饭传说，循着铁路、书页和非遗名录，读到东南大学青年的 2027 年寒假实践计划。</p></div>
 <div class="tabs timeline" id="years"><button><span>明末清初</span>南湖传说</button><button><span>近代</span>铁路商埠</button><button><span>2014</span>国家级非遗</button><button><span>2026</span>中餐入列</button><button><span>2027</span>青年实践</button></div>
 <div class="story ornate" aria-live="polite" id="story"></div>
 <aside class="curator-note"><b>文脉速览 · 关键节点</b><p>南湖家常 → 汪曾祺笔下的滇南名馔 → 国家级非遗与 45 亿元产业 → 人类非遗视野下的中餐实践</p></aside>
 </div></section>
 <section class="page" data-page="6" data-name="调研影像剧场" id="cinema" tabindex="-1" aria-labelledby="heading5"><div class="paper"></div><div class="wrap">
-<div class="section-head"><div><div class="kicker" data-folio="06 / 08">第五展厅 &nbsp; / &nbsp; 调研影像剧场</div><h2 id="heading5">影像 · 田野纪录剧场</h2></div><p class="lead">三段田野分镜勾勒寒假实拍蓝图。轻点画布可试映十秒动态分镜，也可为每章载入团队实拍影片。</p></div>
+<div class="section-head"><div><div class="kicker" data-folio="06 / 08">第五展厅 &nbsp; / &nbsp; 调研影像剧场</div><h2 id="heading5"><span class="phrase">影像 ·</span> <span class="phrase">田野纪录剧场</span></h2></div><p class="lead">三段田野分镜勾勒寒假实拍蓝图。轻点画布可试映十秒动态分镜，也可为每章载入团队实拍影片。</p></div>
 <div class="film-grid">
 <figure class="film"><canvas width="1280" height="720" id="poster" role="button" tabindex="0" aria-label="播放分镜试映"></canvas><figcaption id="caption"><div class="film-top"><small id="filmLoc">取景地：云南蒙自</small></div><div><h4 id="shot"></h4><div class="film-specs" id="filmSpecs"></div></div></figcaption><video id="video" hidden controls playsinline preload="metadata"></video></figure>
 <div class="chapters"><div id="chapters"><button><i class="num">01</i><span><strong>非遗传承人口述</strong><small>老手艺是怎样从灶台传给下一代的？</small></span></button><button><i class="num">02</i><span><strong>蒙自草芽与甜水溯源</strong><small>清晨草芽田与古城大井的物产起点。</small></span></button><button><i class="num">03</i><span><strong>后厨“无火烹饪”特写</strong><small>升格镜头追踪滚油封汤与白练过桥。</small></span></button></div>
@@ -915,7 +920,7 @@ html.printing #share .curation h3{margin-bottom:4px}
 <aside class="curator-note"><b>拍摄与对接说明</b><p>当前为三章动态分镜，轻点画布可播放或暂停。载入 H.264 / AAC 实拍成片后，本章将自动切换至原生播放器。</p></aside>
 </div></section>
 <section class="page" data-page="7" data-name="调研与破局" id="survey" tabindex="-1" aria-labelledby="heading6"><div class="paper"></div><div class="wrap">
-<div class="section-head"><div><div class="kicker" data-folio="07 / 08">第六展厅 &nbsp; / &nbsp; 底数调研与数智破局</div><h2 id="heading6">调研 · 困境与破局之道</h2></div><p class="lead">从青年对过桥米线的认知出发，探讨技艺标准与数智传播如何回应传承难题，把一碗米线放回文化强国与“两个结合”的时代坐标。</p></div>
+<div class="section-head"><div><div class="kicker" data-folio="07 / 08">第六展厅 &nbsp; / &nbsp; 底数调研与数智破局</div><h2 id="heading6"><span class="phrase">调研 ·</span> <span class="phrase">困境与破局之道</span></h2></div><p class="lead">从青年对过桥米线的认知出发，探讨技艺标准与数智传播如何回应传承难题，把一碗米线放回文化强国与“两个结合”的时代坐标。</p></div>
 <article><div class="chapter-bar"><h3 class="subhead">数智底数调研</h3><span class="data-tag" id="dataLabel">调研框架示意数据 · 寒假回填实测样本</span></div>
 <div class="kpi-grid" id="kpis"></div>
 <div class="analytics"><div class="chart"><h4>青年对制作技艺的认知<span>单选 · 合计 100%</span></h4><svg id="donut" viewBox="0 0 370 185" role="group"></svg></div><div class="chart"><h4>青年接触过桥米线的渠道<span>多选 · 触达占比</span></h4><svg id="bars" viewBox="0 0 420 185" role="group"></svg></div></div>
@@ -940,7 +945,7 @@ html.printing #share .curation h3{margin-bottom:4px}
 </div></article>
 </div></section>
 <section class="page" data-page="8" data-name="味觉明信片" id="share" tabindex="-1" aria-labelledby="heading7"><div class="paper"></div><div class="wrap">
-<div class="section-head"><div><div class="kicker" data-folio="08 / 08">第七展厅 &nbsp; / &nbsp; 味觉明信片与收官礼赞</div><h2 id="heading7">传韵 · 味觉明信片<wbr>与收官礼赞</h2></div><p class="lead">把方才亲手选配的滇南风物与新春祝愿定格为高清明信片，再点亮最后一笔“桥渡”收官礼赞。</p></div>
+<div class="section-head"><div><div class="kicker" data-folio="08 / 08">第七展厅 &nbsp; / &nbsp; 味觉明信片与收官礼赞</div><h2 id="heading7"><span class="phrase">传韵 ·</span> <span class="phrase">味觉明信片</span><wbr><span class="phrase">与收官礼赞</span></h2></div><p class="lead">把方才亲手选配的滇南风物与新春祝愿定格为高清明信片，再点亮最后一笔“桥渡”收官礼赞。</p></div>
 <div class="share-grid"><div class="form">
 <label>明信片版式<div class="card-themes" id="cardThemes"><button type="button" aria-pressed="true">滇南宣纸雅集（浅底）</button><button type="button" aria-pressed="false">紫陶暗金夜宴（深底）</button></div></label>
 <label>题款人<input maxlength="12" id="signature" placeholder="写下你的名字" value="东大青年"></label>
@@ -1164,7 +1169,7 @@ pages.forEach((page,i)=>{
  const pager=document.createElement('nav');
  pager.className='page-nav';pager.setAttribute('aria-label','逐页观展');
  pager.innerHTML='<button type="button" class="btn ghost page-prev">←&nbsp;<span>上一站：</span>'+pages[i-1].dataset.name+'</button>'+
-  '<span class="page-folio">第 0'+(i+1)+' / 08 展厅 · '+(i===7?'收官':page.dataset.name)+'</span>'+
+  '<span class="page-folio">第 0'+(i+1)+' / 08 站 · '+(i===7?'收官':page.dataset.name)+'</span>'+
   '<button type="button" class="btn page-next">'+(i===7?'↺ 回到序幕':'<span>下一站：</span>'+pages[i+1].dataset.name+'&nbsp;→')+'</button>';
  pager.querySelector('.page-prev').onclick=()=>goToPage(i-1);
  pager.querySelector('.page-next').onclick=()=>goToPage((i+1)%pages.length);
@@ -1193,7 +1198,7 @@ function goToPage(idx,{updateHash=true}={}){
   schedulePaint();
   resumeView()
  }
- window.scrollTo({top:0,left:0,behavior:'instant'});
+ window.scrollTo(0,0);
  if(updateHash)Sound.clink()
 }
 document.addEventListener('click',e=>{
@@ -2170,6 +2175,18 @@ function previewFood(kind,index){
  let code=focusKind==='soup'?'汤底 · 0'+(focusIdx+1):'顺时应食 · '+(focusIdx+1+'').padStart(2,'0');
  $('#origin').innerHTML='<div class="kicker">'+code+'</div><h3>'+item[0]+'</h3>'+['风土','时令','巧思'].map((k,idx)=>'<p><b>'+k+'</b>'+item[idx+2]+'</p>').join('');
 }
+const shortName=['细米线','酸浆粗米线','宣威火腿','猪里脊','熟土鸡','鹌鹑蛋','黑鱼片','小酥肉','草芽','豌豆尖','菊花瓣','豆腐皮','野生菌','黑木耳'];
+function syncStepLabels(){
+ const subs=$$('#steps .step em');
+ if(subs.length<4)return;
+ const meats=[2,3,4,5,6,7].filter(i=>chosen.has(i)).map(i=>shortName[i]);
+ const vegs=[8,9,10,11,12,13].filter(i=>chosen.has(i)).map(i=>shortName[i]);
+ const noodle=chosen.has(0)&&chosen.has(1)?'细粗双米线':chosen.has(1)?'酸浆粗米线':chosen.has(0)?'细白米线':'待选米线';
+ subs[0].textContent=chosenSoup===1?'菌香鸡油铺面 · 隔绝蒸发':'鸡油铺面 · 隔绝蒸发';
+ subs[1].textContent=meats.length?meats.slice(0,3).join(' · ')+(meats.length>3?' 等'+meats.length+'味':''):'待选荤配 · 入汤烫熟';
+ subs[2].textContent=vegs.length?vegs.slice(0,3).join(' · ')+(vegs.length>3?' 等'+vegs.length+'味':''):'待选时蔬 · 随汤绽彩';
+ subs[3].textContent=noodle+' · 渡入热汤';
+}
 function refreshFood(note=''){
  previewFood(focusKind,focusIdx);
  $$('.food.soup').forEach((b,j)=>b.setAttribute('aria-pressed',chosenSoup===j));
@@ -2180,6 +2197,7 @@ function refreshFood(note=''){
  $('#list').textContent=chosen.size?Array.from(chosen).sort((a,b)=>a-b).map(i=>food[i][0]).join('　·　'):'轻点食材入单（最多选满九品），再点一次即可取下。';
  $('#limitNote').textContent=note;
  $('#go').textContent=chosen.size===MAX_ITEMS?'九品备齐 · 开始过桥 →':'进入过桥演艺 →';
+ syncStepLabels()
 }
 (function buildTray(){
  let tray=$('#tray');
@@ -2400,21 +2418,22 @@ function stampRitualSeal(){
 }
 function restart(){
  phase=0;started=[];chiliOn=false;scallionOn=false;syncSeasonBtns();
- shownTemp=temps[0];$('#temp').textContent=shownTemp.toFixed(1);
+ shownTemp=temps[0];lastTempStr=shownTemp.toFixed(1);$('#temp').textContent=lastTempStr;
  $('#ritualSeal')?.classList.remove('is-stamped');
  $('#finish').hidden=true;$('#cooking').hidden=false;syncSteps();cycleBadges([0,0,0,0]);if(currentPage===2){sizePot();paintPot(0,true);invalidatePot()}
 }
 $('#reset').onclick=restart;
 function triggerStep(i){
+ if(phase>=4)return false;
  if(i!==phase){
- $('#tip').textContent=i<scenePhase?'这一味已入碗。'+(phase<4?tips[phase]:'其余步骤正依次演绎。'):i<phase?'这一味已排入队列，正依次入碗。':['先端起滚油金盏封汤，留住鲜汤的热意。','非遗口诀 · 先生后熟。趁汤热先倾碟下生荤，米线留到最后。','先倾碟滑入时蔬与山珍，再让玉带过桥。'][phase];return
+ $('#tip').textContent=i<scenePhase?'这一味已入碗。'+(phase<4?tips[phase]:'其余步骤正依次演绎。'):i<phase?'这一味已排入队列，正依次入碗。':['先端起滚油金盏封汤，留住鲜汤的热意。','非遗口诀 · 先生后熟。趁汤热先倾碟下生荤，米线留到最后。','先倾碟滑入时蔬与山珍，再让玉带过桥。'][phase];return false
  }
  if(!phase){
  if(!chosen.size){chosen=new Set(CLASSIC_NINE);refreshFood()}
  let hasNoodle=chosen.has(0)||chosen.has(1),hasMeat=[2,3,4,5,6,7].some(k=>chosen.has(k)),hasVeg=[8,9,10,11,12,13].some(k=>chosen.has(k));
  if(!hasNoodle||!hasMeat||!hasVeg){
  $('#tip').innerHTML='至少需选 1 样米线、1 样荤配与 1 样时蔬。<button class="link" id="topUp">一键补齐经典九品并封汤 →</button>';
- $('#topUp').onclick=()=>{$('#fill').click();triggerStep(0)};return
+ $('#topUp').onclick=()=>{$('#fill').click();triggerStep(0)};return false
  }}
  // Preserve the full choreography even if consecutive choices arrive during a pour.
  let now=performance.now();
@@ -2427,7 +2446,8 @@ function triggerStep(i){
   const mixed=chosen.has(0)&&chosen.has(1);
   liftedPose(chosen.has(1)&&!mixed,mixed);
   ensureSpiceSprites()
- })
+ });
+ return true
 }
 bind('#steps',triggerStep);
 function canvasPt(e){let r=pot.getBoundingClientRect();return [(e.clientX-r.left)/r.width*660,(e.clientY-r.top)/r.height*510]}
@@ -3543,7 +3563,7 @@ function dishLabel(text,x,y){
  g.save();g.font=size+'px "Microsoft YaHei",sans-serif';
  const w=g.measureText(text).width+size*.95,h=size*1.52;
  x=clamp(x,w/2+5,655-w/2);
- g.beginPath();g.roundRect(x-w/2,y-h/2,w,h,5);
+ g.beginPath();if(g.roundRect)g.roundRect(x-w/2,y-h/2,w,h,5);else g.rect(x-w/2,y-h/2,w,h);
  g.fillStyle='#17100cf2';g.fill();g.strokeStyle='#dfb572aa';g.lineWidth=1;g.stroke();
  g.textAlign='center';g.textBaseline='middle';g.fillStyle='#f9ddb0';g.fillText(text,x,y+1);g.restore()
 }
@@ -4109,6 +4129,7 @@ model.onlostpointercapture=e=>{
  if(e.timeStamp-drag.time>95)stopOrbit();
  drag=null;invalidateModel()
 };
+model.onpointerup=model.onlostpointercapture;
 model.onpointercancel=e=>{if(!drag||drag.id===e.pointerId){drag=null;stopOrbit();invalidateModel()}};
 
 model.onkeydown=e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;let k=e.key;if(k.startsWith('Arrow')){e.preventDefault();stopOrbit();rotate((k==='ArrowLeft'?-.13:k==='ArrowRight'?.13:0),(k==='ArrowUp'?-.1:k==='ArrowDown'?.1:0))}if(k==='+'||k==='=')magnify(1.15);if(k==='-')magnify(1/1.15)};
@@ -4117,12 +4138,15 @@ $('#restore').onclick=()=>{imports[selectedModel]=null;switchModel(selectedModel
 function decodeGLB(data){
  const dv=new DataView(data),bad=()=>{throw Error('请选择未压缩的静态 GLB 2.0 三角网格（最多 3 万面）。')};
  if(data.byteLength<28||dv.getUint32(0,true)!==0x46546c67||dv.getUint32(4,true)!==2)bad();
- let len=dv.getUint32(12,true),doc=JSON.parse(new TextDecoder().decode(new Uint8Array(data,20,len))),base=28+len;
- if(!doc.nodes||dv.getUint32(base-4,true)!==0x004e4942)bad();
+ let len=dv.getUint32(12,true),base=28+len;
+ if(base>data.byteLength||dv.getUint32(16,true)!==0x4e4f534a||dv.getUint32(base-4,true)!==0x004e4942)bad();
+ let doc=JSON.parse(new TextDecoder().decode(new Uint8Array(data,20,len)));
+ if(!doc.nodes||!doc.scenes?.[doc.scene||0]?.nodes)bad();
  function accessor(i,dim){
- let a=doc.accessors[i],v=doc.bufferViews[a.bufferView],size=({5126:4,5125:4,5123:2,5121:1})[a.componentType];
+ let a=doc.accessors?.[i],v=doc.bufferViews?.[a?.bufferView],size=({5126:4,5125:4,5123:2,5121:1})[a?.componentType];
  if(!size||a.sparse||v.buffer!==0||a.count>100000||a.type!==(dim===1?'SCALAR':'VEC3')||(dim===3&&a.componentType!==5126))bad();
  const start=base+(v.byteOffset||0)+(a.byteOffset||0),stride=v.byteStride||dim*size;
+ if(a.count>0&&start+(a.count-1)*stride+dim*size>data.byteLength)bad();
  function read(k){return a.componentType===5126?dv.getFloat32(k,true):size===4?dv.getUint32(k,true):size===2?dv.getUint16(k,true):dv.getUint8(k)}
  return Array.from({length:a.count},(_,j)=>dim===1?read(start+j*stride):[0,1,2].map(k=>read(start+j*stride+k*size)))
  }
@@ -4139,7 +4163,7 @@ function decodeGLB(data){
  if(visited.has(i)||visited.size>2048)bad();visited.add(i);
  let n=doc.nodes[i],apply=p=>parent(transform(n,p));
  if(n.mesh!=null)for(let prim of doc.meshes[n.mesh].primitives){
- if((prim.mode??4)!==4||prim.extensions?.KHR_draco_mesh_compression)bad();
+ if((prim.mode??4)!==4||prim.extensions?.KHR_draco_mesh_compression||prim.attributes?.POSITION==null)bad();
  let a=accessor(prim.attributes.POSITION,3),indices=prim.indices!=null?accessor(prim.indices,1):a.map((_,j)=>j);
  if(indices.length%3||indices.length/3+m.f.length>30000||a.length+m.v.length>100000||indices.some(k=>!Number.isInteger(k)||k>=a.length))bad();
  let offset=m.v.length;for(let v of a)m.v.push(apply(v));
@@ -4659,13 +4683,14 @@ function chart(data,example){
   '<text x="415" text-anchor="end" y="15" fill="#493827" font-size="15">'+pct(v)+'</text></g>').join('');
  bars.setAttribute('aria-label','青年接触过桥米线的渠道');
  const groups=$$('#donut g[tabindex]');
+ let activeSlice=0;
  function show(i){
   $('#sharePct').textContent=pct(vals[i]);$('#shareName').textContent=labels[i]
  }
  groups.forEach((el,i)=>{
-  el.onpointerenter=el.onfocus=el.onclick=()=>show(i);
-  el.onpointerleave=()=>show(max(0,groups.indexOf(document.activeElement)));
-  el.onblur=()=>show(0)
+  el.onpointerenter=()=>show(i);
+  el.onfocus=el.onclick=()=>{activeSlice=i;show(i)};
+  el.onpointerleave=()=>show(activeSlice);
  });
  show(0);
  $('#dataLabel').textContent=(example?'调研框架示意数据 · 寒假回填实测样本':'本地导入 · 汇总数据')+'　/　n = '+n+'　·　渠道可多选';
@@ -4673,9 +4698,9 @@ function chart(data,example){
 }
 function parseSurvey(t){
  t=t.replace(/^\uFEFF/,'').trim();if(t[0]==='{')return JSON.parse(t);
- let rows=t.split(/\r?\n/).map(row=>row.split(',').map(v=>v.trim().replace(/^"|"$/g,'').trim().replace(/%$/, '').trim()));
+ let rows=t.split(/\r?\n/).filter(l=>l.trim()).map(row=>row.replace(/,\s*$/,'').split(',').map(v=>v.trim().replace(/^"|"$/g,'').trim().replace(/%$/, '').trim()));
  if(rows.length!==2||rows[0].length!==rows[1].length||rows[1].includes(''))throw Error('CSV 仅需表头和一行数字。');
- return Object.fromEntries(rows[0].map((k,i)=>[k,Number(rows[1][i])]))
+ return Object.fromEntries(rows[0].map((k,i)=>[k.toLowerCase(),Number(rows[1][i])]))
 }
 $('#surveyFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;e.target.value='';try{if(f.size>65536)throw Error('请使用单行汇总数据。');chart(parseSurvey(await f.text()),false)}catch(err){$('#surveyStatus').textContent='未替换图表。'+err.message}};
 $('#demo').onclick=()=>chart(DEMO_DATA,true);chart(DEMO_DATA,true);
@@ -4722,11 +4747,11 @@ flipAll.onclick=()=>{
  flipCards.forEach(card=>setFlipped(card,on));onFlip()
 };
 const finale=$('#finaleSvg'),salute=$('#finaleMessage');
-const closingWords='一碗见风土 · 桥渡续文脉 — 谢谢观看 · 敬请指正';
+const closingWords='<span class="phrase">一碗见风土</span> · <span class="phrase">桥渡续文脉</span> — <span class="phrase">谢谢观看</span> · <span class="phrase">敬请指正</span>';
 function resetFinale(){finale.classList.remove('play');salute.textContent=''}
 $('#finaleBtn').onclick=()=>{
  resetFinale();void finale.getBoundingClientRect();
- salute.textContent=closingWords;finale.classList.add('play');Sound.guzhengBridge()
+ salute.innerHTML=closingWords;finale.classList.add('play');Sound.guzhengBridge()
 };
 // Postcard artwork at native export resolution.
 // 寒假素材 4 · QR_IMAGE 填写已验证的本地 PNG 数据网址。
@@ -4833,7 +4858,7 @@ async function loadQR(src){
 if(QR_IMAGE.startsWith('data:image/'))loadQR(QR_IMAGE);
 $('#qrFile').onchange=e=>{
  const file=e.target.files[0];if(!file)return;e.target.value='';
- if(file.type!=='image/png'){$('#qrStatus').textContent='请选择 PNG 文件。';return}
+ if(file.type!=='image/png'&&!(file.type===''&&/\.png$/i.test(file.name))){$('#qrStatus').textContent='请选择 PNG 文件。';return}
  loadQR(URL.createObjectURL(file))
 };
 $('#removeQR').onclick=()=>{qrVersion++;qr=null;$('#qrStatus').textContent='';drawCard()};
@@ -4895,7 +4920,11 @@ document.addEventListener('keydown',e=>{
   goToPage(currentPage+(k==='arrowright'||k==='pagedown'?1:-1));return
  }
  if(currentPage!==2)return;
- if('1234'.includes(k)){$$('#steps button')[+k-1]?.click();showToast('过桥演艺第 '+k+' 步 · '+k)}
+ if('1234'.includes(k)){
+  if(phase>=4){showToast('已完成四步过桥 · 按 R 可重新演绎');return}
+  if(triggerStep(+k-1))showToast('过桥演艺第 '+k+' 步 · '+k);
+  else showToast($('#tip').textContent.replace(/一键补齐.*$/,'').trim())
+ }
  else if(k==='r'){restart();showToast('已重置过桥演艺 · R')}
 });
 
@@ -4935,7 +4964,7 @@ addEventListener('resize',schedulePaint);
 function prepareCatalog(){
  $('#screenLayout').sheet.disabled=true;
  document.documentElement.classList.add('printing');
- salute.textContent=closingWords;
+ salute.innerHTML=closingWords;
  pages.forEach(page=>page.style.zoom='1');
  const heights=pages.map(page=>page.offsetHeight);
  pages.forEach((page,i)=>page.style.zoom=String(min(.86,708/heights[i])));
